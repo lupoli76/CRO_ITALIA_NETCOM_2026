@@ -4,13 +4,26 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 052  (rev. pubblicata: V12.26 | 052 | Dic 2026)              ║
+║   Versione: 12.26 | 053  (rev. pubblicata: V12.26 | 053 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 053 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   EXPORT RC E UNIFICATO                                                          ║
+║   - Modello «Tracciati KMZ per archi DWDM»: solo i percorsi selezionati          ║
+║   - La selezione arriva dall'export (TXT o XLSX), anche per i Div nella finestra ║
+║   - XLSX dell'Unificato: il modello segue l'interruttore KMZ dell'Unificato      ║
+║                                                                                  ║
+║   - Modello KMZ: riga «Rete di Trasporto Nazionale [RTN]» e Nodi A1              ║
+║                                                                                  ║
+║   UNDO DELL'UNIFICATO                                                            ║
+║   - Il cambio con «Cambia interconnessione RTN» si salva in cronologia           ║
+║   - Il ripristino rimette i Nodi A1 Std e Div scelti (o quelli automatici)       ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 052 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34019,7 +34032,7 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 052 | Dic 2026</div>
+<div class="version-tag">V12.26 | 053 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -35306,8 +35319,19 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
             <div class="cl-list">
               <details class="cl-item" open style="--cl-accent: #0f766e;">
                 <summary class="cl-sum">
-                  <span class="cl-ver">✂️ Novità V12.26 | 052 | Dic 2026</span>
+                  <span class="cl-ver">📄 Novità V12.26 | 053 | Dic 2026</span>
                   <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Modello KMZ solo per i selezionati</strong>: negli export dei tab RC e Unificato il modello «Tracciati KMZ per archi DWDM» riporta solo i percorsi spuntati nella barra di export, Std e Div, come il TXT e l’XLSX. Prima, con un solo percorso spuntato, il modello li riportava tutti. Dove il percorso passa sul backbone RTN il modello ha la riga «🌐 Rete di Trasporto Nazionale [RTN]» con i due Nodi A1 (es. ROMA SUD (ROMAITDG) → MILANO BERSAGLIO (MILAITCC)).</li>
+    <li><strong>Undo con i Nodi A1 RTN</strong>: nel tab Unificato il cambio fatto con «🌐 Cambia interconnessione RTN» si salva nella cronologia (Undo Ultime 20) come voce nuova, con i Nodi A1 Std e Div scelti. Ripristinando la voce i Nodi A1 tornano come erano; una voce senza cambio torna alla scelta automatica.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0f766e;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">✂️ Novità V12.26 | 052 | Dic 2026</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -56851,7 +56875,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 052 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 053 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -56871,6 +56895,21 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
               <details open style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
+            📄 V12.26 | 053 | Dic 2026 | Modello KMZ solo per i percorsi selezionati e con la riga RTN, Undo con i Nodi A1 RTN
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Tab RC e Unificato: con l’interruttore KMZ acceso il modello «Tracciati KMZ per archi DWDM» riporta solo i percorsi spuntati nella barra di export, Std e Div, gli stessi del TXT e dell’XLSX. Prima il modello leggeva le caselle dopo l’export, quando la barra poteva essere già chiusa o i Div stavano nella loro finestra, e allora riportava tutti i percorsi.</li>
+              <li>Nel modello, dove il percorso passa sulla Rete di Trasporto Nazionale, una riga azzurra con il testo blu, senza numero, «🌐 Rete di Trasporto Nazionale [RTN]» con il Nodo A1 di uscita e quello di arrivo; la numerazione dei collegamenti continua dopo. Il titolo del percorso («Percorso Standard 1 — partenza → arrivo») c’è anche quando si esporta un solo percorso.</li>
+              <li>XLSX dell’Unificato: il modello segue l’interruttore KMZ dell’Unificato (prima guardava quello del tab RC).</li>
+              <li>Se nessun percorso della selezione ha collegamenti con arco DWDM o C-FOS, il modello non si scarica e compare l’avviso; non si ripiega più su tutta la tabella.</li>
+              <li>Tab Unificato, Undo: la voce di cronologia porta i Nodi A1 scelti con «🌐 Cambia interconnessione RTN» (Std e Div). Il cambio applicato rilancia la ricerca con la stessa coppia e prima non veniva salvato perché uguale alla voce precedente; ora un cambio dei Nodi A1 è una voce nuova. Nella lista della cronologia compare «🌐 RTN: A1 → A1», nei dettagli dell’Undo le righe «Interconnessione RTN». Il ripristino rimette i Nodi A1 anche quando cambia la coppia di centrali (che prima li azzerava); una voce senza cambio torna alla scelta automatica.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
             ✂️ V12.26 | 052 | Dic 2026 | Punti di taglio a card (Swap TD, revisione tab 010)
           </summary>
@@ -95713,9 +95752,18 @@ div[style*="background:#f3f4f6"] label:hover span {
       aLon: (document.getElementById('uClientALon')?.value || '').trim(),
       bLat: (document.getElementById('uClientBLat')?.value || '').trim(),
       bLon: (document.getElementById('uClientBLon')?.value || '').trim(),
-      nearestTarget: (window._nearestTargetUnified || 'start') // 'start' / 'end'
+      nearestTarget: (window._nearestTargetUnified || 'start'), // 'start' / 'end'
+      /* V12.26|053: Nodi A1 scelti con «🌐 Cambia interconnessione RTN» (Std e Div); null = scelta automatica */
+      rtnA1: _uRtnA1Snap()
     };
   }
+  function _uRtnA1Snap() {
+    var p = window._uRtnForceA1Persistent;
+    var ds = window._uRtnForceA1DivStart || null, de = window._uRtnForceA1DivEnd || null;
+    if (!(p && p.start && p.end) && !ds && !de) return null;
+    return { start: p && p.start || null, end: p && p.end || null, divStart: ds, divEnd: de };
+  }
+  window._uRtnA1SnapUNIFIED = _uRtnA1Snap;
 
   /* V10.26|02: i vincoli entrano nella voce di cronologia. Per ogni campo il
      modo (multiplo o singolo), la lista di Sel. Multipla e il valore del campo
@@ -95792,7 +95840,8 @@ div[style*="background:#f3f4f6"] label:hover span {
         && (last.rtnMode === true) === (snap.rtnMode === true)
         && (last.rcOnly === true) === (snap.rcOnly === true)
         && (typeof window.croVincUguali !== 'function' || window.croVincUguali(last.vincScope, snap.vincScope))
-        && _uVincoliFirma(last.vincoli) === _uVincoliFirma(snap.vincoli)) return;
+        && _uVincoliFirma(last.vincoli) === _uVincoliFirma(snap.vincoli)
+        && JSON.stringify(last.rtnA1 || null) === JSON.stringify(snap.rtnA1 || null)) return;   /* V12.26|053: un cambio dei Nodi A1 RTN e' una voce nuova */
 
     hist.unshift(snap);
     if (hist.length > 20) hist.length = 20;
@@ -95829,6 +95878,7 @@ div[style*="background:#f3f4f6"] label:hover span {
           <div class="history-time">${formatHistoryDate(s.timestamp)}</div>
           <div class="history-summary">${summary}</div>
           ${s.popOnly ? '<div class="history-detail">Filtro: POP</div>' : ''}
+          ${s.rtnA1 && s.rtnA1.start ? '<div class="history-detail">🌐 RTN: ' + s.rtnA1.start + ' → ' + s.rtnA1.end + (s.rtnA1.divStart || s.rtnA1.divEnd ? ' · Div ' + (s.rtnA1.divStart || '—') + ' → ' + (s.rtnA1.divEnd || '—') : '') + '</div>' : ''}
         </div>
       `;
     });
@@ -95933,6 +95983,16 @@ div[style*="background:#f3f4f6"] label:hover span {
        salvate prima non hanno ambito e tornano a Entrambi */
     if (typeof window.croVincImposta === 'function') window.croVincImposta('U', s.vincScope || null);
     _uVincoliRipristina(s.vincoli);
+    /* V12.26|053: i Nodi A1 RTN scelti a mano tornano come erano (o tornano automatici).
+       Si riapplicano anche dopo il ripristino completo dei campi, che cambiando la coppia li azzererebbe. */
+    var _rtnA1 = s.rtnA1 || null;
+    var _rtnMetti = function () {
+      if (typeof window._uRtnAllineaCoppia === 'function') window._uRtnAllineaCoppia();
+      window._uRtnForceA1Persistent = (_rtnA1 && _rtnA1.start && _rtnA1.end) ? { start: _rtnA1.start, end: _rtnA1.end } : null;
+      window._uRtnForceA1DivStart = _rtnA1 ? (_rtnA1.divStart || null) : null;
+      window._uRtnForceA1DivEnd   = _rtnA1 ? (_rtnA1.divEnd || null) : null;
+    };
+    _rtnMetti(); setTimeout(_rtnMetti, 0); setTimeout(_rtnMetti, 120); setTimeout(_rtnMetti, 250);
     // close panel
     const panel = document.getElementById('historyPanelUNIFIED');
     if (panel) panel.style.display = 'none';
@@ -107282,6 +107342,8 @@ body.dark-mode .cro-storico .cro-st-coord { color: #e5e7eb; }
     azzera();
     setInterval(giro, 300);
   }
+  /* V12.26|053: il ripristino dalla cronologia cambia la coppia e rimette i Nodi A1 salvati: non vanno azzerati */
+  window._uRtnAllineaCoppia = function () { ultimaCoppia = coppia(); };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(avvia, 900); });
   else setTimeout(avvia, 900);
@@ -110180,6 +110242,11 @@ body.dark-mode .cro-undo-conta { background: #2a3550; color: #cbd5e1; }
       aggiungi(nome, valore);
     });
 
+    if (tabId === 'tab-search-unified' && typeof window._uRtnA1SnapUNIFIED === 'function') {   /* V12.26|053 */
+      var ra1 = window._uRtnA1SnapUNIFIED();
+      if (ra1 && ra1.start) aggiungi('🌐 Interconnessione RTN, Nodi A1 Std', ra1.start + ' \u2192 ' + ra1.end);
+      if (ra1 && (ra1.divStart || ra1.divEnd)) aggiungi('🌐 Interconnessione RTN, Nodi A1 Div', (ra1.divStart || '\u2014') + ' \u2192 ' + (ra1.divEnd || '\u2014'));
+    }
     for (var i = 0; i < MULTIPLE.length; i++) {
       var g = window[MULTIPLE[i][0]];
       if (g && g.length) {
@@ -110287,6 +110354,15 @@ body.dark-mode .cro-undo-conta { background: #2a3550; color: #cbd5e1; }
         var righe = document.querySelectorAll('#historyModalListContent .history-modal-list-item');
         Array.prototype.forEach.call(righe, function (riga, i) {
           var campi = data[i] && data[i]._croCampi;
+          var ra1 = data[i] && data[i].rtnA1;   /* V12.26|053: voce con i Nodi A1 RTN scelti a mano */
+          var meta0 = riga.querySelector('.history-modal-list-item-meta');
+          if (ra1 && ra1.start && meta0 && !meta0.querySelector('.cro-undo-rtn')) {
+            var sr = document.createElement('span');
+            sr.className = 'cro-undo-conta cro-undo-rtn';
+            sr.textContent = '\uD83C\uDF10 RTN ' + ra1.start + ' \u2192 ' + ra1.end;
+            sr.title = 'Nodi A1 scelti con \u00ab\uD83C\uDF10 Cambia interconnessione RTN\u00bb' + (ra1.divStart || ra1.divEnd ? '\nDiv: ' + (ra1.divStart || '\u2014') + ' \u2192 ' + (ra1.divEnd || '\u2014') : '');
+            meta0.appendChild(sr);
+          }
           if (!campi || !campi.length) return;
           var meta = riga.querySelector('.history-modal-list-item-meta');
           if (!meta || meta.querySelector('.cro-undo-conta')) return;
@@ -114531,9 +114607,51 @@ table.route-detail-table > tbody > tr > td.col-id {
     return out;
   }
 
+  /* V12.26|053: la stessa selezione che l'export TXT o XLSX ha appena usato
+     (indici degli Std e, per ogni Std, i Div), letta dagli argomenti
+     dell'export e non dalle caselle: dopo l'export la barra puo' chiudersi o
+     i Div stare nella loro finestra, e prima il modello riportava tutto. */
+  function daSelezione(ambito, sel) {
+    var out = [], std = sel.std, div = sel.div || {};
+    var ha = function (s, k) { return !!(s && (typeof s.has === 'function' ? s.has(k) : (Array.isArray(s) && s.indexOf(k) >= 0))); };
+    var vuoto = function (s) { return !s || (typeof s.size === 'number' ? !s.size : !(s.length)); };
+    if (ambito === 'RC') {
+      var st = (typeof window._getRCExportState === 'function') ? window._getRCExportState() : {};
+      var base = st.baseRoutes || window._baseRoutesRC || [], alt = st.altRoutes || [], abi = st.inlineAltBaseIndex;
+      base.forEach(function (r, idx) {
+        if (r && (!std || ha(std, idx))) out.push({ percorso: r, div: false, base: idx, alt: idx });
+        if (abi == null || idx !== abi) return;
+        var ds = div[idx] || div[0];
+        if (vuoto(ds)) return;
+        alt.forEach(function (ar, j) { if (ar && ha(ds, j)) out.push({ percorso: ar, div: true, base: idx, alt: j }); });
+      });
+      return out;
+    }
+    var b = window._baseRoutesUNIFIED || [], aSt = window._uDivAStoreByBase || {}, bSt = window._bDivRoutesStore || {};
+    b.forEach(function (r, idx) {
+      if (r && (!std || ha(std, idx))) out.push({ percorso: r, div: false, base: idx, alt: idx });
+      var ds = div[idx];
+      if (vuoto(ds)) return;
+      var dA = aSt[idx] || (window._selectedBaseIndexUNIFIED === idx ? (window._altRoutesUNIFIED || []) : []);
+      var kk = [];
+      ds.forEach(function (k) { kk.push(k); });
+      kk.forEach(function (k) {
+        if (typeof k === 'string' && k.indexOf('B_') === 0) {
+          var p = k.split('_'), br = (bSt[idx + '_' + parseInt(p[1], 10)] || [])[parseInt(p[2], 10)];
+          if (br) out.push({ percorso: br, div: true, base: idx, alt: null });
+        } else {
+          var j = parseInt(k, 10);
+          if (dA[j]) out.push({ percorso: dA[j], div: true, base: idx, alt: j });
+        }
+      });
+    });
+    return out;
+  }
+
   /* solo i percorsi con la spunta, se la selezione esiste */
-  function selezionati(ambito) {
+  function selezionati(ambito, sel) {
     if (ambito === 'UNIFIED' && window._croKmzScelta) return window._croKmzScelta;   /* V11.26|025: Std e Div scelti nel wizard */
+    if (sel) return daSelezione(ambito, sel);   /* V12.26|053 */
     var tutti = percorsi(ambito);
     var tab = ambito === 'RA' ? 'tab-search-ra'
             : (ambito === 'UNIFIED' ? 'tab-search-unified' : 'tab-search');
@@ -114616,9 +114734,9 @@ table.route-detail-table > tbody > tr > td.col-id {
   }
 
   /* un gruppo per percorso, cosi' nel foglio restano separati */
-  function gruppi(ambito) {
+  function gruppi(ambito, sel) {
     var out = [];
-    var scelti = selezionati(ambito);
+    var scelti = selezionati(ambito, sel);
 
     /* Numerazione del foglio: gli standard scelti diventano 1, 2, 3 nell'ordine
        in cui compaiono, e ogni diversificato prende il numero del suo standard
@@ -114638,6 +114756,11 @@ table.route-detail-table > tbody > tr > td.col-id {
       var elenco = (p && p.links) ? p.links : ((p && p.edges) ? p.edges : []);
       var righe = [], visti = {};
       elenco.forEach(function (l) {
+        if (l && (l.source === 'RTN' || (l.raw && l.raw.rtn))) {   /* V12.26|053: tratto sul backbone RTN, una riga di passaggio fra i due Nodi A1 */
+          var ul = righe[righe.length - 1];
+          if (!(ul && ul.rtn)) righe.push({ rtn: true, da: l.from || l.t1Start || '', ad: l.to || l.t1End || '' });
+          return;
+        }
         var r = daCollegamentoRisolto(l);
         if (!r) return;
         /* V11.26|008: un arco RA puo' passare due volte sulla stessa C-FOS con progressivi diversi
@@ -114664,6 +114787,7 @@ table.route-detail-table > tbody > tr > td.col-id {
       };
       var da = nome(nodi[0]);
       var ad = nome(nodi[nodi.length - 1]);
+      righe.forEach(function (x) { if (x.rtn) { x.daN = nome(x.da); x.adN = nome(x.ad); } });   /* V12.26|053 */
       /* i diversificati si dichiarano, con il numero del loro standard */
       var eDiv = !!(voce && voce.div);
       var etichetta;
@@ -114684,20 +114808,20 @@ table.route-detail-table > tbody > tr > td.col-id {
         righe: righe
       });
     });
-    if (out.length) return out;
+    if (out.length || sel) return out;   /* V12.26|053: con una selezione niente ripiego su tutta la tabella */
     var ripiego = daTabella(ambito);
     return ripiego.length ? [{ titolo: 'Percorso 1', righe: ripiego }] : [];
   }
 
   /* ------------------------------------------------------ il file Excel */
-  function scrivi(ambito) {
+  function scrivi(ambito, sel) {
     if (typeof ExcelJS === 'undefined') {
       if (window.showAlert) {
         window.showAlert('Il modello KMZ ha bisogno della libreria Excel, che non risulta caricata.');
       }
       return;
     }
-    var dati = gruppi(ambito);
+    var dati = gruppi(ambito, sel);
     if (!dati.length) {
       if (window.showAlert) {
         window.showAlert('Nessun collegamento da riportare nel modello KMZ: calcola prima i percorsi.');
@@ -114736,7 +114860,7 @@ table.route-detail-table > tbody > tr > td.col-id {
     var riga = 4, n = 0;
     dati.forEach(function (g, gi) {
       /* con piu' percorsi ognuno ha la sua riga di separazione */
-      if (dati.length > 1 || gi > 0) {
+      if (true) {   /* V12.26|053: titolo «Percorso Standard 1 — A → Z» anche con un solo percorso */
         ws.mergeCells('A' + riga + ':E' + riga);
         var s = ws.getCell('A' + riga);
         s.value = g.titolo;
@@ -114752,6 +114876,20 @@ table.route-detail-table > tbody > tr > td.col-id {
         riga++;
       }
       g.righe.forEach(function (d) {
+        if (d.rtn) {   /* V12.26|053: «🌐 Rete di Trasporto Nazionale RTN  Nodo A1 → Nodo A1», senza numero */
+          ws.mergeCells('A' + riga + ':E' + riga);
+          var q = ws.getCell('A' + riga);
+          q.value = '    \uD83C\uDF10 Rete di Trasporto Nazionale [RTN]      ' + (d.daN || '') + (d.daN || d.adN ? ' \u2192 ' : '') + (d.adN || '');
+          q.font = { size: 11, color: { argb: 'FF0070C0' } };
+          q.alignment = { horizontal: 'left', vertical: 'middle' };
+          q.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDAEEF3' } };
+          for (var kk = 1; kk <= 5; kk++) {
+            ws.getRow(riga).getCell(kk).border = { top: { style: 'thin' }, left: { style: 'thin' }, bottom: { style: 'thin' }, right: { style: 'thin' } };
+          }
+          ws.getRow(riga).height = 18;
+          riga++;
+          return;
+        }
         n++;
         var r = ws.getRow(riga);
         [n, d.arco, d.cavo, d.a, d.z].forEach(function (x, k) {
@@ -114844,13 +114982,32 @@ table.route-detail-table > tbody > tr > td.col-id {
     ['_croExportXlsx', 'RC']
   ];
 
+  /* V12.26|053: ambito e selezione dagli argomenti dell'export.
+     XLSX: (modo, indici Std, Div per Std); il modo dice se e' RC o Unificato.
+     TXT: { selectedIndices } oppure { selectedStdIndices, selectedDivByBase }. */
+  function argomenti(nome, ambito, a) {
+    if (nome === '_croExportXlsx') {
+      var modo = String(a[0] || '');
+      var amb = modo.indexOf('unified') === 0 ? 'UNIFIED' : (modo.indexOf('rc') === 0 ? 'RC' : ambito);
+      if (a[3] && a[3].items) return { ambito: amb, sel: null };   /* interregionale: scelta del wizard */
+      return { ambito: amb, sel: (a[1] || a[2]) ? { std: a[1] || null, div: a[2] || {} } : null };
+    }
+    var o = a[0];
+    if (ambito !== 'RA' && o && typeof o === 'object') {
+      if (o.selectedIndices) return { ambito: ambito, sel: { std: o.selectedIndices, div: {} } };
+      if (o.selectedStdIndices || o.selectedDivByBase) return { ambito: ambito, sel: { std: o.selectedStdIndices || null, div: o.selectedDivByBase || {} } };
+    }
+    return { ambito: ambito, sel: null };
+  }
+
   function avvolgi(nome, ambito) {
     var orig = window[nome];
     if (typeof orig !== 'function' || orig._croKmz) return;
     var nuova = function () {
+      var x = argomenti(nome, ambito, arguments);
       var r = orig.apply(this, arguments);
-      if (acceso(ambito)) {
-        setTimeout(function () { try { scrivi(ambito); } catch (e) {} }, 400);
+      if (acceso(x.ambito)) {
+        setTimeout(function () { try { scrivi(x.ambito, x.sel); } catch (e) { console.error(e); } }, 400);
       }
       return r;
     };
@@ -114924,7 +115081,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 052';
+  var REVISIONE = 'V12.26 | 053';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
