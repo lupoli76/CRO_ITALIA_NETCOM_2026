@@ -4,13 +4,21 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 050  (rev. pubblicata: V12.26 | 050 | Dic 2026)              ║
+║   Versione: 12.26 | 051  (rev. pubblicata: V12.26 | 051 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 051 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   SCHERMI BASSI (ES. 1920×1080 CON WINDOWS AL 125%)                              ║
+║   - [[CRO:JS-FONDO-UNICO]] non stringe più di 2 px (arrotondamenti)              ║
+║   - Ricerche: le testate della fascia in fondo restano intere                    ║
+║   - Verifica Routing e Swap TD: altezza minima 300 (era 380); Swap TD si riduce  ║
+║   - Confronto Piani, Analisi Fattibilità, Progettazione Percorso: niente tagli   ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 050 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34002,7 +34010,7 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 050 | Dic 2026</div>
+<div class="version-tag">V12.26 | 051 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -35289,8 +35297,18 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
             <div class="cl-list">
               <details class="cl-item" open style="--cl-accent: #0f766e;">
                 <summary class="cl-sum">
-                  <span class="cl-ver">📏 Novità V12.26 | 050 | Dic 2026</span>
+                  <span class="cl-ver">🖥️ Novità V12.26 | 051 | Dic 2026</span>
                   <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>🖥️ Schermi con Windows al 125%</strong> (es. 1920×1080 con ridimensionamento al 125%): nelle Ricerche le testate in fondo («Miglior percorso dell’ultima ricerca», «Posizione Cliente», «Apri») non vengono più tagliate; Verifica Routing Current su Revolution e Verifica e Analisi Swap TD entrano nella pagina (lo Swap TD si riduce in proporzione, come gli altri tab); Confronto Piani di Struttura, Analisi Fattibilità e Progettazione Percorso non tagliano più il contenuto</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0f766e;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">📏 Novità V12.26 | 050 | Dic 2026</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -56813,7 +56831,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 050 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 051 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -56833,6 +56851,17 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
               <details open style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
+            🖥️ V12.26 | 051 | Dic 2026 | Schermi bassi (Windows al 125%)
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Segnalazione: su 1920×1080 con Windows al 125% (finestra utile circa 1518×697) nelle Ricerche la fascia in fondo era tagliata. Causa: [[CRO:JS-FONDO-UNICO]] stringeva .cric-fascia sotto le testate (46 → 41 px) per portare il bordo sulla linea comune. Ora non scende mai più di 2 px sotto l’altezza decisa dal tab (gli arrotondamenti): se il tab non ci sta decide il suo adattamento</li><li>Verifica Routing Current su Revolution e Verifica e Analisi Swap TD: altezza minima del contenuto 300 px (era 380, in CSS e nell’adattamento): a 697 px la pagina scorreva di 14 px. Swap TD: se il dettaglio non entra, dopo aver nascosto la fila dei punti di taglio il contenuto si riduce in proporzione fino a 0,8 (come gli altri tab)</li><li>Confronto Piani di Struttura: sotto 760 px di altezza le caselle di testo hanno minimo 28 px (era 60); sotto 640 px le due card scorrono invece di tagliare. Analisi Fattibilità: le voci del menu non si schiacciano più (flex-shrink 0), scorre il menu. Progettazione Percorso: righe della griglia minmax(0, 1fr), il pannello dati non supera il contenitore</li><li>Prove con le finestre reali, non solo con le risoluzioni: 1903×905 (1920×1080 al 100%), 1518×697 (al 125%), 1268×585 (al 150%), 1350×620 (portatile 1366×768), più 1366×768, 1536×730, 1860×950 e 1920×917; bordo fermo al cambio tab anche al 125%. Punto zero: calcolo dei percorsi, marcatori CRONAT e blocchi DB non toccati</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
             📏 V12.26 | 050 | Dic 2026 | Bordo dei tab senza tremolio
           </summary>
@@ -114860,7 +114889,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 050';
+  var REVISIONE = 'V12.26 | 051';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -124110,11 +124139,11 @@ body.dark-mode .k31-tn button { background: #1f2937; color: #d1d5db; border-colo
 
 /* ── V12.26|034 Verifica Routing Current su Revolution ── */
 #tab-verifica-routing > .db-section:first-child > .db-card { padding-top: 16px !important; padding-bottom: 14px !important; }
-#tab-verifica-routing #vrcHost { display: block; margin-top: 0; min-height: 380px; }
+#tab-verifica-routing #vrcHost { display: block; margin-top: 0; min-height: 300px; }
 #tab-verifica-routing .db-header { margin-bottom: 10px !important; }   /* V12.26|035: meno spazio fra la riga blu e la ricerca */
 /* ── V12.26|046 Verifica e Analisi Swap TD (stesse misure del tab Verifica Routing) ── */
 #tab-swap-td > .db-section:first-child > .db-card { padding-top: 16px !important; padding-bottom: 14px !important; }
-#tab-swap-td #stdHost { display: block; margin-top: 0; min-height: 380px; }
+#tab-swap-td #stdHost { display: block; margin-top: 0; min-height: 300px; }
 #tab-swap-td .db-header { margin-bottom: 10px !important; }
 #stdPop { position: fixed; inset: 0; z-index: 2900; pointer-events: none; }
 body.cro-infolive-on #stdPop { bottom: 30px; }
@@ -124254,9 +124283,9 @@ body.dark-mode #croChat table.vrc-t th { color: #cbd5e1; } body.dark-mode #croCh
     var r = host.getBoundingClientRect(), top = r.top + (window.scrollY || 0), h0 = r.height;
     var ft = document.querySelector('.app-footer'), mw = document.querySelector('.main-wrapper'), fr = ft && ft.offsetParent !== null ? ft : mw;
     var fondo = fr ? fr.getBoundingClientRect().bottom + (window.scrollY || 0) + (parseFloat(getComputedStyle(document.body).paddingBottom) || 0) : document.documentElement.scrollHeight;
-    var h = Math.max(380, Math.floor(innerHeight - top - (fondo - (top + h0)) - 1)); host.style.height = h + 'px';
+    var h = Math.max(300, Math.floor(innerHeight - top - (fondo - (top + h0)) - 1)); host.style.height = h + 'px';   /* V12.26|051: 300 (era 380) per gli schermi bassi */
     var su = document.documentElement.scrollHeight - innerHeight;   /* quello che resta sotto (margini della scheda e della pagina) */
-    if (su > 0) host.style.height = Math.max(380, h - su) + 'px';
+    if (su > 0) host.style.height = Math.max(300, h - su) + 'px';
   }
   addEventListener('resize', fit);
 
@@ -125311,14 +125340,22 @@ mostra();
     var r = host.getBoundingClientRect(), top = r.top + (window.scrollY || 0), h0 = r.height;
     var ft = document.querySelector('.app-footer'), mw = document.querySelector('.main-wrapper'), fr = ft && ft.offsetParent !== null ? ft : mw;
     var fondo = fr ? fr.getBoundingClientRect().bottom + (window.scrollY || 0) + (parseFloat(getComputedStyle(document.body).paddingBottom) || 0) : document.documentElement.scrollHeight;
-    var h = Math.max(380, Math.floor(innerHeight - top - (fondo - (top + h0)) - 1)); host.style.height = h + 'px';
+    var h = Math.max(300, Math.floor(innerHeight - top - (fondo - (top + h0)) - 1)); host.style.height = h + 'px';
     var su = document.documentElement.scrollHeight - innerHeight;
-    if (su > 0) host.style.height = Math.max(380, h - su) + 'px';
+    if (su > 0) host.style.height = Math.max(300, h - su) + 'px';
     stretto();
   }
   function stretto() {   /* V12.26|048: se il dettaglio non entra, la fila dei punti di taglio si nasconde (restano i quadratini del grafico) */
-    var dt = SR.getElementById('det'); if (!dt) return;
-    dt.classList.remove('stretto'); if (dt.scrollHeight > dt.clientHeight + 1) dt.classList.add('stretto');
+    var dt = SR.getElementById('det'), rt = SR.querySelector('.std-root'); if (!dt || !rt) return;
+    rt.style.zoom = ''; rt.style.height = '';
+    dt.classList.remove('stretto'); if (dt.scrollHeight <= dt.clientHeight + 1) return;
+    dt.classList.add('stretto');
+    /* V12.26|051 schermi bassi (es. Windows al 125%): come gli altri tab, il contenuto si riduce in proporzione, non sotto 0,8 */
+    var z = 1, hh = host.clientHeight;
+    for (var k = 0; k < 12 && dt.scrollHeight > dt.clientHeight + 1 && z > 0.8; k++) {
+      z = Math.max(0.8, Math.round((z - 0.02) * 1000) / 1000);
+      rt.style.zoom = z; rt.style.height = (hh / z) + 'px';
+    }
   }
   addEventListener('resize', fit);
   var tRs = 0; addEventListener('resize', function () { clearTimeout(tRs); tRs = setTimeout(function () { if (!TAB.classList.contains('hidden') && pronto) dettaglio(voci()); }, 200); });
@@ -126631,6 +126668,13 @@ mostra();
      Dove si vede: passando da un tab all'altro il bordo sotto non si sposta.
      ═══════════════════════════════════════════════════════════════════════ -->
 <style id="croFondoUnicoCss">
+/* V12.26|051: schermi bassi (sotto 760 px di altezza utile, es. Windows al 125%): le caselle del Confronto Piani di Struttura non sforano la card */
+@media (max-height: 760px) { #tab-excel-db.xl .xl-rep #excelDiffPreview, #tab-excel-db.xl .xl-gat .db-card-body > div:last-child > div > textarea { min-height: 28px !important; } #tab-excel-db.xl .xl-gat .db-card-body > div:last-child { gap: 6px !important; } }
+@media (max-height: 640px) { #tab-excel-db.xl .db-card.xl-rep, #tab-excel-db.xl .db-card.xl-gat { overflow-y: auto !important; } }
+/* V12.26|051: Analisi Fattibilità, le voci del menu restano alte quanto serve: se non entrano scorre il menu, non si schiacciano */
+#tab-analisi-fattibilita .af2-menu > * { flex-shrink: 0; }
+/* V12.26|051: Progettazione Percorso, i riquadri non superano l’altezza del contenitore (il pannello dati scorre fino in fondo) */
+#tab-instradamento .pi-split.p8 { grid-template-rows: minmax(0, 1fr); } #tab-instradamento .pi-split.p8 > * { min-height: 0; }
 /* V12.26|048: nella Guida la card della sezione aperta arriva in fondo, come le card degli altri tab */
 #tab-docs .docs-content.gd-una { display: flex !important; flex-direction: column; }
 #tab-docs .docs-content.gd-una > .gd-barra { flex: none; }
@@ -126690,6 +126734,12 @@ mostra();
     var rh = g.getBoundingClientRect().height, sc = g.offsetHeight ? rh / g.offsetHeight : 1;   /* con lo zoom del tab i px dello schermo non sono quelli del CSS */
     if (!(sc > 0.3)) sc = 1;
     var h = Math.round((rh + d) / sc);
+    /* V12.26|051: mai più di 2 px sotto l'altezza decisa dal tab (l'ultima che non ho scritto io): se il tab non ci sta, il fondo unico non taglia il contenuto */
+    var cur = Math.round(rh / sc);
+    if (g._fondoMio == null || Math.abs(cur - g._fondoMio) > 0) g._fondoBase = cur;
+    if (h < g._fondoBase - 2) h = g._fondoBase - 2;
+    if (h === cur) return;
+    g._fondoMio = h;
     if (!g.hasAttribute('data-fondo')) {   /* ricordo le misure del tab, per rimetterle quando la finestra cambia misura */
       g._fondoOrig = (k.h ? ['height', 'max-height', 'min-height', '--p8h'] : ['max-height', 'min-height']).map(function (p) {   /* h: tab che si adattano da un valore loro (variabile --p8h, altezza del tab) */ return [p, g.style.getPropertyValue(p), g.style.getPropertyPriority(p)]; });
       g.setAttribute('data-fondo', '1');
