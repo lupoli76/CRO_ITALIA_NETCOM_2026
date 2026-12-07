@@ -4,7 +4,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 049  (rev. pubblicata: V12.26 | 049 | Dic 2026)              ║
+║   Versione: 12.26 | 050  (rev. pubblicata: V12.26 | 050 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
@@ -12,11 +12,18 @@
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
 ║                                                                                  ║
+║   CHANGELOG V12.26 | 050 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   TUTTI I TAB                                                                    ║
+║   - Bordo inferiore fermo al cambio tab: niente più assestamento visibile        ║
+║     ([[CRO:JS-FONDO-UNICO]] in requestAnimationFrame, prima del disegno)         ║
+║   - Finestra che cambia misura: i tab si riadattano (difetto della 048)          ║
+║                                                                                  ║
 ║   CHANGELOG V12.26 | 049 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
 ║   VERIFICA E ANALISI SWAP TD (REVISIONE TAB 009)                                 ║
-║   - «📥 File per l’analisi»: file caricati e da scaricare da NNI, per livello     ║
-║   - «✔ Non c’è altro»: calcolo con i file che ci sono, nota in colonna S         ║
+║   - «📥 File per l’analisi»: file caricati e da scaricare da NNI, per livello    ║
+║   - «✔ Non c’è altro»: calcolo con i file che ci sono, nota in colonna S        ║
 ║   - OMS e OTS caricati diversi dal CRO: «più nuovi del CRO», da aggiornare       ║
 ║   - Nel foglio solo TD calcolate o con file parziali                             ║
 ║                                                                                  ║
@@ -5453,7 +5460,7 @@
       [[CRO:JS-FINESTRA-SPOSTABILE]]              Finestra grande spostabile
       [[CRO:JS-VERIFICA-ROUTING]]                 Verifica Routing Current su Revolution (shadow DOM, dati #vrcDati)
       [[CRO:JS-SWAP-TD]]                          Verifica e Analisi Swap TD (shadow DOM, OTS da #vrcDati, Excel senza librerie)
-      [[CRO:JS-FONDO-UNICO]]                      Bordo inferiore dei tab alla stessa altezza (dopo gli adattamenti dei tab)
+      [[CRO:JS-FONDO-UNICO]]                      Bordo inferiore dei tab alla stessa altezza (prima del disegno, senza tremolio)
 
   ▸ MODULI DENTRO I BLOCCHI GRANDI (29)
       [[CRO:MOD-21-INTERRUTTORE-CRO]]             Interruttore CRO_DEBUG: con croDebug(true) la console scrive i messaggi di prova (in JS-NUCLEO)
@@ -33995,7 +34002,7 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 049 | Dic 2026</div>
+<div class="version-tag">V12.26 | 050 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -35282,8 +35289,18 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
             <div class="cl-list">
               <details class="cl-item" open style="--cl-accent: #0f766e;">
                 <summary class="cl-sum">
-                  <span class="cl-ver">📥 Novità V12.26 | 049 | Dic 2026</span>
+                  <span class="cl-ver">📏 Novità V12.26 | 050 | Dic 2026</span>
                   <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>📏 Bordo dei tab fermo</strong>: cambiando tab il bordo inferiore compare subito alla sua altezza, senza muoversi; prima si vedeva assestarsi per un attimo</li><li>Quando la finestra cambia misura ogni tab si riadatta e il bordo resta sulla stessa linea</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0f766e;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">📥 Novità V12.26 | 049 | Dic 2026</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -56796,7 +56813,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 049 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 050 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -56816,6 +56833,17 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
               <details open style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
+            📏 V12.26 | 050 | Dic 2026 | Bordo dei tab senza tremolio
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>[[CRO:JS-FONDO-UNICO]] riscritto: nella 048 correggeva l’altezza dopo l’adattamento del tab (a 0,5 s e 1,2 s, più ResizeObserver e MutationObserver) e il bordo si vedeva assestarsi. Ora la correzione si fa in requestAnimationFrame, prima del disegno: il primo fotogramma del tab è già alla sua altezza. A ogni fotogramma legge solo il bordo della card del tab (.db-section &gt; .db-card, #cs8L, #cpCalc, nav.af2-menu, la card della Guida) e scrive solo se serve; se un adattamento del tab rimette ogni volta la sua altezza, dopo 30 correzioni in un secondo si ferma per 3 secondi</li><li>Corretto anche l’assestamento che Database e Progettazione Percorso avevano già prima della 048 (il bordo saliva di 11 e 4 px dopo il primo fotogramma)</li><li>Gli adattamenti di Ricerca RA, RC e Unificato (fitTab), Progettazione SdF (csdfFit) e Soluzioni Protette (spFit) chiamano croFondoUnico() alla fine, nello stesso passo: girano più volte (0, 80, 400 ms) e con lo zoom arrotondavano di 1 o 2 px; ora l’altezza giusta è già messa prima del disegno. I loro calcoli non cambiano</li><li>Finestra che cambia misura: c’era un difetto già nella 048 (allargando la finestra la card non tornava a crescere, e in Progettazione Percorso e Analisi Fattibilità restringendola la pagina scorreva). Ora, prima che i tab si adattino (listener resize in capture), il modulo rimette le loro misure: max-height e min-height, e per Progettazione Percorso e Analisi Fattibilità anche height e --p8h; poi la correzione riparte dal loro calcolo</li><li>Prove: posizione del bordo registrata a ogni fotogramma per 100 fotogrammi dopo il cambio tab, in tutti i tab, a 1366×768, 1536×730, 1860×950 e 1920×917. Punto zero: calcolo dei percorsi, marcatori CRONAT e blocchi DB non toccati</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
             📥 V12.26 | 049 | Dic 2026 | Swap TD: file per l’analisi, «Non c’è altro», instradamenti più nuovi del CRO
           </summary>
@@ -114832,7 +114860,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 049';
+  var REVISIONE = 'V12.26 | 050';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -119161,6 +119189,7 @@ window.CSDF_MODO = 2;
     T.style.zoom = z === 1 ? '' : z;
     var h = Math.floor((innerHeight - corpo.getBoundingClientRect().top - pb - cpb * z - 4) / z);
     corpo.style.setProperty('height', Math.max(260, h) + 'px', 'important');
+    if (window.croFondoUnico) window.croFondoUnico();   /* V12.26|050: bordo alla linea comune nello stesso passo, prima del disegno */
   }
   window.csdfFit = fit; fit(); setTimeout(fit, 200); setTimeout(fit, 800); addEventListener('resize', fit);
 })(window.CSDF_MODO || 1);
@@ -119532,6 +119561,7 @@ window.CSDF_MODO = 2;
     }
     if (av - h > 1) fas.style.setProperty('height', Math.floor(base + (av - h) / zz - 2) + 'px', 'important');   /* il tab arriva in fondo, come il Database */
     righeIntere();
+    if (window.croFondoUnico) window.croFondoUnico();   /* V12.26|050: bordo alla linea comune nello stesso passo, prima del disegno */
   }
   function righeIntere() {   /* in ogni riquadro solo righe intere: per la Sede A → Z la ricerca intera (A e Z) */
     [].forEach.call(fas.querySelectorAll('.cric-fc-b'), function (b) {
@@ -119947,6 +119977,7 @@ window.CSDF_MODO = 2;
       if (C.multi && zz !== 1) { riempi(); allineaZoom(zz); h = T.getBoundingClientRect().height; }
       if (av - h > 1) fas.style.setProperty('height', Math.floor(base + (av - h) / zz - 2) + 'px', 'important');
       righeIntere();
+      if (window.croFondoUnico) window.croFondoUnico();   /* V12.26|050: bordo alla linea comune nello stesso passo, prima del disegno */
     }
     T._crcFit = fitTab; addEventListener('resize', function () { fitTab(); fit(); });
     var sw = window.switchTab; window.switchTab = function (t) { var r = sw.apply(this, arguments); try { fitTab(); } catch (e) {} /* subito, prima che il tab venga disegnato */ [0, 80, 400].forEach(function (d) { setTimeout(fitTab, d); }); return r; };
@@ -120849,6 +120880,7 @@ window.CSDF_MODO = 2;
       if (z <= 0.82) { if (!calc.classList.contains('sp-note-chiuse') && esitoR && esitoR.querySelector('.cro-prot-av-gruppo.nt')) { calc.classList.add('sp-note-chiuse'); continue; } break; }
       z = Math.max(0.82, Math.round((z - 0.02) * 1000) / 1000);
     }
+    if (window.croFondoUnico) window.croFondoUnico();   /* V12.26|050: bordo alla linea comune nello stesso passo, prima del disegno */
   }
   window.spFit = fit;
   var sw = window.switchTab; window.switchTab = function (t) { if (t !== 'soluzioni-protette') chiudi(); var r = sw.apply(this, arguments); try { fit(); } catch (e) {} if (t === 'soluzioni-protette') setTimeout(fit, 80); return r; };
@@ -126592,8 +126624,8 @@ mostra();
 </script>
 <!-- [[CRO:JS-SWAP-TD-FINE]] -->
 <!-- ═══════════════════════════════════════════════════════════════════════
-     [[CRO:JS-FONDO-UNICO]]  Bordo inferiore dei tab alla stessa altezza (V12.26|048)
-     Cosa fa: dopo l'adattamento di ogni tab porta il bordo della card alla stessa linea
+     [[CRO:JS-FONDO-UNICO]]  Bordo inferiore dei tab alla stessa altezza (V12.26|048, senza tremolio dalla 050)
+     Cosa fa: a ogni fotogramma, prima del disegno (requestAnimationFrame), porta il bordo della card alla stessa linea
        (finestra − margine sotto della pagina − 2 px, la linea del Database). Ogni tab ha il suo
        elemento che cambia altezza (REGOLE); correzione massima 14 px. La Home ha la riga dei crediti e resta com'è.
      Dove si vede: passando da un tab all'altro il bordo sotto non si sposta.
@@ -126606,67 +126638,86 @@ mostra();
 #tab-docs .docs-content.gd-una > section.gd-on > .db-card { flex: 1 0 auto; margin-bottom: 0 !important; }
 </style>
 <script>
-/* [[CRO:JS-FONDO-UNICO]] V12.26|048: il bordo inferiore di ogni tab alla stessa altezza.
+/* [[CRO:JS-FONDO-UNICO]] V12.26|050: il bordo inferiore di ogni tab alla stessa altezza, senza tremolio.
    Fondo = finestra − margine sotto della pagina − 2 px (la linea della card del Database).
-   Ogni tab ha il suo elemento che cambia altezza; la correzione è piccola (al massimo 14 px) e
-   arriva dopo l'adattamento del tab. La Home ha la riga dei crediti e resta com'è. */
+   La correzione si fa in requestAnimationFrame, cioè subito prima che il browser disegni: il primo
+   fotogramma del tab è già quello giusto e non si vede nessun aggiustamento. A ogni fotogramma si legge
+   solo il bordo della card del tab (pochi elementi) e si scrive solo se serve.
+   Ogni tab ha il suo elemento che cambia altezza (g) e la sua card (c); correzione massima 14 px.
+   La Home ha la riga dei crediti e resta com'è. (V12.26|048: prima versione, con ritardi: tremava.) */
 (function () {
+  var CARD = '.db-section > .db-card';
   var REGOLE = {
-    'search': '.cric-fascia', 'search-ra': '.cric-fascia', 'search-unified': '.cric-fascia',
-    'database': '.db-table-scroll', 'compositore': '.cmp-corpo', 'soluzioni-protette': '.cro-prot-grid',
-    'analisi-fattibilita': '@tab', 'verifica-pxm': '.vp-griglia', 'verifica-routing': '#vrcHost', 'swap-td': '#stdHost',
-    'docs': '.docs-section', 'excel-db': '.xl-sotto', 'instradamento': '#piSplit'
+    'search': { g: '.cric-fascia' }, 'search-ra': { g: '.cric-fascia' }, 'search-unified': { g: '.cric-fascia' },
+    'database': { g: '.db-table-scroll' }, 'compositore': { g: '.cmp-corpo' },
+    'soluzioni-protette': { g: '.cro-prot-grid', c: '#cpCalc' }, 'analisi-fattibilita': { g: '@tab', c: 'nav.af2-menu', h: 1 },
+    'verifica-pxm': { g: '.vp-griglia' }, 'verifica-routing': { g: '#vrcHost' }, 'swap-td': { g: '#stdHost' },
+    'docs': { g: '.docs-section', c: '.docs-content.gd-una > section.gd-on > .db-card' },
+    'excel-db': { g: '.xl-sotto' }, 'instradamento': { g: '#piSplit', h: 1 }
   };
-  var MAX = 14, ro = null, roT = null, giri = 0, t0 = 0, ult = '';
+  var MAX = 14, conta = {}, ferma = {};
   function tabVisibile() { var L = document.querySelectorAll('.tab-content'), v = null; for (var i = 0; i < L.length; i++) if (L[i].offsetParent !== null && !L[i].classList.contains('hidden')) v = L[i]; return v; }   /* l'ultimo visibile: Funzionalità si apre sopra il tab di prima */
-  function margineSotto() { var B = document.body, mw = document.querySelector('.main-wrapper'); return (parseFloat(getComputedStyle(B).paddingBottom) || 0) + (mw ? parseFloat(getComputedStyle(mw).paddingBottom) || 0 : 0); }
-  function fondoVisto(tab) {   /* il bordo più basso che si vede: sfondo, bordo o ombra, tagliato dai contenitori che scorrono */
-    var mx = 0;
-    tab.querySelectorAll('*').forEach(function (c) {
-      if (c.offsetParent === null) return;
-      var s = getComputedStyle(c); if (s.position === 'fixed' || s.visibility === 'hidden') return;
-      var r = c.getBoundingClientRect(); if (r.height < 2 || r.width < 40) return;
-      var vis = s.borderBottomWidth !== '0px' || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || s.boxShadow !== 'none';
-      if (!vis) return;
-      var bt = r.bottom, a = c.parentElement;
-      while (a && a !== tab.parentElement) { if (getComputedStyle(a).overflowY !== 'visible') { var ar = a.getBoundingClientRect(); if (r.top >= ar.bottom) return; bt = Math.min(bt, ar.bottom); } a = a.parentElement; }
-      if (bt > mx) mx = bt;
-    });
+  var mSotto = null, mW = 0, mH = 0;
+  function margineSotto() {   /* letto una volta per misura di finestra */
+    if (mSotto === null || mW !== innerWidth || mH !== innerHeight) {
+      var B = document.body, mw = document.querySelector('.main-wrapper');
+      mSotto = (parseFloat(getComputedStyle(B).paddingBottom) || 0) + (mw ? parseFloat(getComputedStyle(mw).paddingBottom) || 0 : 0); mW = innerWidth; mH = innerHeight;
+    }
+    return mSotto;
+  }
+  function fondoCard(tab, sel) {   /* il bordo che si vede: ogni card tagliata dai contenitori che scorrono */
+    var L = tab.querySelectorAll(sel), mx = 0;
+    for (var i = 0; i < L.length; i++) {
+      var c = L[i]; if (c.offsetParent === null) continue;
+      var r = c.getBoundingClientRect(); if (r.height < 2) continue;
+      var b = r.bottom, a = c.parentElement, fuori = false;
+      while (a && a !== tab.parentElement) { if (getComputedStyle(a).overflowY !== 'visible') { var ar = a.getBoundingClientRect(); if (r.top >= ar.bottom) { fuori = true; break; } if (ar.bottom < b) b = ar.bottom; } a = a.parentElement; }
+      if (!fuori && b > mx) mx = b;
+    }
     return mx;
   }
   function allinea() {
     var tab = tabVisibile(); if (!tab || document.body.classList.contains('pi-full-on')) return;
-    var k = REGOLE[tab.id.slice(4)]; if (!k) return;
-    var g = k === '@tab' ? tab : tab.querySelector(k); if (!g || g.offsetParent === null) return;
-    var now = Date.now(); if (now - t0 > 3000 || ult !== tab.id) { t0 = now; giri = 0; ult = tab.id; } if (++giri > 8) return;
-    var d = Math.round((window.innerHeight - margineSotto() - 2) - fondoVisto(tab));
+    var id = tab.id.slice(4), k = REGOLE[id]; if (!k) return;
+    var now = performance.now(); if (ferma[id] && now < ferma[id]) return;
+    var g = k.g === '@tab' ? tab : tab.querySelector(k.g); if (!g || g.offsetParent === null) return;
+    var f = fondoCard(tab, k.c || CARD); if (!f || f > innerHeight) return;
+    var d = Math.round((innerHeight - margineSotto() - 2) - f);
     if (!d || Math.abs(d) > MAX) return;
+    /* se un adattamento del tab rimette ogni volta la sua altezza, dopo 30 correzioni in un secondo mi fermo per 3 secondi */
+    var c = conta[id] || (conta[id] = { n: 0, t: now }); if (now - c.t > 1000) { c.n = 0; c.t = now; }
+    if (++c.n > 30) { ferma[id] = now + 3000; return; }
     var rh = g.getBoundingClientRect().height, sc = g.offsetHeight ? rh / g.offsetHeight : 1;   /* con lo zoom del tab i px dello schermo non sono quelli del CSS */
     if (!(sc > 0.3)) sc = 1;
     var h = Math.round((rh + d) / sc);
+    if (!g.hasAttribute('data-fondo')) {   /* ricordo le misure del tab, per rimetterle quando la finestra cambia misura */
+      g._fondoOrig = (k.h ? ['height', 'max-height', 'min-height', '--p8h'] : ['max-height', 'min-height']).map(function (p) {   /* h: tab che si adattano da un valore loro (variabile --p8h, altezza del tab) */ return [p, g.style.getPropertyValue(p), g.style.getPropertyPriority(p)]; });
+      g.setAttribute('data-fondo', '1');
+    }
     g.style.setProperty('height', h + 'px', 'important'); g.style.setProperty('max-height', h + 'px', 'important'); g.style.setProperty('min-height', '0px', 'important');
-    if (k === '#piSplit') g.style.setProperty('--p8h', h + 'px');
-    setTimeout(allinea, 90);
+    if (k.g === '#piSplit') g.style.setProperty('--p8h', h + 'px');
   }
-  function osserva() {
-    var tab = tabVisibile(); if (!tab || !window.ResizeObserver) return;
-    if (ro) ro.disconnect();
-    ro = new ResizeObserver(function () { clearTimeout(roT); roT = setTimeout(allinea, 220); });
-    ro.observe(tab);
+  /* ResizeObserver: arriva dopo il layout e prima del disegno, anche quando il tab si adatta dopo il mio giro nello stesso fotogramma */
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { try { allinea(); } catch (e) {} }) : null, visto = null;
+  function osserva(tab) {
+    if (!ro || tab === visto) return; visto = tab; ro.disconnect(); if (!tab) return;
+    var k = REGOLE[tab.id.slice(4)]; if (!k) return;
+    var g = k.g === '@tab' ? tab : tab.querySelector(k.g); if (g) ro.observe(g);
+    [].forEach.call(tab.querySelectorAll(k.c || CARD), function (c) { ro.observe(c); });
   }
-  function dopo() { osserva(); [520, 1200].forEach(function (ms) { setTimeout(allinea, ms); }); }
+  function giro() { requestAnimationFrame(giro); if (!document.hidden) { try { var t = tabVisibile(); osserva(t); allinea(); } catch (e) {} } }
+  /* la finestra cambia misura: prima che i tab si adattino (capture) rimetto le loro misure, poi la correzione riparte dal loro calcolo */
+  function pulisci() {
+    [].forEach.call(document.querySelectorAll('[data-fondo]'), function (g) {
+      (g._fondoOrig || []).forEach(function (o) { if (o[1]) g.style.setProperty(o[0], o[1], o[2]); else g.style.removeProperty(o[0]); });
+      g.removeAttribute('data-fondo'); g._fondoOrig = null;
+    });
+    conta = {}; ferma = {};
+  }
+  window.addEventListener('resize', pulisci, true);
   window.croFondoUnico = allinea;
-  window.addEventListener('resize', function () { clearTimeout(dopo._w); dopo._w = setTimeout(dopo, 200); });
-  window.addEventListener('load', function () {
-    setTimeout(function () {   /* l'ultima a avvolgere switchTab: parte dopo gli adattamenti dei tab */
-      var st = window.switchTab; if (typeof st === 'function' && !st._fondo) { window.switchTab = function () { var r = st.apply(this, arguments); dopo(); return r; }; window.switchTab._fondo = 1; }
-      dopo();
-      if (window.MutationObserver) {   /* anche quando un tab si apre senza passare da switchTab (es. Funzionalità) */
-        var mo = new MutationObserver(function () { clearTimeout(mo._t); mo._t = setTimeout(dopo, 30); });
-        [].forEach.call(document.querySelectorAll('.tab-content'), function (tc) { mo.observe(tc, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); });
-      }
-    }, 0);
-  });
+  allinea.misura = function (tab) { var k = REGOLE[tab.id.slice(4)]; return k ? fondoCard(tab, k.c || CARD) : 0; };
+  requestAnimationFrame(giro);
 })();
 </script>
 <!-- [[CRO:JS-FONDO-UNICO-FINE]] -->
