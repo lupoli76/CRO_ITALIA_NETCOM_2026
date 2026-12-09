@@ -4,13 +4,18 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 072  (rev. pubblicata: V12.26 | 072 | Dic 2026)              ║
+║   Versione: 12.26 | 073  (rev. pubblicata: V12.26 | 073 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 073 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   VERIFICA ROUTING CURRENT SU REVOLUTION                                         ║
+║   - «Alternativa valida oggi» resta ferma cambiando vista o terminazioni         ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 072 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34171,7 +34176,7 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 072 | Dic 2026</div>
+<div class="version-tag">V12.26 | 073 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -34494,7 +34499,7 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
 
 <!-- V12.26|034: Verifica Routing Current su Revolution -->
                 <div class="feature-card" data-cat="analisi" data-tags="novita verifica routing current revolution subpath ots instradamento nni swap c-fos r-fos transito new features" style="border-left: 3px solid #0f766e;">
-                  <div class="feature-header"><h3 class="feature-title" style="color: #0f766e;">🧵 Verifica Routing Current su Revolution</h3><span class="feature-badge" style="background: #ecfdf5; color: #047857;">Nuovo V12.26 | 034 · agg. 072</span></div>
+                  <div class="feature-header"><h3 class="feature-title" style="color: #0f766e;">🧵 Verifica Routing Current su Revolution</h3><span class="feature-badge" style="background: #ecfdf5; color: #047857;">Nuovo V12.26 | 034 · agg. 073</span></div>
                   <p class="feature-desc">Tab del menu <strong>Analisi Extra</strong> (prima voce, dalla V12.26 | 036). Per ogni Subpath Current (MNE…) mostra la porta di partenza, quella di arrivo e il routing dei cavi letti dagli instradamenti NNI, con lo stato dell’OTS e i casi con più OTS (somma con centrale di transito, instradamenti diversi o uguali, OTS senza instradamento su NNI). Clic su una riga: finestra con il routing in ▦ Tabella Unica (predefinita, terminazioni compatte o complete) o 🧾 Instradamento NNI riga per riga (Compatte una riga per cavo, Complete una per posizione), barra fissa del routing con l’evidenza delle C-FOS da fissare e scorrere, l’alternativa Revolution e la verifica delle C-FOS sui DB RA e RC del CRO. Copia per il modello Swap ed Excel a cinque fogli. Suggerimenti mentre scrivi, «🧼 Reset Tab» ed esempi animati a tabella vuota. Per ora Nord Est.</p>
                   <div class="feature-specs"><span class="spec-tag">Subpath Current</span><span class="spec-tag">Tabella Unica</span><span class="spec-tag">Routing C-FOS e centrali</span><span class="spec-tag">DB RA e RC</span><span class="spec-tag">Modello Swap</span></div>
                 </div>
@@ -35465,8 +35470,18 @@ body.dark-mode #tab-docs pre[style*="background: #1f2937"] {
             <div class="cl-list">
               <details class="cl-item" open style="--cl-accent: #334155;">
                 <summary class="cl-sum">
-                  <span class="cl-ver">🧭 Novità V12.26 | 072 | Dic 2026</span>
+                  <span class="cl-ver">🧭 Novità V12.26 | 073 | Dic 2026</span>
                   <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Alternativa valida senza sfarfallio</strong> (Verifica Routing Current su Revolution): passando fra «▦ Tabella Unica» e «🧾 Instradamento NNI» o fra Terminazioni Compatte e Complete, il riquadro «🧭 Alternativa valida oggi» resta al suo posto. Prima spariva e ricompariva dopo circa un secondo.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #334155;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🧭 Novità V12.26 | 072 | Dic 2026</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -57230,7 +57245,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 072 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 073 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -57250,6 +57265,18 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
               <details open style="border:1px solid #334155;border-radius:12px;overflow:hidden;background:#f8fafc;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#0f172a;display:flex;align-items:center;gap:0.5rem;background:#e2e8f0;">
+            🧭 V12.26 | 073 | Dic 2026 | Verifica Routing: l’alternativa valida non si ricalcola cambiando vista
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>La finestra del Subpath si ridisegna quando si cambia Vista (Tabella Unica, Instradamento NNI) o Terminazioni (Compatte, Complete). Il riquadro «🧭 Alternativa valida oggi» ripartiva ogni volta da «Calcolo con la Ricerca Unificata…» e si riempiva dopo circa un secondo. Ora il riquadro calcolato resta in memoria per quella coppia di centrali e torna subito, identico.</li>
+              <li>Si ricalcola solo se cambiano i filtri di stato del tab Unificato, o alla riapertura del CRO.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #334155;border-radius:12px;overflow:hidden;background:#f8fafc;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#0f172a;display:flex;align-items:center;gap:0.5rem;background:#e2e8f0;">
             🧭 V12.26 | 072 | Dic 2026 | Verifica Routing: alternativa valida con RA a estremo T3; foto della Rete Current; DB RC 09/12/2026
           </summary>
@@ -89800,7 +89827,7 @@ div[style*="background:#f3f4f6"] label:hover span {
     } catch (e) { console.error('[V12.26|072 miglior percorso Unificato]', e); ris = null; }
     _uMigliorCache[ck] = ris; return ris;
   };
-  window._croUMigliorReset = function () { Object.keys(_uMigliorCache).forEach(function (k) { delete _uMigliorCache[k]; }); };
+  window._croUMigliorReset = function () { Object.keys(_uMigliorCache).forEach(function (k) { delete _uMigliorCache[k]; }); if (typeof window.croVrcAltReset === 'function') window.croVrcAltReset(); };   /* V12.26|073: con i filtri dell'Unificato cambiati si ricalcola anche il riquadro */
   /* apre la Ricerca Unificata già impostata e la lancia */
   window._croUApri = function (daL, aL) {
     if (typeof window.switchTab === 'function') window.switchTab('search-unified');
@@ -115855,7 +115882,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 072';
+  var REVISIONE = 'V12.26 | 073';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -125531,10 +125558,12 @@ function eqRiga(o) {
   return '<div class="eq" title="Subpath Revolution con le stesse centrali di partenza e arrivo del Subpath Current (★ = alternativa Revolution: niente RA con estremo T3, attivo, meno C-FOS, meno km)">★ Alternativa: ' + E.slice(0, 2).map(function (m) { return m.r.db + ' ' + esc(idBreve(m.r)); }).join(' · ') + (E.length > 2 ? ' +' + (E.length - 2) : '') + '</div>';
 }
 function t3Di(r) { return String(r.ta) === '3' ? r.a : r.z; }   /* V12.26|072: la centrale T3 della RA */
-var ALTV = [], ALTN = 0;
+var ALTV = [], ALTN = 0, ALTH = {};   /* V12.26|073: ALTH = riquadro già calcolato per coppia di centrali */
+window.croVrcAltReset = function () { ALTH = {}; };
 function altValida(o, E) {   /* V12.26|072: RA solo con estremo T3 e nessuna RC con le stesse centrali: Miglior percorso complessivo dell'Unificato */
   if (!o.t || !E.length || E.some(function (m) { return m.ottimo || m.r.db === 'RC'; }) || !E.some(function (m) { return m.t3; })) return '';
   var id = 'avl' + (++ALTN), da = o.t.da, a = o.t.a;
+  if (ALTH[da + '>' + a]) return '<div class="eqb av" id="' + id + '">' + ALTH[da + '>' + a] + '</div>';   /* V12.26|073: già calcolato: cambiando vista o terminazioni il riquadro resta, senza sparire e ricomparire */
   setTimeout(function () { riempiAlt(id, da, a, E); }, 40);
   return '<div class="eqb av" id="' + id + '"><div class="t">🧭 Alternativa valida oggi</div><div class="nota">Calcolo con la Ricerca Unificata…</div></div>';
 }
@@ -125559,7 +125588,7 @@ function riempiAlt(id, da, a, E) {
       return '<b class="mono">' + esc(etRev(r)) + '</b> (T' + esc(ta) + ' ➜ T' + esc(tz) + (r.km && isFinite(parseFloat(r.km)) ? ', ' + kmIt(parseFloat(r.km)) + ' km' : '') + ')';
     }).join(' o ') + '. È solo un suggerimento: nei DB non cambia nulla.</div>';
   }
-  el.innerHTML = h;
+  ALTH[da + '>' + a] = h; el.innerHTML = h;
 }
 window.croVrcUni = function (i) { var M = ALTV[i]; if (!M) return; chiudiPop(); window._croUApri(M.daL, M.aL); };
 function eqBlocco(o) {
