@@ -4,13 +4,20 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 094  (rev. pubblicata: V12.26 | 094 | Dic 2026)              ║
+║   Versione: 12.26 | 095  (rev. pubblicata: V12.26 | 095 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 095 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   OVERVIEW · DATABASE RETE REVOLUTION                                            ║
+║   - Label sotto il numero delle 8 card più grande di 2 pt (da 8 a 10 pt circa),  ║
+║     sempre su una riga; su schermi bassi o stretti un po  meno per restare       ║
+║     dentro la card e la pagina                                                   ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 094 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34116,6 +34123,12 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
 #tab-home .cpt-card{gap:.3rem;padding-top:.5rem;padding-bottom:.5rem}
 }
 </style>
+<style id="croOv095">
+/* V12.26|095 · Overview: label delle 8 card dei DB più grande di 2 pt (da 8 a 10 pt circa), su una riga */
+#tab-home .cpt-card.db .db-stats .stat-label{font-size:.85rem!important;line-height:1.2;white-space:nowrap}
+@media (max-height:790px){ #tab-home .cpt-card.db .db-stats .stat-label{font-size:.79rem!important} }
+@media (max-height:710px),(max-width:1450px){ #tab-home .cpt-card.db .db-stats .stat-label{font-size:.72rem!important} }
+</style>
 </head>
 
 <!-- ╔═══════════════════════════════════════════════════════════════════════════════╗
@@ -34499,7 +34512,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 094 | Dic 2026</div>
+<div class="version-tag">V12.26 | 095 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -35823,10 +35836,20 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #1d4ed8;">
+              <details class="cl-item" open style="--cl-accent: #475569;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🗄 Novità V12.26 | 095 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Overview, Database Rete Revolution</strong>: nelle 8 card dei DB RA e RC la label sotto il numero (Collegamenti Attivi RA, Centrali Univoche, Zone Geografiche, Collegamenti Non Attivi…) è più grande di 2 pt, da 8 a 10 pt circa, e resta su una riga. Su schermi bassi o stretti cresce un po’ meno, per restare dentro la card e nella pagina.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #1d4ed8;">
                 <summary class="cl-sum">
                   <span class="cl-ver">🗺️ Novità V12.26 | 094 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -57691,7 +57714,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 094 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 095 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -57710,7 +57733,19 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #1d4ed8;border-radius:12px;overflow:hidden;background:#eff6ff;">
+              <details open style="border:1px solid #475569;border-radius:12px;overflow:hidden;background:#f8fafc;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#334155;display:flex;align-items:center;gap:0.5rem;background:#e2e8f0;">
+            🗄 V12.26 | 095 | Dic 2026 | Overview: label delle card dei DB più grande
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>&lt;style id="croOv095"&gt;</code>: <code>#tab-home .cpt-card.db .db-stats .stat-label</code> a 0,85rem (prima 0,68rem), <code>white-space:nowrap</code>; 0,79rem sotto 790 px di altezza; 0,72rem sotto 710 px di altezza o 1450 px di larghezza.</li>
+              <li>Verifica alle 8 risoluzioni di prova e a 1915×935: label su una riga, nessuna fuori dalla card, card allineate ai bottoni; dove la 094 non faceva scorrere la pagina non la fa scorrere nemmeno la 095.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #1d4ed8;border-radius:12px;overflow:hidden;background:#eff6ff;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#1e3a8a;display:flex;align-items:center;gap:0.5rem;background:#dbeafe;">
             🗺️ V12.26 | 094 | Dic 2026 | Maps solo dei percorsi spuntati e modello Tracciati KMZ una volta ogni 10 secondi
           </summary>
@@ -116613,7 +116648,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 094';
+  var REVISIONE = 'V12.26 | 095';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
