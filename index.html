@@ -4,13 +4,26 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 093  (rev. pubblicata: V12.26 | 093 | Dic 2026)              ║
+║   Versione: 12.26 | 094  (rev. pubblicata: V12.26 | 094 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 094 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   MAPS DEI RISULTATI RC E UNIFICATO                                              ║
+║   - Con la barra di export aperta e dei percorsi spuntati, 🗺️ Maps (Percorsi     ║
+║     Std e Std + Div) mostra solo quelli spuntati, con il loro numero; un Div     ║
+║     resta se spuntato o, senza caselle sui Div, se è spuntato il suo Std         ║
+║   - Senza barra o senza spunte la mappa mostra tutto, come prima                 ║
+║   MODELLO TRACCIATI KMZ                                                          ║
+║   - Un modello ogni 10 secondi per tab: TXT ed Excel di fila ne scaricano uno    ║
+║     solo; un avviso dice fra quanti secondi si può riscaricare                   ║
+║   DATABASE                                                                       ║
+║   - DB RC del 14/12/2026 (DB RA del 11/12/2026)                                  ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 093 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34486,7 +34499,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 093 | Dic 2026</div>
+<div class="version-tag">V12.26 | 094 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -35810,10 +35823,22 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #047857;">
+              <details class="cl-item" open style="--cl-accent: #1d4ed8;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🗺️ Novità V12.26 | 094 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>🗺️ Maps solo dei percorsi spuntati</strong>: nei tab <strong>RC</strong> e <strong>Unificato</strong>, con la barra di export aperta e dei percorsi spuntati, i bottoni 🗺️ Maps della finestra del risultato (Percorsi Std e Std + Div) mostrano solo quelli, con il loro numero. Un Div resta se è spuntato o, quando i Div non hanno caselle, se è spuntato il suo Std. Senza barra aperta o senza spunte la mappa mostra tutti i percorsi, come prima.</li>
+    <li><strong>📄 Modello Tracciati KMZ una volta sola</strong>: con l’interruttore KMZ acceso il modello «Tracciati KMZ per archi DWDM» si scarica al massimo una volta ogni 10 secondi per tab: facendo TXT ed Excel uno dopo l’altro arriva una volta sola. Un avviso dice fra quanti secondi si può riscaricare.</li>
+    <li><strong>🗄 Database</strong>: DB RC del 14/12/2026 (DB RA del 11/12/2026).</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #047857;">
                 <summary class="cl-sum">
                   <span class="cl-ver">🏠 Novità V12.26 | 093 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -41387,7 +41412,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   <li><p style="margin-top: 1rem;">
     <strong>📊 Export XLSX</strong>: dalla stessa barra si ottiene un foglio di calcolo con sei schede. <em>Riepilogo</em> ha una riga per percorso con i colori della tabella a video, la distanza divisa per tratta e, con i costi attivi, la stima e il dettaglio. <em>Note</em> raccoglie Nota Lavorante, Nota File Condiviso, <em>Routing Subpath</em> e Note Costi, già pronte da incollare in pratica. Seguono <em>Dati Servizio</em>, <em>Centrali</em>, <em>Collegamenti</em> e <em>KMZ</em>. In <em>Routing Subpath</em> la sequenza è scritta nei modi in uso: con la virgola e con il più, e in più con i separatori di rete quando il percorso attraversa il backbone. Per la RA compare il SubPath, non l’IdCollegamento intero.</p>
     </li>
-                  <li><strong style="color: #004C99;">📄 Modello KMZ</strong>: nella barra di export l’interruttore <strong>KMZ</strong>, sotto la scritta <em>Modello</em>, fa scaricare insieme al file anche il modello <strong>Tracciati KMZ per archi DWDM</strong> già compilato: una riga per ogni collegamento dei percorsi selezionati, con i percorsi separati fra loro. Il nome del file riporta il riferimento di fattibilità scritto in <strong>Rif. Std</strong> o <strong>Rif. Div</strong>, se c’è, e la data. L’interruttore vale per quell’export soltanto: non modifica il TXT né l’XLSX, si aggiunge.</li>
+                  <li><strong style="color: #004C99;">📄 Modello KMZ</strong>: nella barra di export l’interruttore <strong>KMZ</strong>, sotto la scritta <em>Modello</em>, fa scaricare insieme al file anche il modello <strong>Tracciati KMZ per archi DWDM</strong> già compilato: una riga per ogni collegamento dei percorsi selezionati, con i percorsi separati fra loro. Il nome del file riporta il riferimento di fattibilità scritto in <strong>Rif. Std</strong> o <strong>Rif. Div</strong>, se c’è, e la data. L’interruttore vale per quell’export soltanto: non modifica il TXT né l’XLSX, si aggiunge. <strong>Dalla V12.26 | 094</strong> il modello arriva al massimo una volta ogni 10 secondi per tab: facendo TXT ed Excel uno dopo l’altro si scarica una volta sola, e un avviso dice fra quanti secondi si può riscaricare.</li>
                   <li><strong style="color: #004C99;">📋 Rif. Std e Rif. Div</strong>: due caselle nella barra di export dove scrivere il riferimento della fattibilità, per esempio <em>SDF-2024-001</em>. Non entrano nel calcolo: finiscono nel nome dei file esportati e nel modello KMZ, così i file arrivano già riconoscibili a chi li riceve.</li>
                   <li><strong style="color: #004C99;">🧹 Pulisci Tabella</strong>: svuota la tabella dei risultati e lascia stare i campi, al contrario di <strong>Reset Campi</strong> che svuota i campi e lascia la tabella. <strong>Reset Tab</strong> fa tutte e due le cose. Dalla V12.26 | 001 sta nel gruppo «Azioni Risultati» della finestra del risultato.</li>
                   <li><p style="margin-top: 1rem;">
@@ -41408,7 +41433,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   <li><strong style="color: #004C99;">🧵 Filtro Solo C-FOS OK</strong>: resta acceso anche fra una ricerca e l'altra. Quando nasconde dei Div, una riga gialla prima del primo Div dice quanti sono nascosti; il bottone <em>Mostra tutti i Div</em> spegne il filtro. Con i Div Zona A e Zona B il filtro di solito li nasconde tutti, perché la zona non ridiscussa coincide con lo Std e ne condivide le C-FOS. Anche le righe Zona A e Zona B sotto un Div si confrontano con lo Std.</li>
                   <li><strong style="color: #004C99;">🎯 Ambito dei vincoli</strong>: accanto a ogni <em>Sel. Multipla</em> c'è un interruttore a tre stati. <em>Entrambi</em>, il default, applica il vincolo allo Std e ai Div; <em>Solo Std</em> lo applica solo allo Std; <em>Solo Div</em> solo ai Div. Il campo con ambito ristretto ha il bordo a sinistra e l'etichetta <em>SOLO STD</em> (blu) o <em>SOLO DIV</em> (viola), e una riga accanto al conteggio dei percorsi li elenca. I Div usano i vincoli e gli ambiti della ricerca Std: se cambi un interruttore, rilancia <strong>Calcola</strong>. I Div rispettano anche i vincoli sui collegamenti, che prima non arrivavano al loro calcolo. Un obbligo su <em>Entrambi</em> porta Std e Div sullo stesso punto, quindi i Div escono parziali o non escono: per obbligare lo Std e lasciare libero il Div si usa <em>Solo Std</em>.</li>
                   <li><strong style="color: #004C99;">🌍 Google Earth</strong>: sotto il 🔗 di ogni percorso c'è il 🌍. Copia negli appunti il KML del percorso, da incollare in Google Earth Pro con Ctrl+V nel pannello Luoghi; dalla finestra si può anche scaricare KMZ o KML. Ogni tratta C-FOS è disegnata come percorso urbano più breve (pedonale, senza sensi unici) fra le sue due centrali: non è il tracciato reale del cavo. Dorsale RTN, collegamenti senza C-FOS e le poche coppie senza percorso sono linee dirette.</li>
-                              <li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">🗺️ Maps in finestra (V12.26 | 002)</strong>: i bottoni «🗺️ Maps» (barra export e righe della tabella) aprono la mappa in una finestra grande sopra il tab di ricerca, senza cambiare tab. La finestra si sposta trascinando la testata (doppio clic: torna nella posizione iniziale) e si chiude con ✕, Esc o un clic fuori; il tab di ricerca e la finestra del risultato restano come erano.</p> </li>
+                              <li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">🗺️ Maps in finestra (V12.26 | 002)</strong>: i bottoni «🗺️ Maps» (barra export e righe della tabella) aprono la mappa in una finestra grande sopra il tab di ricerca, senza cambiare tab. La finestra si sposta trascinando la testata (doppio clic: torna nella posizione iniziale) e si chiude con ✕, Esc o un clic fuori; il tab di ricerca e la finestra del risultato restano come erano.</p> </li><li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">🗺️ Maps solo dei percorsi spuntati (V12.26 | 094)</strong>: con la barra di export aperta e dei percorsi spuntati, i bottoni 🗺️ Maps della finestra del risultato (Percorsi Std e Std + Div) portano sulla mappa solo quelli spuntati, con il loro numero (per esempio Percorso 1, 3 e 5). Un Div resta se è spuntato o, quando i Div non hanno caselle, se è spuntato il suo Std. Senza barra aperta o senza spunte la mappa mostra tutti i percorsi.</p> </li>
               <li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">📊 Riapri Risultato (V12.26 | 006–008)</strong>: accanto a «⚡ Calcola» c’è sempre il bottone <b>📊 Riapri Risultato</b>. Prima della prima ricerca è grigio. Chiusa la finestra del risultato (✕, Esc o clic fuori) compare per 4 secondi un avviso sotto il bottone, che lampeggia due volte: un clic riapre la finestra com’era, senza ricalcolare; il suggerimento dice quale ricerca riapre (percorso e numero dei percorsi). Se cambi un campo della configurazione (centrali, vincoli e ambiti, numeri, DC, POP, RTN, Solo RC, Filtri Stati) il bottone torna grigio: serve un nuovo ⚡ Calcola; rimettendo i valori di prima si riaccende. Se premi «⚡ Calcola» con gli stessi parametri il tool chiede «Hai già il risultato di questa ricerca»: «📊 Riapri Risultato», «⚡ Ricalcola» o «Annulla» (anche Esc). La stessa finestra si riapre anche con «Apri» nella card «🏆 Miglior percorso dell’ultima ricerca». Dopo un refresh della pagina il risultato non c’è più: si usa «↻ Richiama Ultima Ricerca».</p> </li>
                   <li><p style="margin-top: 1rem;">
     <strong style="color: #004C99;">🔀 Div già calcolati ed export Std + Div</strong>: chiudendo la finestra dei Div i Div restano in memoria e il bottone diventa <strong>🔀 Riapri Div (n)</strong>, che li riapre senza ricalcolo (il tool tiene i Div di un solo Std alla volta). Nell’export <strong>Std + Div</strong> sotto lo Std compare la riga <strong>«🔀 Div del percorso N»</strong> con i Div spuntati e il bottone <strong>Scegli i Div da esportare</strong>: apre la finestra dei Div con le caselle e, chiudendola, la scelta resta. Spuntando uno Std con Div calcolati una mini finestra chiede <strong>Scegli i Div</strong> o <strong>Solo lo Std</strong> (V12.26 | 030–031).</p>
@@ -42939,7 +42964,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   <li><p style="margin-top: 1rem;">
     <strong>📄 Export TXT</strong>: il file è uguale in tutti i tab e in tutte le combinazioni, Std, Div e Std + Div. Per ogni percorso trovi un riquadro di testa con distanza e collegamenti, l’elenco delle centrali, il riquadro dei collegamenti con numero, distanza per rete e mix, le righe di dettaglio con distanza e stato, il riquadro degli identificativi separati da virgola e da più, poi <em>Routing C-FOS</em>, <em>Routing OTS</em>, <em>Verifica e Info NNI</em> e l’elenco delle C-FOS da allegare alla richiesta dei file KMZ. Fra un percorso e il successivo c’è una doppia riga di separazione. Il nome del file segue sempre lo stesso schema: <code>[SdF] CRO RA Std • partenza - arrivo [data]</code>, con la sezione della fattibilità davanti quando è compilata.</p>
     </li>
-                  <li><strong style="color: #004C99;">📄 Modello KMZ</strong>: nella barra di export l’interruttore <strong>KMZ</strong>, sotto la scritta <em>Modello</em>, fa scaricare insieme al file anche il modello <strong>Tracciati KMZ per archi DWDM</strong> già compilato: una riga per ogni collegamento dei percorsi selezionati, con i percorsi separati fra loro. Il nome del file riporta il riferimento di fattibilità scritto in <strong>Rif. Std</strong> o <strong>Rif. Div</strong>, se c’è, e la data. L’interruttore vale per quell’export soltanto: non modifica il TXT né l’XLSX, si aggiunge.</li>
+                  <li><strong style="color: #004C99;">📄 Modello KMZ</strong>: nella barra di export l’interruttore <strong>KMZ</strong>, sotto la scritta <em>Modello</em>, fa scaricare insieme al file anche il modello <strong>Tracciati KMZ per archi DWDM</strong> già compilato: una riga per ogni collegamento dei percorsi selezionati, con i percorsi separati fra loro. Il nome del file riporta il riferimento di fattibilità scritto in <strong>Rif. Std</strong> o <strong>Rif. Div</strong>, se c’è, e la data. L’interruttore vale per quell’export soltanto: non modifica il TXT né l’XLSX, si aggiunge. <strong>Dalla V12.26 | 094</strong> il modello arriva al massimo una volta ogni 10 secondi per tab: facendo TXT ed Excel uno dopo l’altro si scarica una volta sola, e un avviso dice fra quanti secondi si può riscaricare.</li>
                   <li><strong style="color: #004C99;">📋 Rif. Std e Rif. Div</strong>: due caselle nella barra di export dove scrivere il riferimento della fattibilità, per esempio <em>SDF-2024-001</em>. Non entrano nel calcolo: finiscono nel nome dei file esportati e nel modello KMZ, così i file arrivano già riconoscibili a chi li riceve.</li>
                   <li><strong style="color: #004C99;">🧹 Pulisci Tabella</strong>: svuota la tabella dei risultati e lascia stare i campi, al contrario di <strong>Reset Campi</strong> che svuota i campi e lascia la tabella. <strong>Reset Tab</strong> fa tutte e due le cose. Dalla V12.26 | 001 sta nel gruppo «Azioni Risultati» della finestra del risultato.</li>
                   <li><p style="margin-top: 1rem;">
@@ -43794,7 +43819,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   <li><p style="margin-top: 1rem;">
     <strong>📊 Export XLSX</strong>: dalla stessa barra si ottiene un foglio di calcolo con sei schede. <em>Riepilogo</em> ha una riga per percorso con i colori della tabella a video, la distanza divisa per tratta e, con i costi attivi, la stima e il dettaglio. <em>Note</em> raccoglie Nota Lavorante, Nota File Condiviso, <em>Routing Subpath</em> e Note Costi, già pronte da incollare in pratica. Seguono <em>Dati Servizio</em>, <em>Centrali</em>, <em>Collegamenti</em> e <em>KMZ</em>. In <em>Routing Subpath</em> la sequenza è scritta nei modi in uso: con la virgola e con il più, e in più con i separatori di rete quando il percorso attraversa il backbone. Per la RA compare il SubPath, non l’IdCollegamento intero.</p>
     </li>
-                  <li><strong style="color: #004C99;">📄 Modello KMZ</strong>: nella barra di export l’interruttore <strong>KMZ</strong>, sotto la scritta <em>Modello</em>, fa scaricare insieme al file anche il modello <strong>Tracciati KMZ per archi DWDM</strong> già compilato: una riga per ogni collegamento dei percorsi selezionati, con i percorsi separati fra loro. Il nome del file riporta il riferimento di fattibilità scritto in <strong>Rif. Std</strong> o <strong>Rif. Div</strong>, se c’è, e la data. L’interruttore vale per quell’export soltanto: non modifica il TXT né l’XLSX, si aggiunge.</li>
+                  <li><strong style="color: #004C99;">📄 Modello KMZ</strong>: nella barra di export l’interruttore <strong>KMZ</strong>, sotto la scritta <em>Modello</em>, fa scaricare insieme al file anche il modello <strong>Tracciati KMZ per archi DWDM</strong> già compilato: una riga per ogni collegamento dei percorsi selezionati, con i percorsi separati fra loro. Il nome del file riporta il riferimento di fattibilità scritto in <strong>Rif. Std</strong> o <strong>Rif. Div</strong>, se c’è, e la data. L’interruttore vale per quell’export soltanto: non modifica il TXT né l’XLSX, si aggiunge. <strong>Dalla V12.26 | 094</strong> il modello arriva al massimo una volta ogni 10 secondi per tab: facendo TXT ed Excel uno dopo l’altro si scarica una volta sola, e un avviso dice fra quanti secondi si può riscaricare.</li>
                   <li><strong style="color: #004C99;">📋 Rif. Std e Rif. Div</strong>: due caselle nella barra di export dove scrivere il riferimento della fattibilità, per esempio <em>SDF-2024-001</em>. Non entrano nel calcolo: finiscono nel nome dei file esportati e nel modello KMZ, così i file arrivano già riconoscibili a chi li riceve.</li>
                   <li><strong style="color: #004C99;">🧹 Pulisci Tabella</strong>: svuota la tabella dei risultati e lascia stare i campi, al contrario di <strong>Reset Campi</strong> che svuota i campi e lascia la tabella. <strong>Reset Tab</strong> fa tutte e due le cose. Dalla V12.26 | 001 sta nel gruppo «Azioni Risultati» della finestra del risultato, con Verifica Div.</li>
                   <li><p style="margin-top: 1rem;">
@@ -43815,7 +43840,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   <li><strong style="color: #004C99;">🧵 Filtro Solo C-FOS OK</strong>: resta acceso anche fra una ricerca e l'altra. Quando nasconde dei Div, una riga gialla prima del primo Div dice quanti sono nascosti; il bottone <em>Mostra tutti i Div</em> spegne il filtro. Con i Div Zona A e Zona B il filtro di solito li nasconde tutti, perché la zona non ridiscussa coincide con lo Std e ne condivide le C-FOS. Anche le righe Zona A e Zona B sotto un Div si confrontano con lo Std.</li>
                   <li><strong style="color: #004C99;">🎯 Ambito dei vincoli</strong>: accanto a ogni <em>Sel. Multipla</em> c'è un interruttore a tre stati. <em>Entrambi</em>, il default, applica il vincolo allo Std e a tutti i Div; <em>Solo Std</em> lo applica solo allo Std; <em>Solo Div</em> solo ai Div, compresi Div Zona A, Zona B, A+B, le righe Zona A e Zona B sotto un Div e i Div parziali. Il campo con ambito ristretto ha il bordo a sinistra e l'etichetta <em>SOLO STD</em> (blu) o <em>SOLO DIV</em> (viola), e una riga accanto al conteggio dei percorsi li elenca. I vincoli dei Div si rileggono a ogni clic su un bottone Div: se nel frattempo hai cambiato un interruttore, la riga lo segnala con <em>Div calcolati con</em>. Un obbligo su <em>Entrambi</em> porta Std e Div sullo stesso punto, quindi i Div escono parziali o non escono: per obbligare lo Std e lasciare libero il Div si usa <em>Solo Std</em>.</li>
                   <li><strong style="color: #004C99;">🌍 Google Earth</strong>: sotto il 🔗 di ogni percorso c'è il 🌍. Copia negli appunti il KML del percorso, da incollare in Google Earth Pro con Ctrl+V nel pannello Luoghi; dalla finestra si può anche scaricare KMZ o KML. Ogni tratta C-FOS è disegnata come percorso urbano più breve (pedonale, senza sensi unici) fra le sue due centrali: non è il tracciato reale del cavo. Dorsale RTN, collegamenti senza C-FOS e le poche coppie senza percorso sono linee dirette.</li>
-                              <li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">🗺️ Maps in finestra (V12.26 | 002)</strong>: i bottoni «🗺️ Maps» (barra export e righe della tabella) aprono la mappa in una finestra grande sopra il tab di ricerca, senza cambiare tab. La finestra si sposta trascinando la testata (doppio clic: torna nella posizione iniziale) e si chiude con ✕, Esc o un clic fuori; il tab di ricerca e la finestra del risultato restano come erano.</p> </li>
+                              <li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">🗺️ Maps in finestra (V12.26 | 002)</strong>: i bottoni «🗺️ Maps» (barra export e righe della tabella) aprono la mappa in una finestra grande sopra il tab di ricerca, senza cambiare tab. La finestra si sposta trascinando la testata (doppio clic: torna nella posizione iniziale) e si chiude con ✕, Esc o un clic fuori; il tab di ricerca e la finestra del risultato restano come erano.</p> </li><li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">🗺️ Maps solo dei percorsi spuntati (V12.26 | 094)</strong>: con la barra di export aperta e dei percorsi spuntati, i bottoni 🗺️ Maps della finestra del risultato (Percorsi Std e Std + Div) portano sulla mappa solo quelli spuntati, con il loro numero (per esempio Percorso 1, 3 e 5). Un Div resta se è spuntato o, quando i Div non hanno caselle, se è spuntato il suo Std. Senza barra aperta o senza spunte la mappa mostra tutti i percorsi.</p> </li>
               <li><p style="margin-top: 1rem;"> <strong style="color: #004C99;">📊 Riapri Risultato (V12.26 | 006–008)</strong>: accanto a «⚡ Calcola» c’è sempre il bottone <b>📊 Riapri Risultato</b>. Prima della prima ricerca è grigio. Chiusa la finestra del risultato (✕, Esc o clic fuori) compare per 4 secondi un avviso sotto il bottone, che lampeggia due volte: un clic riapre la finestra com’era, senza ricalcolare; il suggerimento dice quale ricerca riapre (percorso e numero dei percorsi). Se cambi un campo della configurazione (centrali, vincoli e ambiti, numeri, DC, POP, RTN, Solo RC, Filtri Stati) il bottone torna grigio: serve un nuovo ⚡ Calcola; rimettendo i valori di prima si riaccende. Se premi «⚡ Calcola» con gli stessi parametri il tool chiede «Hai già il risultato di questa ricerca»: «📊 Riapri Risultato», «⚡ Ricalcola» o «Annulla» (anche Esc). La stessa finestra si riapre anche con «Apri» nella card «🏆 Miglior percorso dell’ultima ricerca». Dopo un refresh della pagina il risultato non c’è più: si usa «↻ Richiama Ultima Ricerca».</p> </li>
                   <li><p style="margin-top: 1rem;">
     <strong style="color: #004C99;">🔀 Div già calcolati ed export Std + Div</strong>: chiudendo la finestra dei Div i Div restano in memoria e il bottone diventa <strong>🔀 Riapri Div (n)</strong>, che li riapre senza ricalcolo, anche dopo i Div di un altro Std. Nell’export <strong>Std + Div</strong> sotto lo Std compare la riga <strong>«🔀 Div del percorso N»</strong> con i Div spuntati e il bottone <strong>Scegli i Div da esportare</strong>: apre la finestra dei Div con le caselle e, chiudendola, la scelta resta. Spuntando uno Std con Div calcolati una mini finestra chiede <strong>Scegli i Div</strong> o <strong>Solo lo Std</strong> (V12.26 | 030–031).</p>
@@ -55106,7 +55131,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 </summary>
                 <div style="margin-top:0.6rem;padding-left:1rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">
                   <p><strong>Scopo:</strong> Visualizza su mappa Leaflet/OpenStreetMap i percorsi calcolati, con tracciati geografici e marker per ogni centrale. Disponibile per tutti i tab (RC, RA, Unificato).</p>
-                  <p><strong>Come si usa:</strong> dopo il calcolo premi <strong>🗺️ Maps</strong> nella finestra del risultato (Percorsi Std o Std + Div, oppure sulla riga di un percorso). La mappa si apre in una finestra grande sopra il tab, con il pannello che elenca i percorsi: un clic su un percorso lo evidenzia. Si chiude con ✕, Esc o un clic fuori e si torna al tab com’era.</p>
+                  <p><strong>Come si usa:</strong> dopo il calcolo premi <strong>🗺️ Maps</strong> nella finestra del risultato (Percorsi Std o Std + Div, oppure sulla riga di un percorso). La mappa si apre in una finestra grande sopra il tab, con il pannello che elenca i percorsi: un clic su un percorso lo evidenzia. Si chiude con ✕, Esc o un clic fuori e si torna al tab com’era. Nei tab RC e Unificato, con la barra di export aperta e dei percorsi spuntati, la mappa mostra solo quelli (dalla V12.26 | 094).</p>
                   <p><strong>Cosa ottieni:</strong> Tracciato geografico con linee colorate (rosso RC, blu RA, viola Unificato). I marker mostrano nome sede e CLLI. Zoom automatico su tutti i percorsi visualizzati.</p>
                   <p><strong>Dalla V12.26 | 002:</strong> la mappa non è più un tab a parte: si apre in una finestra grande e spostabile dai bottoni Maps dei tre tab di ricerca; titolo e descrizione stanno nella testata della finestra e «Torna a Ricerca» è il ✕.</p>
                 </div>
@@ -57666,7 +57691,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 093 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 094 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -57685,7 +57710,20 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #047857;border-radius:12px;overflow:hidden;background:#f0fdf4;">
+              <details open style="border:1px solid #1d4ed8;border-radius:12px;overflow:hidden;background:#eff6ff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#1e3a8a;display:flex;align-items:center;gap:0.5rem;background:#dbeafe;">
+            🗺️ V12.26 | 094 | Dic 2026 | Maps solo dei percorsi spuntati e modello Tracciati KMZ una volta ogni 10 secondi
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>[[CRO:JS-MAPS-SELEZIONATI-094]]</code>: avvolge <code>openRoutesMapTabRC_StdOnly</code>, <code>openRoutesMapTabRC</code>, <code>openRoutesMapTabUNIFIED_StdOnly</code>, <code>openRoutesMapTabUNIFIED_All</code> e <code>updateRoutesListUnified</code>. Se <code>#rcSelBar</code> o <code>#unifiedSelBar</code> è visibile e ci sono <code>.expsm-row-cb</code> spuntate: RC passa alla mappa una copia filtrata di <code>routesDataMapRC</code> (baseIndex, altIndex) e la rimette subito; Unificato filtra l’elenco per nome («Std N», «Div N.M»). Un Div resta se spuntato o, senza caselle sui Div, se è spuntato il suo Std. Elenco vuoto dopo il filtro: si mostra tutto. Le funzioni della mappa non cambiano; <code>window.croMapsSelezionati.scelta(pfx)</code> dà la scelta letta.</li>
+              <li><code>[[CRO:JS-TRACCIATI-KMZ]]</code>, <code>avvolgi()</code>: prima di <code>scrivi()</code> controlla <code>window.__croKmzUltimo[ambito]</code>; se sono passati meno di 10 secondi non scarica e mostra <code>showToast</code> con i secondi che mancano. TXT ed XLSX non cambiano.</li>
+              <li>Verifica: Unificato e RC MILANO BERSAGLIO → CESANO BOSCONE, 150 percorsi, spunta di Std 1, 3 e 5: la mappa ne mostra 3 (Percorso 1, 3, 5); Std + Div con Std 1, 2 e Div 1.2, 1.4: la mappa mostra quei 4; senza barra tutti e 150. TXT poi Excel dopo 1,5 s: un modello; TXT dopo 11 s: di nuovo il modello. Terminazioni dello Swap e viste invariate.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #047857;border-radius:12px;overflow:hidden;background:#f0fdf4;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#065f46;display:flex;align-items:center;gap:0.5rem;background:#d1fae5;">
             🏠 V12.26 | 093 | Dic 2026 | Overview: Ricerca Percorsi e Studi di Fattibilità, Swap Current → Revolution e Database Rete Revolution
           </summary>
@@ -116493,7 +116531,15 @@ table.route-detail-table > tbody > tr > td.col-id {
       var x = argomenti(nome, ambito, arguments);
       var r = orig.apply(this, arguments);
       if (acceso(x.ambito)) {
-        setTimeout(function () { try { scrivi(x.ambito, x.sel); } catch (e) { console.error(e); } }, 400);
+        /* V12.26|094: un solo modello ogni 10 secondi per tab (RA, RC, Unificato); facendo TXT ed Excel uno dopo l'altro arriva una volta sola */
+        var ora = Date.now(), mem = window.__croKmzUltimo = window.__croKmzUltimo || {}, ult = mem[x.ambito] || 0;
+        if (ora - ult >= 10000) {
+          mem[x.ambito] = ora;
+          setTimeout(function () { try { scrivi(x.ambito, x.sel); } catch (e) { console.error(e); } }, 400);
+        } else if (typeof window.showToast === 'function') {
+          var rest = Math.ceil((10000 - (ora - ult)) / 1000);
+          setTimeout(function () { try { window.showToast('Modello Tracciati KMZ già scaricato con l’export precedente: si può riscaricare fra ' + rest + ' s', 'info'); } catch (e) {} }, 500);
+        }
       }
       return r;
     };
@@ -116567,7 +116613,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 093';
+  var REVISIONE = 'V12.26 | 094';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -130857,5 +130903,95 @@ body.dark-mode #tab-database #dbSearchMultiBtn[data-st="sel"], body.dark-mode #t
 .db-title .cro-wip-tag { display: inline-block; vertical-align: middle; margin-left: .5rem; font-size: .72rem; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 10px; white-space: nowrap; cursor: help; }
 body.dark-mode .db-title .cro-wip-tag { color: #fcd34d !important; background: #3a2a0a !important; border-color: #a16207 !important; }
 </style>
+<!-- [[CRO:JS-MAPS-SELEZIONATI-094]] Maps dei risultati RC e Unificato: solo i percorsi spuntati nella barra di export -->
+<script>
+/* V12.26|094: con la barra di export aperta e dei percorsi spuntati, i bottoni 🗺️ Maps (Percorsi Std e Std + Div) della finestra
+   del risultato mostrano sulla mappa solo quelli spuntati. Un Div resta se è spuntato o, quando i Div non hanno caselle,
+   se è spuntato il suo Std. Senza barra aperta o senza spunte la mappa mostra tutto, come prima. Le funzioni della mappa
+   non cambiano: si filtra l'elenco che ricevono. */
+(function () {
+  function vis(el) { return !!(el && el.offsetParent !== null && getComputedStyle(el).display !== 'none'); }
+  function caselle(pfx) {
+    return pfx === 'rc'
+      ? [].slice.call(document.querySelectorAll('#routeBaseBody .expsm-row-cb, #routeAltBody .expsm-row-cb, .cric-rwin tr[id^="routeAltRow_"] .expsm-row-cb'))
+      : [].slice.call(document.querySelectorAll('#uRouteBody .expsm-row-cb, .cric-rwin tr[id^="uAltRow_"] .expsm-row-cb'));
+  }
+  /* { std: Set di indici (da 0), div: { base: Set di indici Div (da 0) }, haDiv } oppure null */
+  function scelta(pfx) {
+    if (!vis(document.getElementById(pfx + 'SelBar'))) return null;
+    var cb = caselle(pfx); if (!cb.length) return null;
+    var s = { std: new Set(), div: {}, haDiv: false }, n = 0;
+    cb.forEach(function (c) {
+      if (c.dataset.type === 'div') s.haDiv = true;
+      if (!c.checked) return; n++;
+      if (c.dataset.type === 'std') s.std.add(parseInt(c.dataset.ridx, 10));
+      else {
+        var b = parseInt(c.dataset.baseidx, 10); if (isNaN(b)) b = 0;
+        (s.div[b] = s.div[b] || new Set()).add(isNaN(+c.dataset.ridx) ? c.dataset.ridx : +c.dataset.ridx);
+      }
+    });
+    return n ? s : null;
+  }
+  function tieni(s, base, alt) {   /* base e alt da 0; alt null per uno Std */
+    if (alt == null) return s.std.has(base);
+    return s.haDiv ? !!(s.div[base] && s.div[base].has(alt)) : s.std.has(base);
+  }
+  function filtra(lista, s, chiave) {
+    var out = (lista || []).filter(function (r) { var k = chiave(r); return !k || tieni(s, k[0], k[1]); });
+    return out.length ? out : null;
+  }
+  /* RC: voci con baseIndex e altIndex (da 1) */
+  function chiaveRC(r) { return r && r.baseIndex ? [r.baseIndex - 1, r.isAlt ? (r.altIndex || 1) - 1 : null] : null; }
+  /* Unificato: voci con name «Std N» o «Div N.M» */
+  function chiaveU(r) {
+    var m = /^(Std|Div)\s+(\d+)(?:\.(\d+))?/.exec(String(r && r.name || '')); if (!m) return null;
+    return [+m[2] - 1, m[1] === 'Div' ? +(m[3] || 1) - 1 : null];
+  }
+  function avvisa(n, tot) {
+    if (typeof window.showToast === 'function' && n < tot) try { window.showToast('Sulla mappa i ' + n + ' percorsi spuntati nella barra di export (su ' + tot + ')', 'info'); } catch (e) {}
+  }
+  function avvolgiRC(nome) {
+    var o = window[nome]; if (typeof o !== 'function' || o._sel094) return;
+    var f = function () {
+      var s = scelta('rc'), tutti = window.routesDataMapRC;
+      if (!s || !Array.isArray(tutti)) return o.apply(this, arguments);
+      var solo = filtra(tutti, s, chiaveRC); if (!solo) return o.apply(this, arguments);
+      window.routesDataMapRC = solo;
+      try { return o.apply(this, arguments); } finally { window.routesDataMapRC = tutti; avvisa(solo.filter(function (r) { return nome === 'openRoutesMapTabRC' || !r.isAlt; }).length, tutti.filter(function (r) { return nome === 'openRoutesMapTabRC' || !r.isAlt; }).length); }
+    };
+    f._sel094 = true; window[nome] = f;
+  }
+  function avvolgiU(nome) {
+    var o = window[nome]; if (typeof o !== 'function' || o._sel094) return;
+    var f = function () {
+      var s = scelta('unified'); if (!s) return o.apply(this, arguments);
+      window.__croMapSel094 = s;
+      try { return o.apply(this, arguments); } finally { window.__croMapSel094 = null; }
+    };
+    f._sel094 = true; window[nome] = f;
+  }
+  function avvolgiLista() {
+    var o = window.updateRoutesListUnified; if (typeof o !== 'function' || o._sel094) return;
+    var f = function (routes) {
+      var s = window.__croMapSel094;
+      if (s && Array.isArray(routes)) {
+        window.__croMapSel094 = null;
+        var solo = filtra(routes, s, chiaveU);
+        if (solo) { avvisa(solo.length, routes.length); var a = [].slice.call(arguments); a[0] = solo; return o.apply(this, a); }
+      }
+      return o.apply(this, arguments);
+    };
+    f._sel094 = true; window.updateRoutesListUnified = f;
+  }
+  function passata() {
+    avvolgiRC('openRoutesMapTabRC_StdOnly'); avvolgiRC('openRoutesMapTabRC');
+    avvolgiU('openRoutesMapTabUNIFIED_StdOnly'); avvolgiU('openRoutesMapTabUNIFIED_All');
+    avvolgiLista();
+  }
+  setTimeout(passata, 1500); setInterval(passata, 3000);
+  window.croMapsSelezionati = { scelta: scelta };
+})();
+</script>
+
 </body>
 </html>
