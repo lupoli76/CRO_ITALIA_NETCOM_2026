@@ -4,13 +4,21 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 099  (rev. pubblicata: V12.26 | 099 | Dic 2026)              ║
+║   Versione: 12.26 | 100  (rev. pubblicata: V12.26 | 100 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 100 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   COSA È CAMBIATO NEI DATABASE · EXPORT IN EXCEL                                 ║
+║   - Gruppo «📥 Excel» nella testata: DB RC, DB RA, Completo                       ║
+║   - Riepilogo tecnico: conteggi, sezioni, transizioni, statistiche km, campi     ║
+║   - Un foglio per sezione, intestazione bloccata con filtro, numeri come numeri  ║
+║   - Completo: RC e RA con tutti gli aggiornamenti e la colonna Aggiornamento     ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 099 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34674,7 +34682,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 099 | Dic 2026</div>
+<div class="version-tag">V12.26 | 100 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -35998,10 +36006,23 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #0f766e;">
+              <details class="cl-item" open style="--cl-accent: #15803d;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">📥 Novità V12.26 | 100 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Cosa è cambiato nei database · Excel</strong>: nella testata della finestra il gruppo «📥 Excel» con <em>DB RC</em>, <em>DB RA</em> (l’aggiornamento scelto nella finestra) e <em>Completo</em> (RC e RA, tutti gli aggiornamenti, colonna Aggiornamento).</li>
+    <li><strong>Riepilogo tecnico</strong> nel primo foglio: confronto, cambiati, nuovi e tolti, sezioni con righe e distinti, transizioni di stato, distanze aumentate e diminuite con lunghezza totale prima e dopo e Δ totale, medio e massimo, voci tolte, nuove e invariate per campo.</li>
+    <li><strong>Un foglio per sezione</strong>: IdCollegamento (RA anche SubPath), GAT A, GAT Z e le colonne della sezione; km, Δ km e Δ % come numeri, stati colorati, C-FOS e OTS una per riga con il conto delle tolte, nuove e invariate. Intestazione bloccata con filtro, stampa orizzontale con l’intestazione ripetuta e il numero di pagina.</li>
+    <li>Il file Excel si scrive nel browser, senza librerie esterne: funziona anche senza internet.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0f766e;">
                 <summary class="cl-sum">
                   <span class="cl-ver">📊 Novità V12.26 | 099 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -55599,7 +55620,8 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   <p><strong>Da dove vengono i dati:</strong> il CRONAT, dalla revisione V10.26 | 05, quando sostituisce un DB confronta i record vecchi e nuovi per <code>IdCollegamento</code> e scrive il risultato nella riga <code>var CRO_DB_NOVITA</code>. Se aggiorni solo RC, le novità della RA restano quelle dell’aggiornamento precedente. Gli aggiornamenti di prima restano nella riga <code>var CRO_DB_STORICO</code> (dalla V12.26 | 058, vedi sotto).</p>
                   <p><strong>Cosa deve contare:</strong> ogni modifica che cambia un risultato del CRO: stato, distanza, C-FOS (IdCavo) e OTS, centrali e CLLI agli estremi, <strong>tipo sede</strong> (T1, T2, T3), <strong>coordinate</strong> delle centrali (confrontate al sesto decimale, così gli arrotondamenti non contano), Vendor, Zona, Regione, Area, DR e SubPath, più righe nuove e tolte. Note, Altro1, Altro2 e Info Extra sono solo testo e non contano. Fino alla revisione V10.26 | 11 il CRONAT non guardava tipo sede, coordinate e gli altri campi nuovi: l’aggiornamento RA del 02/11/2026 (MILO_arco_1078) è stato quindi riscritto a mano nella V11.26 | 004, confrontando i template del 21/10 e del 02/11. Dal CRONAT V10.26 | 12 questi campi sono tracciati.</p>
                   <p><strong>Come si legge:</strong> ogni gruppo è una tabella. Per la RA le colonne sono Arco, Ramo, SubPath e Prog, per la RC il Collegamento; poi la tratta (centrale A → centrale Z) e i valori prima e dopo. Negli «Altri campi» c’è una riga per ogni campo cambiato (Campo, Prima, Dopo) e le C-FOS e gli OTS sono uno per riga: in rosso barrato quelli tolti, in verde quelli nuovi, in grigio quelli rimasti. Un clic sul primo valore apre la scheda nell’Assistente.</p>
-                  <p><strong>RA e RC con la stessa tabella (dalla V12.26 | 099):</strong> nella finestra «Cosa è cambiato nei database» le due schede hanno le stesse colonne e le stesse larghezze. La prima colonna è <em>IdCollegamento</em>: per la RA l’IdCollegamento completo (arco | ramo | subpath | progressivo) al posto delle quattro colonne separate, per la RC il collegamento. Sopra ogni tabella c’è un riepilogo tecnico: righe, subpath o collegamenti distinti (per la RA anche gli archi distinti) e poi, secondo la sezione, le transizioni di stato con il numero di righe, le distanze aumentate e diminuite con lunghezza totale prima e dopo, Δ totale, Δ medio e Δ massimo, oppure per ogni campo (C-FOS, OTS) le voci tolte, nuove e invariate. Nella tabella dei campi sotto il nome del campo c’è il conto della riga (−tolte +nuove =invariate); nelle distanze la differenza ha anche la percentuale, e i km hanno sempre due decimali.</p>
+                  <p><strong>Export in Excel (dalla V12.26 | 100):</strong> nella testata della finestra «Cosa è cambiato nei database» il gruppo «📥 Excel» ha tre bottoni. <em>DB RC</em> e <em>DB RA</em> scaricano l’aggiornamento scelto nella finestra (se il DB è quello mostrato), altrimenti l’ultimo; <em>Completo</em> scarica RC e RA con tutti gli aggiornamenti della finestra e, in ogni foglio, la colonna Aggiornamento. Il primo foglio è il riepilogo tecnico: confronto, conteggi, sezioni con righe e collegamenti o subpath distinti (archi per la RA), transizioni di stato, statistiche delle distanze (aumentate, diminuite, lunghezza totale prima e dopo, Δ totale, medio e massimo), voci C-FOS e OTS tolte, nuove e invariate per campo. Poi un foglio per sezione: IdCollegamento (per la RA anche SubPath), GAT A, GAT Z e le colonne della sezione; km, Δ e percentuali sono numeri, gli stati sono colorati, le voci C-FOS e OTS una per riga nella cella. Intestazione bloccata con il filtro, stampa orizzontale larga una pagina con l’intestazione ripetuta. Il file si scrive nel browser, senza librerie, anche senza internet.</p>
+<p><strong>RA e RC con la stessa tabella (dalla V12.26 | 099):</strong> nella finestra «Cosa è cambiato nei database» le due schede hanno le stesse colonne e le stesse larghezze. La prima colonna è <em>IdCollegamento</em>: per la RA l’IdCollegamento completo (arco | ramo | subpath | progressivo) al posto delle quattro colonne separate, per la RC il collegamento. Sopra ogni tabella c’è un riepilogo tecnico: righe, subpath o collegamenti distinti (per la RA anche gli archi distinti) e poi, secondo la sezione, le transizioni di stato con il numero di righe, le distanze aumentate e diminuite con lunghezza totale prima e dopo, Δ totale, Δ medio e Δ massimo, oppure per ogni campo (C-FOS, OTS) le voci tolte, nuove e invariate. Nella tabella dei campi sotto il nome del campo c’è il conto della riga (−tolte +nuove =invariate); nelle distanze la differenza ha anche la percentuale, e i km hanno sempre due decimali.</p>
 <p><strong>Un DB non sostituito (dalla V12.26 | 098):</strong> se il CRONAT aggiorna un DB solo (es. solo RC), l’altro mostra il suo ultimo aggiornamento vero (es. RA 07/12/2026 → 11/12/2026) con la pastiglia «ultimo aggiornamento del DB RA», e in «🕘 Precedenti» solo gli aggiornamenti veri di prima. Le voci vuote che il CRONAT scrive per il DB non sostituito (stessa data prima e dopo, nessun cambio) e i doppioni non si vedono più.</p>
                   <p><strong>Aggiornamento precedente e note:</strong> se uno dei due DB non è stato sostituito nell’ultimo aggiornamento, le sue novità sono quelle di prima: il riquadro lo mette dopo l’altro, con la pastiglia grigia «aggiornamento precedente» e i gruppi chiusi. Lo capisce dal campo <code>prec</code> scritto dal CRONAT o, per le righe più vecchie, dalla data del DB più vecchia dell’altra. Sotto l’intestazione compare la nota del CRONAT quando c’è, per esempio «Nessun cambiamento che incide sui risultati».</p>
                   <p><strong>Età del DB:</strong> accanto al titolo i giorni dall’ultimo aggiornamento; oltre 30 giorni compare l’avviso in giallo.</p>
@@ -57933,7 +57955,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 099 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 100 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -57952,7 +57974,20 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
+              <details open style="border:1px solid #15803d;border-radius:12px;overflow:hidden;background:#f0fdf4;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#166534;display:flex;align-items:center;gap:0.5rem;background:#dcfce7;">
+            📥 V12.26 | 100 | Dic 2026 | Novità dei DB: export in Excel (DB RC, DB RA, Completo)
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Nuovo script <code>[[CRO:JS-NOVITA-EXCEL]]</code> dopo <code>[[CRO:JS-STORICO-DB]]</code>: legge <code>CRO_DB_NOVITA</code> e <code>CRO_DB_STORICO</code> con le stesse regole della finestra (<code>voci(k)</code>) e aggiunge il gruppo <code>.ov9-xl</code> nella testata <code>#ov9Win .ov9w-h</code>, prima di ✕.</li>
+              <li>Scrittore xlsx interno con <code>styles.xml</code> (font, riempimenti, bordi, formati <code>0.00</code>, <code>+0.00</code>, <code>+0.0%</code>), riquadri bloccati, filtro, celle unite, area di stampa con righe ripetute e piè di pagina; ZIP con <code>CompressionStream('deflate-raw')</code> o senza compressione.</li>
+              <li>Esposto come <code>window.croNovitaExcel</code> (<code>db(k, j)</code>, <code>tutto()</code>). Nessuna funzione esistente cambia.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
             📊 V12.26 | 099 | Dic 2026 | Novità dei DB: RA e RC uniformi, IdCollegamento unico e riepilogo tecnico
           </summary>
@@ -116937,7 +116972,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 099';
+  var REVISIONE = 'V12.26 | 100';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -131158,6 +131193,357 @@ body.dark-mode #croVsPv .vs-pw{background:#0f172a;color:#e2e8f0}body.dark-mode #
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
 })();
 </script>
+<script>
+/* ════ [[CRO:JS-NOVITA-EXCEL]] V12.26|100: export in Excel della finestra «Cosa è cambiato nei database» ════
+   Tre file: DB RC e DB RA (l'aggiornamento scelto nella finestra, altrimenti l'ultimo) e Completo (RC e RA, tutti gli
+   aggiornamenti della finestra). Impaginazione tecnica: riepilogo con conteggi e statistiche, un foglio per sezione,
+   intestazione bloccata con filtro, numeri come numeri (km, Δ, %), stati colorati, stampa orizzontale su una pagina
+   di larghezza con l'intestazione ripetuta. Scritto qui senza librerie: funziona anche senza internet.
+   Strato: legge CRO_DB_NOVITA e CRO_DB_STORICO come la finestra, non cambia niente di quello che c'è. */
+(function () {
+  var t0 = Date.now(), MAX = 5;
+  var it = function (iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : (iso || '?'); };
+  var tot = function (x) { return (x.nuovi || 0) + (x.tolti || 0) + (x.cambiati || 0); };
+  var num = function (v) { var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : null; };
+  var lst = function (v) { return String(v || '').split(/\s*\+\s*/).filter(Boolean); };
+  /* stessi aggiornamenti della finestra: l'ultimo e poi i precedenti con almeno una differenza, senza doppioni */
+  function voci(k) {
+    var N = window.CRO_DB_NOVITA || {}, S = Array.isArray(window.CRO_DB_STORICO) ? window.CRO_DB_STORICO : [], out = [], visti = {};
+    if (N[k]) { out.push({ x: N[k], ultimo: true }); visti[N[k].da + '|' + N[k].a] = 1; }
+    S.forEach(function (s) { var x = s && s[k]; if (!x || !tot(x)) return; var c = x.da + '|' + x.a; if (visti[c]) return; visti[c] = 1; out.push({ x: x, ultimo: false }); });
+    return out.slice(0, MAX);
+  }
+  function campi(c) {   /* come nella finestra: «C-FOS: a + b → a + c; Tipo sede A: 2 → 3» */
+    return String(c || '').split(/;\s+(?=[A-Za-z\u00C0-\u00FF][^:;]{0,30}:\s)/).map(function (p) {
+      var m = /^([^:]{1,40}):\s*([\s\S]*?)\s*\u2192\s*([\s\S]*)$/.exec(p.trim());
+      return m ? { campo: m[1].trim(), prima: m[2].trim(), dopo: m[3].trim() } : { campo: '', prima: '', dopo: p.trim() };
+    });
+  }
+  function parti(e) { var p = String(e.id || '').split('|').map(function (x) { return x.trim(); }); return p.length === 4 ? p : null; }
+  function revisione() { var v = document.querySelector('.version-tag'); return v ? v.textContent.trim() : ''; }
+  function adesso() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return z(d.getDate()) + '/' + z(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+  function dataFile() { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return z(d.getDate()) + '_' + z(d.getMonth() + 1) + '_' + String(d.getFullYear()).slice(-2); }
+
+  /* ─────────────── scrittore xlsx con stili ─────────────── */
+  var FONT = [
+    '<font><sz val="10"/><name val="Calibri"/></font>',                                        // 0 normale
+    '<font><b/><sz val="15"/><color rgb="FF1F3864"/><name val="Calibri"/></font>',              // 1 titolo
+    '<font><b/><sz val="15"/><color rgb="FFC62828"/><name val="Calibri"/></font>',              // 2 titolo RC
+    '<font><b/><sz val="15"/><color rgb="FF1565C0"/><name val="Calibri"/></font>',              // 3 titolo RA
+    '<font><i/><sz val="9"/><color rgb="FF64748B"/><name val="Calibri"/></font>',               // 4 sottotitolo
+    '<font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>',              // 5 intestazione
+    '<font><b/><sz val="10"/><color rgb="FF166534"/><name val="Calibri"/></font>',              // 6 stato attivo
+    '<font><b/><sz val="10"/><color rgb="FFB91C1C"/><name val="Calibri"/></font>',              // 7 stato non attivo / tolte
+    '<font><b/><sz val="10"/><color rgb="FFB45309"/><name val="Calibri"/></font>',              // 8 altri stati
+    '<font><b/><sz val="11"/><color rgb="FF1F3864"/><name val="Calibri"/></font>',              // 9 titolo di sezione
+    '<font><b/><sz val="10"/><color rgb="FF334155"/><name val="Calibri"/></font>',              // 10 etichetta
+    '<font><sz val="9"/><name val="Consolas"/></font>',                                         // 11 codici (cavi)
+    '<font><b/><sz val="10"/><color rgb="FF15803D"/><name val="Calibri"/></font>',              // 12 nuove
+    '<font><b/><sz val="10"/><name val="Calibri"/></font>'                                      // 13 grassetto
+  ];
+  var FILL = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>',
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF1F3864"/><bgColor indexed="64"/></patternFill></fill>',   // 2 intestazione
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/><bgColor indexed="64"/></patternFill></fill>',   // 3 zebra
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/><bgColor indexed="64"/></patternFill></fill>'];  // 4 etichetta
+  var BORD = ['<border><left/><right/><top/><bottom/><diagonal/></border>',
+    '<border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>',
+    '<border><left/><right/><top/><bottom style="medium"><color rgb="FF1F3864"/></bottom><diagonal/></border>'];
+  var FMT = { km: 164, dkm: 165, pc: 166, int: 3 };
+  var NUMFMT = '<numFmts count="3"><numFmt numFmtId="164" formatCode="0.00"/><numFmt numFmtId="165" formatCode="+0.00;-0.00;0.00"/><numFmt numFmtId="166" formatCode="+0.0%;-0.0%;0.0%"/></numFmts>';
+  var XF = [], XFK = {};
+  function st(o) {   /* o: {f font, fi fill, b border, n numFmt, w wrap, h horizontal, v vertical} → indice dello stile */
+    var k = JSON.stringify(o); if (k in XFK) return XFK[k];
+    var al = '<alignment vertical="' + (o.v || 'top') + '"' + (o.h ? ' horizontal="' + o.h + '"' : '') + (o.w ? ' wrapText="1"' : '') + '/>';
+    XF.push('<xf numFmtId="' + (o.n || 0) + '" fontId="' + (o.f || 0) + '" fillId="' + (o.fi || 0) + '" borderId="' + (o.b || 0) + '" xfId="0"' + (o.n ? ' applyNumberFormat="1"' : '') + ' applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">' + al + '</xf>');
+    return (XFK[k] = XF.length - 1);
+  }
+  st({});
+  var S = {
+    titolo: function (db) { return st({ f: db === 'RC' ? 2 : db === 'RA' ? 3 : 1, v: 'center' }); },
+    sotto: st({ f: 4, v: 'center' }), sez: st({ f: 9, b: 2, v: 'center' }),
+    testa: st({ f: 5, fi: 2, b: 1, w: 1, v: 'center' }), testaN: st({ f: 5, fi: 2, b: 1, w: 1, v: 'center', h: 'right' }),
+    et: st({ f: 10, fi: 4, b: 1 }), val: st({ b: 1, w: 1 }), valB: st({ f: 13, b: 1 })
+  };
+  function cella(tipo, z, extra) {   /* stile di una cella dati: tipo testo|km|dkm|pc|int|codici|stato colore, z = riga pari (zebra) */
+    var o = { b: 1, fi: z ? 3 : 0 };
+    if (tipo === 'km' || tipo === 'dkm' || tipo === 'pc' || tipo === 'int') o.n = FMT[tipo];
+    if (tipo === 'codici') { o.f = 11; o.w = 1; }
+    if (tipo === 'wrap') o.w = 1;
+    if (extra) o.f = extra;
+    return st(o);
+  }
+  function fontStato(s) { s = String(s || '').toUpperCase(); return !s ? 0 : s === 'ATTIVO' ? 6 : (s.indexOf('NON') >= 0 || s.indexOf('CESSAZ') >= 0) ? 7 : 8; }
+  var xe = function (x) { return String(x == null ? '' : x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var col = function (i) { var t = ''; i++; while (i) { var m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
+  function Foglio(nome) { this.nome = nome; this.righe = []; this.unite = []; this.larg = []; this.alt = {}; }
+  Foglio.prototype.metti = function (r, c, v, s) { (this.righe[r] = this.righe[r] || [])[c] = { v: v, s: s }; };
+  Foglio.prototype.xml = function () {
+    var self = this, x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+      + '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"' + (this.primo ? ' tabSelected="1"' : '') + ' zoomScale="100" showGridLines="0">'
+      + (this.blocca ? '<pane ySplit="' + this.blocca + '" topLeftCell="A' + (this.blocca + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (this.blocca + 1) + '" sqref="A' + (this.blocca + 1) + '"/>' : '')
+      + '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>'
+      + this.larg.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>';
+    this.righe.forEach(function (r, i) {
+      if (!r) return;
+      x += '<row r="' + (i + 1) + '"' + (self.alt[i] ? ' ht="' + self.alt[i] + '" customHeight="1"' : '') + '>';
+      r.forEach(function (c, j) {
+        if (!c) return;
+        var ref = col(j) + (i + 1);
+        if (typeof c.v === 'number' && isFinite(c.v)) x += '<c r="' + ref + '" s="' + c.s + '"><v>' + c.v + '</v></c>';
+        else if (c.v === '' || c.v == null) x += '<c r="' + ref + '" s="' + c.s + '"/>';
+        else x += '<c r="' + ref + '" s="' + c.s + '" t="inlineStr"><is><t xml:space="preserve">' + xe(c.v) + '</t></is></c>';
+      });
+      x += '</row>';
+    });
+    x += '</sheetData>';
+    if (this.filtro) x += '<autoFilter ref="' + this.filtro + '"/>';
+    if (this.unite.length) x += '<mergeCells count="' + this.unite.length + '">' + this.unite.map(function (u) { return '<mergeCell ref="' + u + '"/>'; }).join('') + '</mergeCells>';
+    x += '<pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>'
+      + '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'
+      + '<headerFooter><oddHeader>&amp;L&amp;8CRO ITALIA &amp;C&amp;8&amp;A</oddHeader><oddFooter>&amp;L&amp;8' + xe(this.piede || '') + '&amp;R&amp;8Pagina &amp;P di &amp;N</oddFooter></headerFooter></worksheet>';
+    return x;
+  };
+  async function zip(files) {   /* ZIP con deflate dove il browser lo permette, altrimenti senza compressione */
+    var CR = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CR[n] = c >>> 0; }
+    var crc = function (b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CR[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+    var enc = new TextEncoder(), parts = [], cd = [], off = 0;
+    for (var i = 0; i < files.length; i++) {
+      var nm = enc.encode(files[i].n), d = enc.encode(files[i].d), cz = d, met = 0;
+      try { if (window.CompressionStream) { cz = new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); met = 8; } } catch (e) { cz = d; met = 0; }
+      var cr = crc(d), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, met, true); h.setUint32(14, cr, true); h.setUint32(18, cz.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(h.buffer), nm, cz);
+      var c2 = new DataView(new ArrayBuffer(46));
+      c2.setUint32(0, 0x02014b50, true); c2.setUint16(4, 20, true); c2.setUint16(6, 20, true); c2.setUint16(8, 0x0800, true); c2.setUint16(10, met, true); c2.setUint32(16, cr, true); c2.setUint32(20, cz.length, true); c2.setUint32(24, d.length, true); c2.setUint16(28, nm.length, true); c2.setUint32(42, off, true);
+      cd.push(new Uint8Array(c2.buffer), nm);
+      off += 30 + nm.length + cz.length;
+    }
+    var cdl = cd.reduce(function (s, a) { return s + a.length; }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdl, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(cd, [new Uint8Array(e.buffer)]), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  async function libro(fogli, titolo) {
+    fogli[0].primo = true;
+    var nomi = fogli.map(function (f) { return f.nome; });
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+      + fogli.map(function (f, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>';
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>'
+      + nomi.map(function (n, i) { return '<sheet name="' + xe(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets><definedNames>'
+      + fogli.map(function (f, i) { var q = "'" + f.nome.replace(/'/g, "''") + "'"; return (f.filtro ? '<definedName name="_xlnm._FilterDatabase" localSheetId="' + i + '" hidden="1">' + xe(q + '!' + f.filtro.replace(/([A-Z]+)(\d+)/g, '$$$1$$$2')) + '</definedName>' : '') + (f.ripeti ? '<definedName name="_xlnm.Print_Titles" localSheetId="' + i + '">' + xe(q + '!$' + f.ripeti + ':$' + f.ripeti) + '</definedName>' : ''); }).join('') + '</definedNames></workbook>';
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + fogli.map(function (f, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('')
+      + '<Relationship Id="rId' + (fogli.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    var sty = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' + NUMFMT
+      + '<fonts count="' + FONT.length + '">' + FONT.join('') + '</fonts><fills count="' + FILL.length + '">' + FILL.join('') + '</fills><borders count="' + BORD.length + '">' + BORD.join('') + '</borders>'
+      + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="' + XF.length + '">' + XF.join('') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var iso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + xe(titolo) + '</dc:title><dc:creator>CRO ITALIA ' + xe(revisione()) + '</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">' + iso + '</dcterms:created></cp:coreProperties>';
+    var files = [{ n: '[Content_Types].xml', d: ct },
+      { n: '_rels/.rels', d: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>' },
+      { n: 'docProps/core.xml', d: core }, { n: 'xl/workbook.xml', d: wb }, { n: 'xl/_rels/workbook.xml.rels', d: rels }, { n: 'xl/styles.xml', d: sty }]
+      .concat(fogli.map(function (f, i) { return { n: 'xl/worksheets/sheet' + (i + 1) + '.xml', d: f.xml() }; }));
+    return zip(files);
+  }
+
+  /* ─────────────── contenuto ─────────────── */
+  var SEZ = [['stato', 'Cambio di stato'], ['dist', 'Distanza cambiata'], ['altro', 'Altri campi'], ['nuovo', 'Nuovi'], ['tolto', 'Tolti']];
+  function intestazione(f, db, tit, sotto, ncol) {
+    f.metti(0, 0, tit, S.titolo(db)); f.unite.push('A1:' + col(ncol - 1) + '1'); f.alt[0] = 24;
+    f.metti(1, 0, sotto, S.sotto); f.unite.push('A2:' + col(ncol - 1) + '2');
+  }
+  /* colonne comuni: [Aggiornamento] IdCollegamento [SubPath] GAT A GAT Z */
+  function base(db, conAgg) {
+    var c = []; if (conAgg) c.push(['Aggiornamento', 21, 'testo']);
+    c.push(['IdCollegamento', db === 'RA' ? 34 : 16, 'testo']); if (db === 'RA') c.push(['SubPath', 12, 'testo']);
+    c.push(['GAT A', 26, 'testo'], ['GAT Z', 26, 'testo']); return c;
+  }
+  function valBase(e, db, agg) { var v = []; if (agg != null) v.push(agg); v.push(db === 'RA' && parti(e) ? parti(e).join(' | ') : e.id); if (db === 'RA') v.push(e.sp || (parti(e) || [])[2] || ''); v.push(e.ga || '', e.gz || ''); return v; }
+  function righeSezione(tp, L, db, agg) {   /* → { cols: [[nome, larghezza, tipo]], rows: [[{v, t, fs}]] } */
+    var cols = base(db, agg != null), rows = [];
+    var B = function (e) { return valBase(e, db, agg != null ? agg(e) : null).map(function (v) { return { v: v, t: 'testo' }; }); };
+    if (tp === 'stato') {
+      cols.push(['Stato prima', 22, 'testo'], ['Stato dopo', 22, 'testo'], ['Transizione', 44, 'testo']);
+      L.forEach(function (e) { rows.push(B(e).concat([{ v: e.da, fs: fontStato(e.da) }, { v: e.a, fs: fontStato(e.a) }, { v: (e.da || '(vuoto)') + ' \u2192 ' + (e.a || '(vuoto)') }])); });
+    } else if (tp === 'dist') {
+      cols.push(['km prima', 11, 'km'], ['km dopo', 11, 'km'], ['\u0394 km', 11, 'dkm'], ['\u0394 %', 10, 'pc'], ['Variazione', 13, 'testo']);
+      L.forEach(function (e) {
+        var a = num(e.da), b = num(e.a), d = a != null && b != null ? Math.round((b - a) * 100) / 100 : null;
+        rows.push(B(e).concat([{ v: a, t: 'km' }, { v: b, t: 'km' }, { v: d, t: 'dkm', fs: d > 0 ? 6 : d < 0 ? 7 : 0 }, { v: d != null && a ? d / a : null, t: 'pc' }, { v: d == null ? '' : Math.abs(d) < 0.005 ? 'invariata' : d > 0 ? 'aumentata' : 'diminuita' }]));
+      });
+    } else if (tp === 'altro') {
+      cols.push(['Campo', 12, 'testo'], ['Prima', 34, 'codici'], ['Dopo', 34, 'codici'], ['Tolte', 8, 'int'], ['Nuove', 8, 'int'], ['Invariate', 9, 'int'], ['Voci tolte', 34, 'codici'], ['Voci nuove', 34, 'codici']);
+      L.forEach(function (e) {
+        campi(e.c).forEach(function (c) {
+          var a = lst(c.prima), b = lst(c.dopo), cavi = /\//.test(c.prima + c.dopo);
+          var tl = a.filter(function (x) { return b.indexOf(x) < 0; }), nw = b.filter(function (x) { return a.indexOf(x) < 0; });
+          rows.push(B(e).concat([{ v: c.campo, fs: 13 }, { v: cavi ? a.join('\n') : c.prima, t: 'codici' }, { v: cavi ? b.join('\n') : c.dopo, t: 'codici' },
+            { v: cavi ? tl.length : '', t: 'int', fs: tl.length ? 7 : 0 }, { v: cavi ? nw.length : '', t: 'int', fs: nw.length ? 12 : 0 }, { v: cavi ? a.length - tl.length : '', t: 'int' },
+            { v: cavi ? tl.join('\n') : '', t: 'codici', fs: 0 }, { v: cavi ? nw.join('\n') : '', t: 'codici', fs: 0 }]));
+        });
+      });
+    } else {
+      cols.push(['Stato', 22, 'testo']);
+      L.forEach(function (e) { rows.push(B(e).concat([{ v: e.a || '', fs: fontStato(e.a) }])); });
+    }
+    return { cols: cols, rows: rows };
+  }
+  function foglioSezione(nome, db, tit, sotto, R) {
+    var f = new Foglio(nome), n = R.cols.length, H = 3;
+    intestazione(f, db, tit, sotto, n);
+    R.cols.forEach(function (c, j) {   /* larghezza: la voce più lunga della colonna (riga per riga), almeno quella prevista, al massimo 60 */
+      var m = String(c[0]).length + 2; R.rows.forEach(function (r) { var v = r[j] && r[j].v; if (v == null) return; String(typeof v === 'number' ? (Math.abs(v) < 1 && v !== 0 && c[2] === 'pc' ? '+00,0%' : v.toFixed(2)) : v).split('\n').forEach(function (l) { if (l.length > m) m = l.length; }); });
+      f.larg[j] = Math.min(60, Math.max(c[1] * 0.6, Math.ceil(m * (c[2] === 'codici' ? 1.05 : 1.12)) + 2)); f.metti(H, j, c[0], /km|int|pc/.test(c[2]) || c[2] === 'dkm' ? S.testaN : S.testa); });
+    f.alt[H] = 20;
+    R.rows.forEach(function (r, i) {
+      var z = i % 2 === 1, maxL = 1;
+      r.forEach(function (c, j) {
+        var tipo = c.t || R.cols[j][2], v = c.v;
+        if (typeof v === 'string' && v.indexOf('\n') >= 0) maxL = Math.max(maxL, v.split('\n').length);
+        f.metti(H + 1 + i, j, v == null ? '' : v, cella(tipo, z, c.fs));
+      });
+      if (maxL > 1) f.alt[H + 1 + i] = Math.min(409, 13 * maxL + 3);
+    });
+    f.blocca = H + 1; f.ripeti = H + 1;
+    f.filtro = 'A' + (H + 1) + ':' + col(n - 1) + (H + 1 + Math.max(1, R.rows.length));
+    f.piede = tit;
+    return f;
+  }
+  /* riepilogo tecnico di un aggiornamento (stessi conti della finestra) */
+  function riepilogo(f, r, db, x) {
+    var kv = function (k, v, s) { f.metti(r, 0, k, S.et); f.metti(r, 1, v, s || S.val); f.unite.push('B' + (r + 1) + ':F' + (r + 1)); for (var j = 2; j < 6; j++) f.metti(r, j, '', S.val); r++; };
+    f.metti(r, 0, 'DB ' + db + ' \u00b7 ' + it(x.da) + ' \u2192 ' + it(x.a), S.sez); for (var j = 1; j < 6; j++) f.metti(r, j, '', S.sez); r++; r++;
+    kv('Confronto', 'DB del ' + it(x.da) + ' \u2192 DB del ' + it(x.a));
+    kv('Cambiati', x.cambiati || 0, st({ b: 1, n: 3, h: 'left', f: 13 })); kv('Nuovi', x.nuovi || 0, st({ b: 1, n: 3, h: 'left', f: 13 })); kv('Tolti', x.tolti || 0, st({ b: 1, n: 3, h: 'left', f: 13 }));
+    if (x.nota) kv('Nota', x.nota);
+    if (x.tagliato) kv('Attenzione', 'elenco limitato alle prime ' + (x.elenco || []).length + ' voci');
+    r++;
+    var E = x.elenco || [];
+    /* sezioni */
+    var hdr = db === 'RA' ? ['Sezione', 'Righe', 'SubPath distinti', 'Archi distinti', 'Foglio'] : ['Sezione', 'Righe', 'Collegamenti distinti', 'Foglio'];
+    hdr.forEach(function (h, j) { f.metti(r, j, h, j >= 1 && j < hdr.length - 1 ? S.testaN : S.testa); }); r++;
+    SEZ.forEach(function (s, i) {
+      var L = E.filter(function (e) { return e.t === s[0]; }); if (!L.length) return;
+      var ent = {}, arc = {}; L.forEach(function (e) { var p = parti(e); if (db === 'RA' && p) { ent[p[2]] = 1; arc[p[0]] = 1; } else ent[e.sp || e.id] = 1; });
+      var z = i % 2 === 1;
+      f.metti(r, 0, s[1], cella('testo', z, 13)); f.metti(r, 1, L.length, cella('int', z)); f.metti(r, 2, Object.keys(ent).length, cella('int', z));
+      var fo = f.fogliSez && (f.fogliSez[db + s[0]] || f.fogliSez[s[0]]) || '';
+      if (db === 'RA') { f.metti(r, 3, Object.keys(arc).length, cella('int', z)); f.metti(r, 4, fo, cella('testo', z)); } else f.metti(r, 3, fo, cella('testo', z)); r++;
+    });
+    r++;
+    /* transizioni di stato */
+    var T = {}; E.filter(function (e) { return e.t === 'stato'; }).forEach(function (e) { var k = (e.da || '(vuoto)') + '\u0001' + (e.a || '(vuoto)'); T[k] = (T[k] || 0) + 1; });
+    if (Object.keys(T).length) {
+      ['Stato prima', 'Stato dopo', 'Righe'].forEach(function (h, j) { f.metti(r, j, h, j === 2 ? S.testaN : S.testa); }); r++;
+      Object.keys(T).sort(function (a, b) { return T[b] - T[a]; }).forEach(function (k, i) {
+        var q = k.split('\u0001'), z = i % 2 === 1;
+        f.metti(r, 0, q[0], cella('testo', z, fontStato(q[0]))); f.metti(r, 1, q[1], cella('testo', z, fontStato(q[1]))); f.metti(r, 2, T[k], cella('int', z)); r++;
+      });
+      r++;
+    }
+    /* distanze */
+    var D = E.filter(function (e) { return e.t === 'dist'; }).map(function (e) { var a = num(e.da), b = num(e.a); return a != null && b != null ? { a: a, b: b, d: b - a, e: e } : null; }).filter(Boolean);
+    if (D.length) {
+      var s1 = 0, s2 = 0, mx = D[0], su = 0, giu = 0;
+      D.forEach(function (o) { s1 += o.a; s2 += o.b; if (Math.abs(o.d) > Math.abs(mx.d)) mx = o; if (o.d > 0.005) su++; else if (o.d < -0.005) giu++; });
+      kv('Distanze aumentate', su, st({ b: 1, n: 3, h: 'left' })); kv('Distanze diminuite', giu, st({ b: 1, n: 3, h: 'left' }));
+      kv('Lunghezza totale prima (km)', Math.round(s1 * 100) / 100, st({ b: 1, n: FMT.km, h: 'left' })); kv('Lunghezza totale dopo (km)', Math.round(s2 * 100) / 100, st({ b: 1, n: FMT.km, h: 'left' }));
+      kv('\u0394 totale (km)', Math.round((s2 - s1) * 100) / 100, st({ b: 1, n: FMT.dkm, h: 'left', f: 13 })); kv('\u0394 medio (km)', Math.round((s2 - s1) / D.length * 100) / 100, st({ b: 1, n: FMT.dkm, h: 'left' }));
+      kv('\u0394 massimo (km)', Math.round(mx.d * 100) / 100, st({ b: 1, n: FMT.dkm, h: 'left', f: 13 })); kv('\u0394 massimo su', mx.e.id + (mx.e.ga ? ' \u00b7 ' + mx.e.ga + ' \u2192 ' + mx.e.gz : ''));
+      r++;
+    }
+    /* campi */
+    var C = {};
+    E.filter(function (e) { return e.t === 'altro'; }).forEach(function (e) { campi(e.c).forEach(function (c) {
+      var o = C[c.campo || '(senza campo)'] || (C[c.campo || '(senza campo)'] = { n: 0, t: 0, a: 0, u: 0 }), a = lst(c.prima), b = lst(c.dopo);
+      o.n++; a.forEach(function (x) { if (b.indexOf(x) >= 0) o.u++; else o.t++; }); b.forEach(function (x) { if (a.indexOf(x) < 0) o.a++; });
+    }); });
+    if (Object.keys(C).length) {
+      ['Campo', 'Righe', 'Voci tolte', 'Voci nuove', 'Voci invariate'].forEach(function (h, j) { f.metti(r, j, h, j >= 1 ? S.testaN : S.testa); }); r++;
+      Object.keys(C).sort(function (a, b) { return C[b].n - C[a].n; }).forEach(function (k, i) {
+        var o = C[k], z = i % 2 === 1;
+        f.metti(r, 0, k, cella('testo', z, 13)); f.metti(r, 1, o.n, cella('int', z)); f.metti(r, 2, o.t, cella('int', z, o.t ? 7 : 0)); f.metti(r, 3, o.a, cella('int', z, o.a ? 12 : 0)); f.metti(r, 4, o.u, cella('int', z)); r++;
+      });
+      r++;
+    }
+    return r;
+  }
+  function nomeSez(db, s, conDb) { return (conDb ? db + ' ' : '') + s; }
+  async function esportaDb(db, j) {
+    var V = voci(db); if (!V.length) return alert('Nessuna novit\u00e0 registrata per il DB ' + db + '.');
+    var v = V[j] || V[0], x = v.x, E = x.elenco || [];
+    var tit = 'CRO ITALIA \u00b7 Cosa \u00e8 cambiato nel DB ' + db, sotto = 'Aggiornamento ' + it(x.da) + ' \u2192 ' + it(x.a) + (v.ultimo ? ' (ultimo)' : ' (precedente)') + ' \u00b7 ' + revisione() + ' \u00b7 esportato il ' + adesso();
+    var R = new Foglio('Riepilogo'); R.larg = [30, 26, 22, 22, 24, 12]; intestazione(R, db, tit, sotto, 6); R.piede = tit;
+    var fogli = [R]; R.fogliSez = {};
+    SEZ.forEach(function (s) { var L = E.filter(function (e) { return e.t === s[0]; }); if (!L.length) return; R.fogliSez[s[0]] = s[1]; fogli.push(foglioSezione(s[1], db, tit + ' \u00b7 ' + s[1], sotto, righeSezione(s[0], L, db))); });
+    riepilogo(R, 3, db, x);
+    scarica(await libro(fogli, tit), 'CRO_Novita_DB_' + db + '_' + x.a.split('-').reverse().map(function (p, i) { return i === 2 ? p.slice(-2) : p; }).join('_') + '.xlsx');
+  }
+  async function esportaTutto() {
+    var tit = 'CRO ITALIA \u00b7 Cosa \u00e8 cambiato nei database \u00b7 completo', sotto = 'DB RC e DB RA, tutti gli aggiornamenti della finestra \u00b7 ' + revisione() + ' \u00b7 esportato il ' + adesso();
+    var R = new Foglio('Riepilogo'); R.larg = [30, 26, 22, 22, 24, 12]; intestazione(R, '', tit, sotto, 6); R.piede = tit;
+    var fogli = [R], r = 3, ok = false;
+    /* elenco degli aggiornamenti */
+    ['DB', 'Aggiornamento', 'Cambiati', 'Nuovi', 'Tolti', 'Note'].forEach(function (h, j) { R.metti(r, j, h, j >= 2 && j <= 4 ? S.testaN : S.testa); }); r++;
+    ['RC', 'RA'].forEach(function (db) { voci(db).forEach(function (v, i) {
+      var x = v.x, z = i % 2 === 1; ok = true;
+      R.metti(r, 0, 'DB ' + db, cella('testo', z, 13)); R.metti(r, 1, it(x.da) + ' \u2192 ' + it(x.a), cella('testo', z)); R.metti(r, 2, x.cambiati || 0, cella('int', z)); R.metti(r, 3, x.nuovi || 0, cella('int', z)); R.metti(r, 4, x.tolti || 0, cella('int', z)); R.metti(r, 5, v.ultimo ? 'ultimo' : '', cella('testo', z)); r++;
+    }); });
+    if (!ok) return alert('Nessuna novit\u00e0 registrata.');
+    r++;
+    R.fogliSez = {};
+    ['RC', 'RA'].forEach(function (db) { SEZ.forEach(function (s) { if (voci(db).some(function (v) { return (v.x.elenco || []).some(function (e) { return e.t === s[0]; }); })) R.fogliSez[db + s[0]] = nomeSez(db, s[1], true); }); });
+    ['RC', 'RA'].forEach(function (db) {
+      var V = voci(db); if (!V.length) return;
+      V.forEach(function (v) { r = riepilogo(R, r, db, v.x); });
+      SEZ.forEach(function (s) {
+        var L = [], agg = new Map();
+        V.forEach(function (v) { (v.x.elenco || []).forEach(function (e) { if (e.t === s[0]) { L.push(e); agg.set(e, it(v.x.da) + ' \u2192 ' + it(v.x.a)); } }); });
+        if (!L.length) return;
+        fogli.push(foglioSezione(nomeSez(db, s[1], true), db, 'CRO ITALIA \u00b7 DB ' + db + ' \u00b7 ' + s[1], sotto, righeSezione(s[0], L, db, function (e) { return agg.get(e); })));
+      });
+    });
+    scarica(await libro(fogli, tit), 'CRO_Novita_DB_completo_' + dataFile() + '.xlsx');
+  }
+  function scarica(blob, nome) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+
+  /* ─────────────── bottoni nella finestra ─────────────── */
+  function scelto(db) {   /* l'aggiornamento scelto nella finestra per quel DB (se è il DB mostrato), altrimenti l'ultimo */
+    var tab = document.querySelector('#ov9Win .ov9-tabs button.on'), b = document.querySelector('#ov9Win .ov9w-agg:not([hidden]) button.on[data-ag]');
+    return tab && new RegExp('\\b' + db + '(?![A-Z])').test(tab.textContent) && b ? +b.getAttribute('data-ag') : 0;
+  }
+  function init() {
+    var h = document.querySelector('#ov9Win .ov9w-h'), x = h && h.querySelector('.ov9-x');
+    if ((!h || !x) && Date.now() - t0 < 25000) { setTimeout(init, 250); return; }
+    if (!h || h.querySelector('.ov9-xl')) return;
+    var css = document.createElement('style'); css.id = 'croNovitaExcelStile';
+    css.textContent = '#ov9Win .ov9-xl{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:10px;font-size:.78rem;color:#475569;white-space:nowrap}'
+      + '#ov9Win .ov9-xl .xl-l{font-weight:700;color:#334155}'
+      + '#ov9Win .ov9-xl button{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:4px 10px;font:inherit;font-weight:600;cursor:pointer}'
+      + '#ov9Win .ov9-xl button[data-xl=RC]{color:#c62828}#ov9Win .ov9-xl button[data-xl=RA]{color:#1565c0}'
+      + '#ov9Win .ov9-xl button:hover{border-color:#334155}#ov9Win .ov9-xl button:disabled{opacity:.5;cursor:wait}'
+      + '#ov9Win .ov9w-h .ov9-tabs + .ov9-xl{margin-left:auto}'
+      + 'body.dark-mode #ov9Win .ov9-xl{color:#cbd5e1}body.dark-mode #ov9Win .ov9-xl .xl-l{color:#e2e8f0}body.dark-mode #ov9Win .ov9-xl button{background:#1e293b;border-color:#475569}'
+      + 'body.dark-mode #ov9Win .ov9-xl button[data-xl=RC]{color:#f87171}body.dark-mode #ov9Win .ov9-xl button[data-xl=RA]{color:#60a5fa}body.dark-mode #ov9Win .ov9-xl button[data-xl=tutto]{color:#e2e8f0}';
+    document.head.appendChild(css);
+    var d = document.createElement('div'); d.className = 'ov9-xl';
+    d.innerHTML = '<span class="xl-l">\uD83D\uDCE5 Excel</span><button type="button" data-xl="RC" title="Excel del DB RC: riepilogo tecnico e un foglio per sezione, dell\u2019aggiornamento scelto nella finestra">DB RC</button>'
+      + '<button type="button" data-xl="RA" title="Excel del DB RA: riepilogo tecnico e un foglio per sezione, dell\u2019aggiornamento scelto nella finestra">DB RA</button>'
+      + '<button type="button" data-xl="tutto" title="Excel completo: DB RC e DB RA, tutti gli aggiornamenti della finestra, con la colonna Aggiornamento">Completo</button>';
+    h.insertBefore(d, x);
+    var N = window.CRO_DB_NOVITA || {};
+    ['RC', 'RA'].forEach(function (k) { if (!voci(k).length) d.querySelector('[data-xl=' + k + ']').disabled = true; });
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-xl]'); if (!b || b.disabled) return;
+      e.stopPropagation(); b.disabled = true; var t = b.textContent; b.textContent = '\u2026';
+      var k = b.getAttribute('data-xl'), p = k === 'tutto' ? esportaTutto() : esportaDb(k, scelto(k));
+      Promise.resolve(p).catch(function (x) { console.warn('[Novit\u00e0 Excel]', x); alert('Export non riuscito: ' + (x && x.message || x)); }).then(function () { b.disabled = false; b.textContent = t; });
+    });
+  }
+  window.croNovitaExcel = { db: esportaDb, tutto: esportaTutto, _voci: voci };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
+</script>
+
 <style id="croTipMisura">
 /* V12.26|064: i suggerimenti larghi quanto il testo (fino al massimo di sempre). La colonna delle voci con width:1% allargava la tabella fino a 460 px anche per due parole. */
 #cro-tooltip.cro-tip-tab { width: max-content !important; }
