@@ -4,13 +4,58 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 100  (rev. pubblicata: V12.26 | 100 | Dic 2026)              ║
+║   Versione: 12.26 | 104  (rev. pubblicata: V12.26 | 104 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 104 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   SWAP TD · ROUTING · CENTRALI A→Z                                               ║
+║   - Un solo routing in ordine di percorrenza: i raccordi R-FOS stanno nella      ║
+║     loro centrale, al loro posto, non piu' in fondo alla tabella                 ║
+║   - Passaggi fra apparati senza cavo (es. OPH verso il nodo RTN VEROITBZE01)     ║
+║     nella catena, nella tabella e nella Sequenza CLLI A→Z                        ║
+║   - I due estremi lato A e lato Z come cliente; ✂ sulle centrali del taglio      ║
+║     (terminazioni in uso) e chip «Taglio lato A / lato Z» in testa               ║
+║                                                                                  ║
+║   CHANGELOG V12.26 | 103 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   EXPORT TXT RA · RC · UNIFICATO: SCHEDA TABELLARE A CARD                        ║
+║   - Ogni sezione e' una card: Percorso, Collegamenti, Catena CLLI, Sequenze,     ║
+║     C-FOS per collegamento, Verifica & Info NNI, Costi, Coda Cliente, Nota       ║
+║   - Tabella COLLEGAMENTI con centrali (nome e CLLI), km, km prog., stato, peso   ║
+║     RA, C-FOS; righe GW «Cambio Rete RA<->RC» col verso, RTN «Rete di            ║
+║     Trasporto Nazionale»                                                         ║
+║   - Catena CLLI dagli estremi dei collegamenti; Catena C-FOS e Catena CLLI       ║
+║     C-FOS in fondo alla card C-FOS, con continuita' da A a Z                     ║
+║   - Sequenze: subpath ripetuto scritto una volta (AAM003/1 (AM_arco_1021 | 5+6)),║
+║     nuova «Sequenza Subpath»                                                     ║
+║   - Costi standard e protetti in tabella; Coda Cliente prima del separatore      ║
+║   - Verifica & Info NNI per IdCollegamento; NOTA SUBPATH sempre in fondo         ║
+║                                                                                  ║
+║   CHANGELOG V12.26 | 102 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   SWAP TD · ROUTING · CENTRALI A→Z                                               ║
+║   - Tabella delle tratte con le barre del tab Database: intestazione ferma,      ║
+║     barra verticale sotto l'intestazione con lo stesso colore accanto            ║
+║   - «Sequenza CLLI A→Z» sempre in fondo alla finestra, la tabella usa lo spazio  ║
+║   - Tratto Protetto: interruttore «Esercizio | Riserva», una via alla volta      ║
+║   - Con poco spazio scorre anche la catena delle centrali; tema scuro completo   ║
+║                                                                                  ║
+║   CHANGELOG V12.26 | 101 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   RISULTATO DELLA RICERCA                                                        ║
+║   - La finestra del risultato si apre da sola dopo ogni calcolo (RA, RC, Unificato)║
+║   - Anche dopo pre-verifiche, Calcola comunque, Ricalcola, Richiama Ultima Ricerca║
+║   - Stessi parametri: riapre il risultato senza ricalcolare, con «⚡ Ricalcola»   ║
+║   SWAP TD · ROUTING                                                              ║
+║   - Nuova vista «🏢 Centrali A→Z»: catena, tabella tratte, raccordi interni       ║
+║   - Sequenza CLLI A→Z da copiare o scaricare in .txt per la Rete Revolution      ║
+║   - Tratto Protetto: Esercizio (ciano) e Riserva (magenta) in sezioni separate   ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 100 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34682,7 +34727,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 100 | Dic 2026</div>
+<div class="version-tag">V12.26 | 104 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -36006,10 +36051,61 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #15803d;">
+              <details class="cl-item" open style="--cl-accent: #0891b2;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🏢 Novità V12.26 | 104 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Swap TD · Centrali A→Z</strong>: la tabella è un solo routing in ordine di percorrenza. I raccordi dentro la centrale (R-FOS) stanno nella loro centrale, al punto in cui il servizio li attraversa, e non più tutti in fondo.</li>
+    <li>I passaggi fra apparati senza cavo, per esempio l’OPH fra il nodo RTN VEROITBZE01 e VEROITBZ, entrano nella catena, nella tabella e nella «Sequenza CLLI A→Z per Revolution». Se fra due centrali i file caricati non hanno un cavo, la riga lo dice («Tratto non documentato»).</li>
+    <li>I due estremi del perimetro sono segnati come cliente (lato A e lato Z); le centrali delle terminazioni in uso hanno il bordo arancio con ✂, e in testa ci sono le chip «Taglio lato A» e «Taglio lato Z». Anche il file .txt riporta i tagli e il routing in ordine.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0f766e;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">📄 Novità V12.26 | 103 | Dic 2026</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Export TXT a scheda tabellare</strong> nei tab RA, RC e Unificato (Std e Std + Div): ogni sezione è una card con il bordo a sinistra, il titolo in alto e i divisori fra intestazione e righe. Le card sono Percorso, Collegamenti, Catena CLLI completa, Sequenze, C-FOS per collegamento, Verifica &amp; Info NNI, Costi stimati, Coda Cliente e Nota Subpath.</li>
+    <li><strong>Collegamenti</strong>: una riga per collegamento con IdCollegamento, Centrale A e Z (nome e CLLI), km, km progressivi, stato, peso RA, numero di C-FOS e verifica NNI. Il cambio rete si legge «Cambio Rete RA↔RC» o «RC↔RA» secondo il verso; la RTN «Rete di Trasporto Nazionale».</li>
+    <li><strong>Catene</strong>: la Catena CLLI completa usa gli estremi dei collegamenti; in fondo alla card C-FOS ci sono la Catena C-FOS e la Catena CLLI C-FOS, nell’ordine di percorrenza e con continuità da A a Z. Le C-FOS di un collegamento stanno nella colonna C-FOS, al massimo 3 per riga.</li>
+    <li><strong>Sequenze</strong>: un subpath RA ripetuto si scrive una volta con arco e progressivi, per esempio «AAM003/1 (AM_arco_1021 | 5+6)»; nuova riga «Sequenza Subpath» con i soli subpath.</li>
+    <li><strong>Costi</strong> standard e del Collegamento Protetto in tabella nella stessa grafica; la <strong>Coda Cliente</strong> è una card dentro l’export, prima della doppia riga di separazione. Verifica &amp; Info NNI riporta l’IdCollegamento; la NOTA SUBPATH chiude sempre il percorso.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0891b2;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🏢 Novità V12.26 | 102 | Dic 2026</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Swap TD · Centrali A→Z</strong>: la tabella delle tratte ha le barre di scorrimento del tab Database, con l’intestazione ferma e la barra verticale che parte sotto l’intestazione. La «Sequenza CLLI A→Z» resta sempre in fondo alla finestra e la tabella usa tutto lo spazio sopra; con poco spazio scorre anche la catena delle centrali.</li>
+    <li><strong>Tratto Protetto</strong>: l’interruttore «Esercizio | Riserva» mostra una via alla volta, con la sua tabella e la sua sequenza.</li>
+    <li>La vista segue il tema scuro.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0e7490;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🏢 Novità V12.26 | 101 | Dic 2026</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Risultato della ricerca</strong>: nei tab RA, RC e Unificato la finestra del risultato si apre da sola appena il calcolo finisce, anche dopo le pre-verifiche, «Calcola comunque», «Ricalcola», «Richiama Ultima Ricerca», la ricerca da cliente a cliente e il tasto Invio. «📊 Riapri Risultato» resta per riaprirla.</li>
+    <li><strong>Stessi parametri</strong>: se si ricalcola con gli stessi dati dell’ultima ricerca, il risultato si riapre senza ricalcolare e un avviso offre «⚡ Ricalcola» per rifare il calcolo.</li>
+    <li><strong>Swap TD · 🏢 Centrali A→Z</strong>: nuova vista del Routing con il routing di centrale dal lato A al lato Z su tutti gli instradamenti (C-FO, C-FOS, R-FOS e gli altri). Conteggi (centrali, tratte, centrali ripassate, cavi per tipo, raccordi interni), catena con il ruolo di ogni centrale e il cavo sotto ogni freccia, tabella delle tratte e riquadro «Sequenza CLLI A→Z» con «Copia» e «Scarica .txt», per replicare il routing sulla Rete Revolution.</li>
+    <li><strong>Tratto Protetto</strong>: nella vista Centrali A→Z l’Esercizio (ciano) e ogni Riserva (magenta) hanno la loro sezione.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #15803d;">
                 <summary class="cl-sum">
                   <span class="cl-ver">📥 Novità V12.26 | 100 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -55780,7 +55876,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                   ✂️ Verifica e Analisi Swap TD — terminazioni TD lato A e lato Z e routing attuale per il foglio dello Swap
                 </summary>
                 <div style="margin-top:0.6rem;padding-left:1rem;display:flex;flex-direction:column;gap:0.5rem;font-size:0.88rem;">
-                  <p><strong>Dove si trova:</strong> menu <em>Verifica Swap</em>, dopo Verifica Routing Current su Revolution (dalla V12.26 | 086; dalla 046 alla 085 in Analisi Extra). <strong>Tratto Protetto (dalla V12.26 | 091):</strong> con LEG_NAME «ESERCIZIO» e «RISERVA» le terminazioni si calcolano sull’Esercizio e la Riserva è mostrata in parallelo in tutte le viste del Routing (Esercizio ciano, Riserva magenta), con entrata, raccordi e uscita sul permutatore di ogni via; nei riquadri dei lati ci sono le scelte Esercizio e Riserva e il Tratto Protetto va anche in NOTE. Tutti i dati dei CSV sono mostrati (porte scritte accanto ai path, porte di passaggio, TRAIL, CAC, COORD_1, COORD_2, CANALE, RNM) e un valore sconosciuto dà l’avviso «Dati non gestiti». Le colonne dell’Excel hanno le sigle INSTR, INSTR2, C.LE A, TERM A, C.LE Z, TERM Z. <strong>Dalla V12.26 | 097:</strong> bottone «🤖 Crò» con la guida passo passo; nella chat dell’Assistente scheda della TD, perché delle terminazioni, testo per il tecnico, Subpath Current, riepilogo e anomalie delle TD caricate. <strong>Dalla V12.26 | 096:</strong> i file «Elementi NON Utilizzati» si leggono e la TD si calcola sia completa sia con il solo instradamento in uso, con un avviso; nel Tratto Protetto INSTR e INSTR2 riportano anche la Riserva, con il blocco ESERCIZIO e RISERVA; un EPL o PW senza il suo servizio è «manca il servizio». <strong>Dalla V12.26 | 092:</strong> i servizi senza TD (es. S3T) sono la voce «Servizio senza TD», con Subpath e CAC, e seguono i casi 1 e 2; un tratto già su Rete Revolution (solo RXM) è segnalato e lo Swap riguarda solo la parte Current; più OCH in sequenza si considerano tutti; senza PXM3 (es. OADM) un avviso dice su cosa viaggia il servizio e se le centrali hanno la Rete Revolution. La revisione del tab è nella barra dei file: «Revisione tab 037».</p>
+                  <p><strong>Dove si trova:</strong> menu <em>Verifica Swap</em>, dopo Verifica Routing Current su Revolution (dalla V12.26 | 086; dalla 046 alla 085 in Analisi Extra). <strong>Tratto Protetto (dalla V12.26 | 091):</strong> con LEG_NAME «ESERCIZIO» e «RISERVA» le terminazioni si calcolano sull’Esercizio e la Riserva è mostrata in parallelo in tutte le viste del Routing (Esercizio ciano, Riserva magenta), con entrata, raccordi e uscita sul permutatore di ogni via; nei riquadri dei lati ci sono le scelte Esercizio e Riserva e il Tratto Protetto va anche in NOTE. Tutti i dati dei CSV sono mostrati (porte scritte accanto ai path, porte di passaggio, TRAIL, CAC, COORD_1, COORD_2, CANALE, RNM) e un valore sconosciuto dà l’avviso «Dati non gestiti». Le colonne dell’Excel hanno le sigle INSTR, INSTR2, C.LE A, TERM A, C.LE Z, TERM Z. <strong>Dalla V12.26 | 101:</strong> nel Routing la vista «🏢 Centrali A→Z» dà il routing di centrale dal lato A al lato Z su tutti gli instradamenti: conteggi, catena con il ruolo di ogni centrale e il cavo sotto ogni freccia, tabella delle tratte (Da, A, Tipo, Cavo, Fibre, Tratto, Instradamento, raccordi interni in grigio) e la «Sequenza CLLI A→Z» con «Copia» e «Scarica .txt», per replicarlo sulla Rete Revolution; con il Tratto Protetto Esercizio e Riserva hanno sezioni separate. <strong>Dalla V12.26 | 104:</strong> la vista Centrali A→Z è un solo routing in ordine di percorrenza, con i raccordi R-FOS al loro posto e i passaggi fra apparati (es. il nodo RTN …E01 o …H01) nella catena e nella sequenza; i due estremi sono segnati come cliente e le centrali del taglio con ✂. <strong>Dalla V12.26 | 102:</strong> nella vista Centrali A→Z la tabella scorre con l’intestazione ferma e le barre del tab Database, la «Sequenza CLLI A→Z» resta in fondo alla finestra e con il Tratto Protetto l’interruttore «Esercizio | Riserva» mostra una via alla volta. <strong>Dalla V12.26 | 097:</strong> bottone «🤖 Crò» con la guida passo passo; nella chat dell’Assistente scheda della TD, perché delle terminazioni, testo per il tecnico, Subpath Current, riepilogo e anomalie delle TD caricate. <strong>Dalla V12.26 | 096:</strong> i file «Elementi NON Utilizzati» si leggono e la TD si calcola sia completa sia con il solo instradamento in uso, con un avviso; nel Tratto Protetto INSTR e INSTR2 riportano anche la Riserva, con il blocco ESERCIZIO e RISERVA; un EPL o PW senza il suo servizio è «manca il servizio». <strong>Dalla V12.26 | 092:</strong> i servizi senza TD (es. S3T) sono la voce «Servizio senza TD», con Subpath e CAC, e seguono i casi 1 e 2; un tratto già su Rete Revolution (solo RXM) è segnalato e lo Swap riguarda solo la parte Current; più OCH in sequenza si considerano tutti; senza PXM3 (es. OADM) un avviso dice su cosa viaggia il servizio e se le centrali hanno la Rete Revolution. La revisione del tab è nella barra dei file: «Revisione tab 037».</p>
                   <p><strong>File:</strong> «📂 Carica instradamenti», «🗂 Cartella» o trascinamento nel tab. Per una TD cliente bastano il servizio, l’ODU0 di accesso, l’OPH prima e dopo l’ODU0 dello Swap, l’ODU0 dello Swap, il suo ODU2 e il suo OCH. OMS e OTS della dorsale e OCH e OMS dell’accesso non servono: il tab scende di livello e usa gli instradamenti del CRO, gli stessi di Verifica Routing Current su Revolution. Se un livello manca lo dice negli avvisi e prosegue con quello sotto.</p>
                   <p><strong>File per l’analisi:</strong> «📥 File per l’analisi» (nella barra dei file, con il numero dei file che mancano), «📥 Quali file mi servono?» e «📥 Cosa manca» aprono la lista dei file della TD a livelli: ✓ caricato, da scaricare con il nome esatto del path e del CSV e «📋 Copia» per cercarlo su NNI, facoltativo, «si vede dopo» quando il nome si legge in un file non ancora caricato. «✔ Non c’è altro: calcola con questi file» calcola la TD con quello che c’è: la TD diventa «calcolata con file parziali» e nel foglio, colonna S «NOTE», si accoda una nota con cosa mancava. OMS e OTS caricati valgono più di quelli del CRO: se sono diversi il tab lo segnala («⟳ più nuovo del CRO») e il DB del CRO va aggiornato.</p>
                   <p><strong>Foglio dello Swap:</strong> «📊 Carica Excel» (.xlsx o .xlsm). Il foglio si riconosce dall’intestazione «C.LE terminazione TD lato A» e le colonne si trovano per nome. Le TD sono le righe con il Path; l’OCH dello Swap viene dalla colonna «OCH + STATO OCH».</p>
@@ -55966,11 +56062,11 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 <li><strong>Calcolo percorsi Div</strong>: in modalità RTN usa <strong>▶ Div Zona A</strong> (A1 alternativo zona partenza) poi <strong>▶ Div Zona B</strong> su ogni Div A (A1 alternativo zona arrivo). I Div non condividono nessun collegamento fisico con il Std</li>
                 <li><strong>Visualizzazione mappa</strong>: click <strong>🗺️ Maps</strong> per analisi topografica; <strong>🌍 Mappa NAT</strong> per export su NAT Italia</li>
                 <li><strong>Selezione percorso ottimale</strong>: basati su distanza, composizione RA/RC, diversificazione geografica, badge 🏆🥇🥈🥉</li>
-                <li><strong>Export documentazione</strong>: con «📋 Dati Servizio» attivo la Velocità si riempie da sola con la capacità scelta nella barra (Capacità o Cap. IRP) e resta modificabile; <strong>📄 Esporta</strong> apre la selezione dei percorsi, poi <strong>📤 Esporta TXT</strong> per l'allegato tecnico NNI/IRP (include gateway RTN) oppure <strong>📊 Esporta XLSX</strong> per il foglio Excel con Riepilogo, Centrali, Collegamenti, KMZ (blocco informativo in testa, poi le tabelle CENTRALI e COLLEGAMENTI) e note IRP già pronte, più il foglio <strong>IRP</strong> («Modulo lavorazione Standard»): SF in C1 dal riferimento Std della barra, riga 1 lasciata a chi emette la fattibilità, poi per ogni via (nell’ordine dell’export: il primo percorso è la 1° Via, il secondo la 2° Via) la coda cliente A (DWDM/C, solo se nella barra c’è la Coda o il Protetto: nell’Unificato dalla card Coda della barra, mai dalla Coda Apparati dell’Analisi Costi), una riga per sezione di trasporto (DWDM/R: RA consecutive insieme, nuova riga a ogni passaggio RA↔RC) con rami logici, km, tempi 60/180 giorni, costo del listino per capacità (Capacità della barra; nel tab RC «Cap. IRP») e tariffa Italia Std o Nord Ovest, hardware e subpath nelle note, e la coda Z; niente coda dal lato di un Nodo A1; copia formattata 📋 per inserimento rapido in pratiche</li>
+                <li><strong>Export documentazione</strong>: con «📋 Dati Servizio» attivo la Velocità si riempie da sola con la capacità scelta nella barra (Capacità o Cap. IRP) e resta modificabile; <strong>📄 Esporta</strong> apre la selezione dei percorsi, poi <strong>📤 Esporta TXT</strong> per l'allegato tecnico NNI/IRP, a scheda tabellare con card dalla V12.26 | 103 (include gateway RTN e cambio rete RA↔RC col verso) oppure <strong>📊 Esporta XLSX</strong> per il foglio Excel con Riepilogo, Centrali, Collegamenti, KMZ (blocco informativo in testa, poi le tabelle CENTRALI e COLLEGAMENTI) e note IRP già pronte, più il foglio <strong>IRP</strong> («Modulo lavorazione Standard»): SF in C1 dal riferimento Std della barra, riga 1 lasciata a chi emette la fattibilità, poi per ogni via (nell’ordine dell’export: il primo percorso è la 1° Via, il secondo la 2° Via) la coda cliente A (DWDM/C, solo se nella barra c’è la Coda o il Protetto: nell’Unificato dalla card Coda della barra, mai dalla Coda Apparati dell’Analisi Costi), una riga per sezione di trasporto (DWDM/R: RA consecutive insieme, nuova riga a ogni passaggio RA↔RC) con rami logici, km, tempi 60/180 giorni, costo del listino per capacità (Capacità della barra; nel tab RC «Cap. IRP») e tariffa Italia Std o Nord Ovest, hardware e subpath nelle note, e la coda Z; niente coda dal lato di un Nodo A1; copia formattata 📋 per inserimento rapido in pratiche</li>
                 <li><strong>Coda nell’export dell’Unificato</strong>: «Coda» nella riga Includi apre il listino Apparati &amp; Cestelli per la sede cliente e la centrale per il cliente, lato A e lato Z. La coda serve solo dove una sede cliente si collega a una Centrale Colt: sul lato di un Nodo A1 non si mette. Con Std e Div senza Protetto la 2a Via replica la 1a o si configura a parte. Senza Coda e senza Protetto il modulo IRP non ha righe di coda. Nel Link Protetto la tecnologia RC è automatica: Adtran/Sirti in Lombardia e Piemonte, Huawei nel resto d’Italia</li>
                 <li><strong>Archiviazione</strong>: allega export a ticket CR/GI, usa <strong>↩️ Undo</strong> per tornare alla ricerca precedente se necessario</li>
               </ol>
-              <div class="docs-callout" style="margin-top:1rem;"><strong>Dalla V12.26 | 011 · gli altri tab nel lavoro:</strong> verifica delle centrali in <em>Database</em>; costi del collegamento in <em>Analisi Costi</em> (o «Includi Costi» nell’export); apparati DWDM già presenti in <em>Verifica RXMx e PXMx</em>; collegamenti protetti (per sezioni o E2E) in <em>Analisi per Soluzioni Protette</em>; note della pratica, Info KMZ e note IRP in <em>Analisi Fattibilità</em>; progettazione a blocchi in <em>Progettazione SdF</em> o tratta per tratta in <em>Progettazione Percorso</em>; prima di aggiornare i DB, <em>Analisi e Confronto Piani di Struttura</em> e CRONAT. Nell’Unificato con RTN i Div si scelgono anche con <strong>▶ Div A+B</strong> (tutto diversificato); chiusa la finestra del risultato, <strong>📊 Riapri Risultato</strong> la riapre senza ricalcolare. I passi di ogni tab sono in «📘 Note e regole» → «🧭 Come si usa».</div>
+              <div class="docs-callout" style="margin-top:1rem;"><strong>Dalla V12.26 | 011 · gli altri tab nel lavoro:</strong> verifica delle centrali in <em>Database</em>; costi del collegamento in <em>Analisi Costi</em> (o «Includi Costi» nell’export); apparati DWDM già presenti in <em>Verifica RXMx e PXMx</em>; collegamenti protetti (per sezioni o E2E) in <em>Analisi per Soluzioni Protette</em>; note della pratica, Info KMZ e note IRP in <em>Analisi Fattibilità</em>; progettazione a blocchi in <em>Progettazione SdF</em> o tratta per tratta in <em>Progettazione Percorso</em>; prima di aggiornare i DB, <em>Analisi e Confronto Piani di Struttura</em> e CRONAT. Nell’Unificato con RTN i Div si scelgono anche con <strong>▶ Div A+B</strong> (tutto diversificato); la finestra del risultato si apre da sola a fine calcolo (dalla V12.26 | 101); chiusa la finestra, <strong>📊 Riapri Risultato</strong> la riapre senza ricalcolare, e un nuovo calcolo con gli stessi parametri riapre il risultato con l’avviso «⚡ Ricalcola». I passi di ogni tab sono in «📘 Note e regole» → «🧭 Come si usa».</div>
 
               <div class="docs-callout docs-callout-success" style="margin-top:1.5rem;">
                 <strong>💡 Pro Tip RTN:</strong> Per percorsi interregionali usa sempre il toggle 🌐 RTN nel Tab Unificato. Il sistema individua automaticamente il Nodo A1 ottimale per ogni zona. Calcola prima il Div Zona A per trovare il percorso alternativo verso il Nodo A1 di partenza, poi usa il bottone Div Zona B sulla riga Div A prescelta per diversificare anche il segmento di arrivo.
@@ -56156,7 +56252,7 @@ body #tab-home .cpt-card.db .db-stats .stat-box{padding:.45rem .3rem .35rem!impo
                 <li><strong>Colonna ID Collegamenti</strong>: separatore <span style="display:inline-block;padding:1px 5px;background:#f0f9ff;border:1px dashed #0891b2;border-radius:3px;color:#0891b2;font-weight:700;font-size:0.8em;">🌐 RTN</span> tra i link delle due zone</li>
                 <li><strong>Colonna Distanza</strong>: mostra i km separati per Zona A, badge 🌐 RTN, Zona B</li>
                 <li><strong>📋 Copia Percorso / 🔗 Copia ID</strong>: include il separatore <code>🌐 RTN</code> nel testo copiato</li>
-                <li><strong>📤 Esporta TXT</strong>: include la riga <code>.--. 🌐 RTN</code> tra i segmenti nel file di export</li>
+                <li><strong>📤 Esporta TXT</strong>: include la riga <code>--  RTN  Rete di Trasporto Nazionale</code> nella tabella dei collegamenti, fra le due centrali agganciate (dalla V12.26 | 103)</li>
                 <li><strong>📊 Esporta XLSX</strong>: il gateway RTN compare come riga dedicata nei fogli Centrali e Collegamenti, come <code>[RTN]</code> nelle colonne Percorso Centrali e ID Collegamenti del Riepilogo, e come voce 🌐 RTN nella ripartizione della colonna Distanza (km)</li>
               </ul>
             </div>
@@ -57786,7 +57882,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 
               <h4 class="docs-section-title">Formati di export</h4>
               <ul class="docs-list docs-list-bullets">
-                <li><strong>TXT</strong> - Una scheda per percorso: testata con segmenti e distanze, CENTRALI, COLLEGAMENTI con stato e verifica NNI, le quattro sequenze (Segmentata, Routing, Somma, Elenco), C-FOS dei collegamenti, routing CLLI delle C-FOS, VERIFICA &amp; INFO NNI, eventuali COSTI e la NOTA SUBPATH</li>
+                <li><strong>TXT</strong> - Dalla V12.26 | 103 una scheda tabellare a card per percorso: Percorso con le tratte per rete, COLLEGAMENTI (centrali con nome e CLLI, km, km progressivi, stato, peso RA, C-FOS, verifica NNI, righe GW e RTN), Catena CLLI completa dagli estremi dei collegamenti, SEQUENZE (Segmentata, Routing, Somma, Elenco, Subpath), C-FOS per collegamento con Catena C-FOS e Catena CLLI C-FOS, VERIFICA &amp; INFO NNI per IdCollegamento, eventuali COSTI in tabella (anche protetti), Coda Cliente e la NOTA SUBPATH in fondo</li>
                 <li><strong>XLSX</strong> - Export dei percorsi selezionati, statistiche del database e tracciati KMZ per archi DWDM (richiede la libreria ExcelJS)</li>
                 <li><strong>KMZ / KML</strong> - Tracciati per Google Earth; dal bottone 🌍 il KML del percorso, con il percorso urbano delle tratte C-FOS, va negli appunti</li>
                 <li><strong>CSV</strong> - Dalla Mappa Topografica (percorso visualizzato o collegamenti selezionati, separatore punto e virgola), elenco dei collegamenti non attivi, DB RC o RA</li>
@@ -57955,7 +58051,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 100 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 104 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -57974,7 +58070,57 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #15803d;border-radius:12px;overflow:hidden;background:#f0fdf4;">
+              <details open style="border:1px solid #0891b2;border-radius:12px;overflow:hidden;background:#ecfeff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#155e75;display:flex;align-items:center;gap:0.5rem;background:#cffafe;">
+            🏢 V12.26 | 104 | Dic 2026 | Centrali A→Z: routing unico, raccordi al loro posto, cliente e taglio
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>cenHop()</code> scorre gli elementi dei file in ordine e restituisce <code>S</code>, il routing unico: tratte, raccordi (<code>rac</code>), passaggi senza cavo fra porte di centrali diverse (<code>pas</code>, es. OPH) e tratti senza cavo nei file (<code>sal</code>). Un raccordo che la POSIZIONE mette dentro un altro cavo va nella sua centrale: prima della tratta che ne esce, o all’arrivo. Le porte dei file «Porte scritte nel …» non spostano il percorso.</li>
+              <li><code>ter</code> raccoglie le terminazioni in uso dai segmenti <code>cl:'ter'</code> (nodo del taglio, C.LE, manuale o regola): bordo <code>.cz-n.tg</code> e chip <code>.cz-k.tg</code>. Nessun calcolo delle terminazioni cambia.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0f766e;border-radius:12px;overflow:hidden;background:#f0fdfa;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#115e59;display:flex;align-items:center;gap:0.5rem;background:#ccfbf1;">
+            📄 V12.26 | 103 | Dic 2026 | Export TXT a scheda tabellare con card
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>window.croTxtBlocco</code> ora punta a <code>croTxtBloccoTab</code>; il corpo di prima resta come <code>croTxtBloccoClassico</code>. Le sezioni si aprono con <code>\u0001T:titolo</code> e si chiudono con <code>\u0001E</code>; <code>croTxtCarte()</code> le disegna come card (<code>┌─</code>, <code>│</code>, <code>├─</code>, <code>└─</code>), solo bordo sinistro perché le righe lunghe non si spezzano.</li>
+              <li>I costi dell’Unificato si ridisegnano in <code>croTxtNotaInFondo</code> partendo da <code>window._croUltimoCosto</code>, scritto da <code>_buildUnifiedCostBlock</code>, che non cambia: la Progettazione continua a leggere il suo testo. La card della NOTA SUBPATH si sposta intera in fondo.</li>
+              <li><code>croCodaPrimaDelSep()</code> mette la Coda Cliente prima dell’ultima doppia riga ━━ e, nell’export a card, la trasforma in card. Le sezioni finali della Progettazione (coda, CROCFG1, protezione) non cambiano: le righe CROCFG1 si rileggono con Importa come prima.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0891b2;border-radius:12px;overflow:hidden;background:#ecfeff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#155e75;display:flex;align-items:center;gap:0.5rem;background:#cffafe;">
+            🏢 V12.26 | 102 | Dic 2026 | Centrali A→Z: tabella con le barre del Database, sequenza in fondo, Esercizio | Riserva
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>La tabella è dentro <code>.cz-ts</code> (scorrimento proprio, intestazione <code>sticky</code> alta 30 px, traccia verticale con <code>margin-top:30px</code> e striscia del colore dell’intestazione disegnata come sfondo). <code>cenFit()</code> dà alla vista l’altezza libera di <code>#pb</code> e, se serve, limita l’altezza della catena (<code>.cz-ch.scorre</code>); si ricalcola al ridimensionamento.</li>
+              <li><code>CEN_VIA</code> e i bottoni <code>[data-cenvia]</code>: con il Tratto Protetto si vede una sezione alla volta (Esercizio o una Riserva). Regole <code>:host(.dk)</code> per il tema scuro. Nessun calcolo cambia.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0e7490;border-radius:12px;overflow:hidden;background:#ecfeff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#155e75;display:flex;align-items:center;gap:0.5rem;background:#cffafe;">
+            🏢 V12.26 | 101 | Dic 2026 | Risultato che si apre da solo e vista Centrali A→Z nello Swap TD
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Nuovo script <code>[[CRO:JS-APRI-RISULTATO]]</code> dopo il modulo riapri (V12.26|006): un ascoltatore in cattura sui clic dei tab di ricerca (azioni run*, croCalcolaUNI, ClientToClient, Ricalcola, Richiama Ultima Ricerca, Calcola comunque…) e sul tasto Invio controlla ogni 300 ms, fino a 5 minuti, se l’array dei risultati del tab cambia (<code>_baseRoutesRC</code>, <code>_baseRoutesRA</code>, <code>_baseRoutesUNIFIED</code>) o se cambia il testo info; finito il caricamento apre la finestra (<code>cricApriRis()</code> nell’Unificato, <code>.cric-rb</code> in RA e RC). Esposto come <code>window.croApriRisultato</code>.</li>
+              <li>Modulo riapri: con parametri uguali, al posto della domanda <code>#rpChiedi</code> riapre il risultato e mostra in <code>#rpAvviso</code> «⚡ Ricalcola» per 7 secondi (<code>ricalcolaBreve</code>). Il calcolo dei percorsi non cambia.</li>
+              <li>Swap TD: vista <code>cen</code> in <code>VISTE</code> e <code>LEGENDA_V</code>; <code>vCenTutto(R, v)</code> usa <code>modelloRt</code> e, con il Tratto Protetto, <code>modelloDa(R, v, p.riF.map(xDaFoglia))</code> per ogni Riserva; <code>cenHop</code> separa le tratte fra centrali diverse dai raccordi nella stessa centrale; <code>cenTxt</code> scrive il file <code>Routing_centrali_&lt;TD&gt;.txt</code>. Le funzioni d’intercetto e le terminazioni non cambiano.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #15803d;border-radius:12px;overflow:hidden;background:#f0fdf4;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#166534;display:flex;align-items:center;gap:0.5rem;background:#dcfce7;">
             📥 V12.26 | 100 | Dic 2026 | Novità dei DB: export in Excel (DB RC, DB RA, Completo)
           </summary>
@@ -79343,7 +79489,7 @@ window.exportRoutesTxtBaseUNIFIED = function(filter) {
         txt += '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n\n';
       });
       
-      if (typeof window._croCodaTxt === 'function') txt += window._croCodaTxt();   /* V11.26|046 */
+      if (typeof window._croCodaTxt === 'function') txt = (typeof window.croCodaPrimaDelSep === 'function') ? window.croCodaPrimaDelSep(txt, window._croCodaTxt()) : txt + window._croCodaTxt();   /* V11.26|046 · V12.26|103 */
       if (typeof window._croCfgTxt === 'function') txt += window._croCfgTxt();   /* V11.26|062 */
       if (typeof window._croProtTxt === 'function') txt += window._croProtTxt();   /* V11.26|032 */
       txt += '════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════\n';
@@ -79563,7 +79709,7 @@ window.exportRoutesTxtBaseUNIFIED = function(filter) {
         }
       });
       
-      if (typeof window._croCodaTxt === 'function') txt += window._croCodaTxt();   /* V11.26|046 */
+      if (typeof window._croCodaTxt === 'function') txt = (typeof window.croCodaPrimaDelSep === 'function') ? window.croCodaPrimaDelSep(txt, window._croCodaTxt()) : txt + window._croCodaTxt();   /* V11.26|046 · V12.26|103 */
       if (typeof window._croCfgTxt === 'function') txt += window._croCfgTxt();   /* V11.26|062 */
       if (typeof window._croProtTxt === 'function') txt += window._croProtTxt();   /* V11.26|032 */
       txt += '════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════\n';
@@ -110114,7 +110260,7 @@ body.dark-mode .cro-storico .cro-st-coord { color: #e5e7eb; }
     return resto.replace(/\s*$/, '') + '\n\n\n' + nota.replace(/\s*$/, '') + '\n';   /* due righe vuote prima della nota */
   };
 
-  window.croTxtBlocco = function (label, route, rete) {
+  window.croTxtBloccoClassico = function (label, route, rete) {
     var edges = (route.edges || []).slice();
     var reteDef = (rete === 'RA') ? 'RA' : 'RC';
     edges.forEach(function (e) { if (!e.source) e.source = reteDef; });
@@ -110403,6 +110549,506 @@ body.dark-mode .cro-storico .cro-st-coord { color: #e5e7eb; }
 
     return out.join('\n');
   };
+
+  /* V12.26|102: export TXT a scheda tabellare. Stessi dati di
+     croTxtBloccoClassico (che resta nel file), impaginati in tabella con
+     nomi delle centrali, zone e RTN, sequenze, C-FOS e routing CLLI per
+     collegamento, verifica NNI e NOTA SUBPATH. I costi li aggiungono i
+     chiamanti come prima, la nota resta in fondo (croTxtNotaInFondo). */
+  /* V12.26|103: sezioni a card. «\u0001T:titolo» apre, «\u0001E» chiude; le righe di trattini dentro la card diventano divisori */
+  window.croTxtCarte = function (out, L) {
+    var W = L + 2, res = [], dentro = false;
+    function r(c, n) { return new Array(Math.max(0, n) + 1).join(c); }
+    out.forEach(function (l) {
+      if (l.charAt(0) === '\u0001') {
+        if (l.charAt(1) === 'T') { var t = l.slice(3); res.push('\u250c\u2500 ' + t + ' ' + r('\u2500', Math.max(3, W - 4 - t.length))); dentro = true; }
+        else { if (res.length && res[res.length - 1].charAt(0) === '\u251c') res.pop(); res.push('\u2514' + r('\u2500', W - 1)); dentro = false; }
+        return;
+      }
+      if (!dentro) { res.push(l); return; }
+      if (/^[-\u2500]{20,}$/.test(l)) { res.push('\u251c' + r('\u2500', W - 1)); return; }
+      res.push(('\u2502 ' + l).replace(/\s+$/, ''));
+    });
+    return res;
+  };
+  window.croTxtBloccoTab = function (label, route, rete) {
+    var edges = (route.edges || []).slice();
+    var reteDef = (rete === 'RA') ? 'RA' : 'RC';
+    edges.forEach(function (e) { if (!e.source) e.source = reteDef; });
+    var nodes = route.nodes || [];
+    var fisici = edges.filter(function (e) { return e.source !== 'XFER' && e.source !== 'RTN'; });
+    var totale = fisici.reduce(function (s, e) { return s + (Number(e.weight) || 0); }, 0);
+    var nRA = fisici.filter(function (e) { return reteDi(e, rete) === 'RA'; }).length;
+    var nRC = fisici.length - nRA;
+    var logRA = 0;
+    fisici.forEach(function (e) { if (reteDi(e, rete) === 'RA') logRA += pesoRA(e, grezzo(e, rete)); });
+    logRA = Math.floor(logRA);
+    var logici = logRA + nRC;
+    var conRtn = edges.some(function (e) { return e.source === 'RTN'; });
+    function kmIt(v) { return km(v).replace('.', ','); }
+    function pad(t, n) { t = String(t); return t.length >= n ? t : t + new Array(n - t.length + 1).join(' '); }
+    function padS(t, n) { t = String(t); return t.length >= n ? t : new Array(n - t.length + 1).join(' ') + t; }
+    function punti(t, n) { t = String(t); return t.length >= n ? t + ' ' : t + ' ' + new Array(n - t.length).join('.'); }
+    function riga(c, n) { return new Array(n + 1).join(c); }
+    function clliN(nd) { return String(nd == null ? '' : nd).replace(/::(RA|RC)$/, '').replace(/^.*\(/, '').replace(/\).*$/, '').trim(); }
+    function nCfos(cavo) { return String(cavo || '').split('+').filter(function (s) { return /C-FO/i.test(s); }).length; }
+
+    /* etichette di segmento RA1, RC1, RC2... come nell'export classico */
+    var segTipi = [], cur0 = null;
+    edges.forEach(function (e) {
+      if (e.source === 'RTN' || e.source === 'XFER' || e.source === 'RACC') { cur0 = null; return; }
+      var s = reteDi(e, rete); if (s !== cur0) { segTipi.push(s); cur0 = s; }
+    });
+    var multRA = segTipi.filter(function (s) { return s === 'RA'; }).length > 1;
+    var multRC = segTipi.filter(function (s) { return s === 'RC'; }).length > 1;
+    var etSeg = [];
+    (function () {
+      var corrente = null, ra = 0, rc = 0;
+      edges.forEach(function (e, i) {
+        if (e.source === 'RTN') { etSeg[i] = 'RTN'; corrente = null; return; }
+        if (e.source === 'XFER') { etSeg[i] = 'GW'; corrente = null; return; }
+        if (e.source === 'RACC') { etSeg[i] = 'RACC'; return; }
+        var s = reteDi(e, rete);
+        if (corrente !== s) { corrente = s; if (s === 'RA') ra++; else rc++; }
+        etSeg[i] = (s === 'RA') ? (multRA ? 'RA' + ra : 'RA') : (multRC ? 'RC' + rc : 'RC');
+      });
+    })();
+
+    /* verso del cambio rete: la rete prima e quella dopo il gateway */
+    function versoGw(i) {
+      var prima = null, dopo = null, k;
+      for (k = i - 1; k >= 0; k--) { var x = edges[k]; if (x.source === 'RA' || x.source === 'RC' || (x.source !== 'XFER' && x.source !== 'RTN' && x.source !== 'RACC')) { prima = reteDi(x, rete); break; } }
+      for (k = i + 1; k < edges.length; k++) { var y = edges[k]; if (y.source !== 'XFER' && y.source !== 'RTN' && y.source !== 'RACC') { dopo = reteDi(y, rete); break; } }
+      return (prima === 'RC' && dopo === 'RA') ? 'RC\u2194RA' : 'RA\u2194RC';
+    }
+    /* righe della tabella */
+    var righe = [], ids = [], cfosPerLink = [], notePerLink = [], subNonAttivi = [], subDaVerificare = [];
+    var num = 0, prog = 0, zona = conRtn ? 'A' : '', cPeso = false;
+    var tot = { RA: 0, RC: 0, nRA: 0, nRC: 0, zA: 0, zB: 0, att: 0, ver: 0, non: 0, alt: 0 };
+    var zonaNome = { A: '', B: '' };
+    edges.forEach(function (e, i) {
+      var da = nodes[i], a = nodes[i + 1];
+      if (e.source === 'RTN') {
+        righe.push({ sep: 'RTN', id: 'Rete di Trasporto Nazionale', a: croEtichettaCentrale(da), zz: croEtichettaCentrale(a) });
+        zona = 'B'; return;
+      }
+      if (e.source === 'XFER') {
+        righe.push({ sep: 'GW', id: 'Cambio Rete ' + versoGw(i) }); return;
+      }
+      if (e.source === 'RACC') {
+        righe.push({ sep: 'RACC', id: 'Raccordo in fibra da realizzare', a: croEtichettaCentrale(da), zz: croEtichettaCentrale(a) }); return;
+      }
+      num++;
+      var src = reteDi(e, rete), raw = grezzo(e, rete), id = e.id || 'ND';
+      var st = (raw.Stato_IdCollegamento || raw.StatoIdCollegamento || e.stato || '').toString().toUpperCase().trim() || 'N/D';
+      var peso = '';
+      if (src === 'RA') {
+        var p = pesoRA(e, raw); peso = (p === 0.5 ? '0,5' : String(p)); cPeso = true;
+        id += ' (' + (e.fromTipo || raw.TipoSedeA || '?') + '\u2194' + (e.toTipo || raw.TipoSedeZ || '?') + ')';
+      }
+      var w = Number(e.weight) || 0; prog += w;
+      tot[src] += w; tot['n' + src]++;
+      if (zona === 'A') tot.zA += w; else if (zona === 'B') tot.zB += w;
+      if (zona && !zonaNome[zona]) zonaNome[zona] = String(raw.Zona || raw.ZONA || '').trim();
+      if (st === 'ATTIVO') tot.att++; else if (/NON ATTIVO/.test(st)) tot.non++; else if (/VERIFICARE/.test(st)) tot.ver++; else tot.alt++;
+      var cavo = (raw.IdCavo || raw.Id_Cavo || raw.ID_CAVO || '').toString().trim();
+      var sub = (src === 'RA') ? ((raw.SubPath || '').trim() || (e.id || 'ND')) : id;
+      righe.push({ n: n2(num), z: zona, seg: etSeg[i] || src, id: id, a: croEtichettaCentrale(da), zz: croEtichettaCentrale(a),
+        km: kmIt(w), prog: kmIt(prog), stato: st, peso: peso, cf: (cavo && cavo !== '-' && cavo !== 'ND') ? String(nCfos(cavo)) : '0',
+        nni: /NON ATTIVO/.test(st) ? 'verifica obbligatoria' : croNniBreve(raw) });
+      if (sub && sub !== '-' && ids.indexOf(sub) < 0) ids.push(sub);
+      if (/NON ATTIVO/.test(st) && subNonAttivi.indexOf(sub) < 0) subNonAttivi.push(sub);
+      if (!/NON ATTIVO/.test(st) && (/DA VERIFICARE/.test(st) || /DA VERIFICARE SU NNI/i.test(String(raw.Note || '')))) {
+        if (subNonAttivi.indexOf(sub) < 0) subNonAttivi.push(sub);
+        if (subDaVerificare.indexOf(sub) < 0) subDaVerificare.push(sub);
+      }
+      cfosPerLink.push({ id: sub, da: da, a: a, cavo: cavo, pieno: (src === 'RA') ? String(raw.IdCollegamento || e.id || sub).trim() : sub });
+      var pzN = String(raw.IdCollegamento || e.id || '').split('|').map(function (x) { return x.trim(); });
+      notePerLink.push({ id: String(raw.IdCollegamento || e.id || sub).trim(), nota: (raw.Altro1 || '').toString().trim() });
+    });
+
+    /* larghezze misurate sul contenuto: niente si spezza */
+    var C = [['n', 'N.'], ['seg', 'SEG'], ['id', 'IdCollegamento'], ['a', 'Centrale A'], ['zz', 'Centrale Z'],
+             ['km', 'km'], ['prog', 'km prog.'], ['stato', 'Stato']];
+    if (cPeso) C.push(['peso', 'Peso']);
+    C.push(['cf', 'C-FOS'], ['nni', 'Verifica NNI']);
+    var W = {};
+    C.forEach(function (c) {
+      var w = c[1].length;
+      righe.forEach(function (r) { if (!r.sep || c[0] === 'id' || c[0] === 'a' || c[0] === 'zz') w = Math.max(w, String(r[c[0]] || '').length); });
+      W[c[0]] = w;
+    });
+    var dx = { km: 1, prog: 1, cf: 1, peso: 1 };
+    function cella(c, v) { return dx[c] ? padS(v, W[c]) : pad(v, W[c]); }
+    function perRete(corto) {
+      var v = [];
+      if (tot.nRA) v.push('RA ' + kmIt(tot.RA) + ' km' + (corto ? '' : ' (' + tot.nRA + (tot.nRA === 1 ? ' collegamento fisico)' : ' collegamenti fisici)')));
+      if (tot.nRC) v.push('RC ' + kmIt(tot.RC) + ' km' + (corto ? '' : ' (' + tot.nRC + (tot.nRC === 1 ? ' collegamento)' : ' collegamenti)')));
+      if (conRtn) v.push('RTN');
+      return v.join(' \u00b7 ');
+    }
+    var testa = C.map(function (c) { return cella(c[0], c[1]); }).join('  ');
+    var LARGA = Math.max(120, testa.length);
+    var out = [];
+
+    /* ── testa del percorso ─────────────────────────────────────────────── */
+    out.push('\u0001T:PERCORSO ' + label + '  |  ' + kmIt(totale) + ' km  |  ' + logici + ' collegamenti'
+      + (fisici.length !== logici ? ' (' + fisici.length + ' fisici)' : '')
+      + '  |  ' + nodes.length + ' centrali'
+      + '  |  ' + perRete(true)
+      + (route._divNote ? '   [DIV PARZIALE]' : ''));
+    var _iTesta = out.length;
+    if (route._divNote) out.push('  ' + String(route._divNote).replace(/^\s*\u26a0\ufe0f?\s*/, '\u26a0  '));
+    else if (route._divComune) out.push('  \u26a0  ' + route._divComune);
+    if (typeof window._croRaccordoTxtLines === 'function') {
+      window._croRaccordoTxtLines(route, '  ').forEach(function (l) { out.push(l); });
+    }
+
+    /* tratte per rete, come nell'export classico */
+    var segs = [], cur = null, raC = 0, rcC = 0;
+    function chiudi() { if (cur) { segs.push(cur); cur = null; } }
+    edges.forEach(function (e, i) {
+      if (e.source === 'RTN') { chiudi(); segs.push({ tipo: 'RTN', da: nodes[i], a: nodes[i + 1] }); return; }
+      if (e.source === 'XFER') { chiudi(); return; }
+      var s = reteDi(e, rete);
+      if (!cur || cur.tipo !== s) { chiudi(); cur = { tipo: s, da: nodes[i], a: nodes[i + 1], km: 0, n: 0, log: 0 }; }
+      cur.a = nodes[i + 1]; cur.km += Number(e.weight) || 0; cur.n++;
+      cur.log += (s === 'RA') ? pesoRA(e, grezzo(e, rete)) : 1;
+    });
+    chiudi();
+    if (out.length > _iTesta) out.push(riga('\u2500', LARGA));
+    out.push('Tratte per rete');
+    segs.forEach(function (s) {
+      var et = s.tipo;
+      if (s.tipo === 'RA' && multRA) et = 'RA' + (++raC);
+      if (s.tipo === 'RC' && multRC) et = 'RC' + (++rcC);
+      var tratto = croEtichettaCentrale(s.da) + ' \u2192 ' + croEtichettaCentrale(s.a);
+      if (s.tipo === 'RTN') { out.push('  ' + pad(et, 5) + punti(tratto, 62) + ' \uD83C\uDF10 Rete di Trasporto Nazionale'); return; }
+      var log = Math.floor(s.log);
+      out.push('  ' + pad(et, 5) + punti(tratto, 62) + ' ' + padS(kmIt(s.km), 8) + ' km  \u00b7 ' + log
+        + (log === 1 ? ' collegamento' : ' collegamenti') + (s.n !== log ? ' (' + s.n + ' fisici)' : ''));
+    });
+    if (typeof window.croVincTxt === 'function') {
+      var _vr = window.croVincTxt(route);
+      if (_vr.length) { out.push(riga('\u2500', LARGA)); _vr.forEach(function (l) { out.push(l); }); }
+    }
+    out.push('\u0001E');
+    out.push('');
+
+    /* ── tabella dei collegamenti ───────────────────────────────────────── */
+    out.push('\u0001T:COLLEGAMENTI');
+    out.push(testa);
+    out.push(riga('-', LARGA));
+    righe.forEach(function (r) {
+      if (r.sep) {
+        out.push((pad('--', W.n) + '  ' + pad(r.sep, W.seg) + '  ' + pad(r.id, W.id) + '  ' + pad(r.a || '', W.a) + '  ' + (r.zz || '')).replace(/\s+$/, ''));
+        return;
+      }
+      out.push(C.map(function (c) { return cella(c[0], c[0] === 'n' ? r.n : r[c[0]]); }).join('  '));
+    });
+    out.push(riga('-', LARGA));
+    out.push('TOT  ' + kmIt(totale) + ' km   attivi ' + tot.att + ' \u00b7 da verificare ' + tot.ver + ' \u00b7 non attivi ' + tot.non
+      + (tot.alt ? ' \u00b7 altri stati ' + tot.alt : ''));
+    out.push('     per rete: ' + perRete(false));
+    if (conRtn) out.push('     per zona: Zona A' + (zonaNome.A ? ' (' + zonaNome.A + ')' : '') + ' ' + kmIt(tot.zA) + ' km \u00b7 Zona B'
+      + (zonaNome.B ? ' (' + zonaNome.B + ')' : '') + ' ' + kmIt(tot.zB) + ' km');
+    out.push('\u0001E');
+    out.push('');
+
+    /* V12.26|103: catena CLLI dei collegamenti, fatta con gli estremi A e Z di ogni collegamento */
+    var catena = [];
+    edges.forEach(function (e, i) {
+      if (e.source === 'RTN') { var a0 = clliN(nodes[i]); if (catena[catena.length - 1] !== a0) catena.push(a0); catena.push('[RTN]'); var z0 = clliN(nodes[i + 1]); catena.push(z0); return; }
+      [clliN(nodes[i]), clliN(nodes[i + 1])].forEach(function (c) { if (c && catena[catena.length - 1] !== c) catena.push(c); });
+    });
+    var nFis = catena.filter(function (c) { return c !== '[RTN]'; }).length;
+    out.push('\u0001T:CATENA CLLI COMPLETA A\u2192Z \u00b7 ' + nFis + ' centrali, estremi dei collegamenti');
+    var lin = '  ';
+    catena.forEach(function (c, k) {
+      var pezzo = c + (k < catena.length - 1 ? ' \u2192 ' : '');
+      if (lin.length + pezzo.length > LARGA) { out.push(lin.replace(/\s+$/, '')); lin = '  \u2192 '; pezzo = pezzo; }
+      lin += pezzo;
+    });
+    out.push(lin);
+    out.push('\u0001E');
+    out.push('');
+
+    /* sequenze, come oggi */
+    /* V12.26|102: un Subpath ripetuto di seguito si scrive una volta, con arco e progressivo di ogni collegamento */
+    var gruppi = [];
+    edges.forEach(function (e, i) {
+      if (e.source === 'RTN') { gruppi.push({ m: '[RTN]' }); return; }
+      if (e.source === 'XFER') { gruppi.push({ m: '[' + versoGw(i) + ']' }); return; }
+      if (e.source === 'RACC') return;
+      var raw = grezzo(e, rete), isRA = reteDi(e, rete) === 'RA';
+      var sg = isRA ? ((raw.SubPath || '').trim() || e.id || 'ND') : (e.id || 'ND');
+      var pz = String(raw.IdCollegamento || e.id || '').split('|').map(function (x) { return x.trim(); });
+      var ap = isRA && pz.length >= 4 ? [pz[0], pz[pz.length - 1]] : null;
+      var g = gruppi[gruppi.length - 1];
+      if (g && !g.m && g.sg === sg) { g.ap.push(ap); return; }
+      gruppi.push({ sg: sg, ap: [ap] });
+    });
+    /* «AAM003/1 (AM_arco_1021 | 5+6)»: l'arco si scrive una volta, poi i progressivi; se l'arco cambia si riscrive */
+    function testoG(g) {
+      if (g.ap.length < 2 || !g.ap[0]) return g.sg;
+      var t = '', arco = null;
+      g.ap.forEach(function (x, k) {
+        if (!x) return;
+        if (x[0] !== arco) { t += (k ? ' + ' : '') + x[0] + ' | ' + x[1]; arco = x[0]; }
+        else t += '+' + x[1];
+      });
+      return g.sg + ' (' + t + ')';
+    }
+    var seqSeg = gruppi.map(function (g) { return g.m || testoG(g); });
+    var seqUni = gruppi.filter(function (g) { return !g.m; }).map(testoG);
+    var seqSub = gruppi.filter(function (g) { return !g.m; }).map(function (g) { return g.sg; });
+    out.push('\u0001T:SEQUENZE');
+    out.push('Sequenza Segmentata: ' + seqSeg.join(' \u2192 '));
+    out.push('Sequenza Routing: ' + seqUni.join(' \u2192 '));
+    out.push('Sequenza Somma: ' + seqUni.join(' + '));
+    out.push('Sequenza Elenco: ' + seqUni.join(', '));
+    out.push('Sequenza Subpath: ' + seqSub.join(', '));
+    out.push('\u0001E');
+    out.push('');
+
+    /* ── C-FOS e routing CLLI per collegamento ──────────────────────────── */
+    var conCavo = cfosPerLink.filter(function (x) { return x.cavo && x.cavo !== '-' && x.cavo !== 'ND'; });
+    if (conCavo.length) {
+      out.push('\u0001T:C-FOS PER COLLEGAMENTO');
+      /* massimo 3 C-FOS per riga e mai una sola a capo: 4 = 2+2, 5 = 3+2, 7 = 3+2+2 */
+      var cavo3 = function (cavo) {
+        var pt = String(cavo || '').split('+').map(function (t) { return t.trim(); }).filter(Boolean);
+        var nr = Math.max(1, Math.ceil(pt.length / 3)), base = Math.floor(pt.length / nr), extra = pt.length % nr, rr = [], k = 0;
+        for (var q = 0; q < nr; q++) { var n = base + (q < extra ? 1 : 0); rr.push((q ? '+ ' : '') + pt.slice(k, k + n).join(' + ')); k += n; }
+        return rr;
+      };
+      var wP = 14;
+      conCavo.forEach(function (x) { wP = Math.max(wP, String(x.pieno || x.id).length); });
+      out.push(pad('N.', 5) + pad('IdCollegamento', wP + 2) + 'C-FOS');
+      out.push(riga('-', LARGA));
+      conCavo.forEach(function (x, i3) {
+        cavo3(x.cavo).forEach(function (r, k) {
+          out.push(pad(k ? '' : '.' + n2(i3 + 1) + '.', 5) + pad(k ? '' : (x.pieno || x.id), wP + 2) + r);
+        });
+      });
+      out.push(riga('-', LARGA));
+      /* catena delle C-FOS nell'ordine di percorrenza, come la catena dei CLLI */
+      var catC = [], catLC = [];
+      edges.forEach(function (e, i) {
+        if (e.source === 'RTN') { catC.push('[RTN]'); catLC.push('[RTN]'); return; }
+        var x = null;
+        for (var q = 0; q < conCavo.length; q++) if (conCavo[q].da === nodes[i] && conCavo[q].a === nodes[i + 1]) { x = conCavo[q]; break; }
+        if (!x) return;
+        var parti = String(x.cavo).split('+').map(function (t) { return t.trim(); }).filter(Boolean);
+        var passi = [];
+        croCatenaCfos(x.cavo, x.da).forEach(function (r) { r.replace(/^\u2192\s*/, '').split(' \u2192 ').forEach(function (c) { passi.push(c.trim()); }); });
+        passi.forEach(function (c) { if (c && catLC[catLC.length - 1] !== c) catLC.push(c); });
+        var usati = {};
+        for (var k = 0; k + 1 < passi.length; k++) {
+          for (var w = 0; w < parti.length; w++) {
+            if (usati[w]) continue;
+            var m = parti[w].toUpperCase().match(/^([A-Z0-9]+)\s*\/\s*([A-Z0-9]+)/);
+            if (m && ((m[1] === passi[k] && m[2] === passi[k + 1]) || (m[2] === passi[k] && m[1] === passi[k + 1]))) { usati[w] = 1; catC.push(parti[w]); break; }
+          }
+        }
+        parti.forEach(function (pt, w) { if (!usati[w]) catC.push(pt); });
+      });
+      var nC = catC.filter(function (c) { return c !== '[RTN]'; }).length;
+      out.push('');
+      out.push('Catena C-FOS completa A\u2192Z (' + nC + ' C-FOS):');
+      var linC = '  ';
+      catC.forEach(function (c, k) {
+        var pezzo = c + (k < catC.length - 1 ? ' \u2192 ' : '');
+        if (linC.length + pezzo.length > LARGA) { out.push(linC.replace(/\s+$/, '')); linC = '  \u2192 '; }
+        linC += pezzo;
+      });
+      out.push(linC);
+      var catL2 = catLC;
+      var nL = catL2.filter(function (c) { return c !== '[RTN]'; }).length;
+      out.push('');
+      out.push('Catena CLLI C-FOS A\u2192Z (' + nL + ' centrali lette dalle C-FOS):');
+      var linL = '  ';
+      catL2.forEach(function (c, k) {
+        var pezzo = c + (k < catL2.length - 1 ? ' \u2192 ' : '');
+        if (linL.length + pezzo.length > LARGA) { out.push(linL.replace(/\s+$/, '')); linL = '  \u2192 '; }
+        linL += pezzo;
+      });
+      out.push(linL);
+      out.push('\u0001E');
+      out.push('');
+    }
+
+    /* ── verifica NNI per collegamento ──────────────────────────────────── */
+    var conNota = notePerLink.filter(function (x) { return x.nota; });
+    if (conNota.length) {
+      out.push('\u0001T:VERIFICA & INFO NNI');
+      var wId = 14;
+      conNota.forEach(function (x) { wId = Math.max(wId, x.id.length); });
+      out.push(pad('N.', 5) + pad('IdCollegamento', wId + 2) + 'Nota del DB');
+      out.push(riga('-', LARGA));
+      conNota.forEach(function (x, i3) { out.push(pad('.' + n2(i3 + 1) + '.', 5) + pad(x.id, wId + 2) + x.nota); });
+      out.push('\u0001E');
+      out.push('');
+    }
+
+    /* NOTA SUBPATH, stessa regola della V10.26|15 */
+    {
+      var _certi = subNonAttivi.filter(function (s) { return subDaVerificare.indexOf(s) < 0; });
+      var _tutti = _certi.concat(subDaVerificare);
+      var _plur = function (n, uno, piu) { return n === 1 ? uno : piu; };
+      var _frase = function (lista, n) {
+        return '"180 Giorni a causa ' + _plur(n, 'del', 'dei') + ' Subpath ' + lista + ' che '
+          + _plur(n, '\u00e8', 'sono') + ' da realizzare".';
+      };
+      out.push('\u0001T:\u26a0 NOTA SUBPATH');
+      if (!_tutti.length) {
+        out.push('  Subpath NON ATTIVI su questo percorso: xxx, yyy.');
+        out.push('  Da aggiungere in IRP: ' + _frase('xxx, yyy', 2));
+      } else {
+        if (_certi.length) out.push('  Subpath NON ' + _plur(_certi.length, 'ATTIVO', 'ATTIVI') + ' su questo percorso: ' + _certi.join(', ') + '.');
+        else out.push('  Nessun Subpath NON ATTIVO su questo percorso.');
+        if (subDaVerificare.length) {
+          out.push('  ' + (_certi.length ? 'Inoltre ' : '') + 'Subpath DA VERIFICARE SU NNI (potenzialmente non '
+            + _plur(subDaVerificare.length, 'attivo', 'attivi') + '): ' + subDaVerificare.join(', ') + '.');
+        }
+        out.push('  Da aggiungere in IRP' + (_certi.length ? '' : ', se la verifica li conferma non attivi') + ': ' + _frase(_tutti.join(', '), _tutti.length));
+      }
+      out.push('\u0001E');
+      out.push('');
+    }
+    return window.croTxtCarte(out, LARGA).join('\n');
+  };
+  window.croTxtBlocco = window.croTxtBloccoTab;
+
+  /* V12.26|103: la doppia riga ━━ separa i percorsi; la Coda Cliente va prima dell'ultima, dentro l'export */
+  window.croCodaPrimaDelSep = function (txt, coda) {
+    if (!coda) return txt;
+    var m = /(\n\u2501{20,}){2}\n*$/.exec(txt);
+    /* nell'export a card anche la Coda Cliente diventa una card */
+    if (txt.indexOf('\u250c\u2500 COLLEGAMENTI') >= 0) {
+      var h = /\u2554(\u2550+)\n\u2551\s*([^\n]+)\n\u255a\u2550+\n/.exec(coda);
+      if (h) {
+        var W = h[1].length + 1, tit = h[2].trim();
+        var corpo = coda.slice(h.index + h[0].length).replace(/\s*$/, '').split('\n').map(function (l) { return ('\u2502' + (l.trim() ? ' ' + l : '')).replace(/\s+$/, ''); });
+        coda = coda.slice(0, h.index) + '\u250c\u2500 ' + tit + ' ' + new Array(Math.max(3, W - 4 - tit.length) + 1).join('\u2500') + '\n'
+          + corpo.join('\n') + '\n\u2514' + new Array(W).join('\u2500') + '\n';
+      }
+    }
+    if (!m) return txt + coda;
+    return txt.slice(0, m.index).replace(/\s*$/, '') + '\n' + coda.replace(/\s*$/, '') + '\n' + m[0];
+  };
+
+  /* V12.26|102: costi dell'Unificato nella stessa grafica a tabella. I dati sono quelli
+     appena scritti da _buildUnifiedCostBlock (window._croUltimoCosto): qui cambia solo
+     l'impaginazione, nel solo export a scheda tabellare. */
+  (function () {
+    var fondo = window.croTxtNotaInFondo;
+    if (typeof fondo !== 'function') return;
+    function fmt(n) {
+      if (n == null || isNaN(Number(n))) return '\u2014';
+      var p = Number(n).toFixed(2).split('.'), x = p[0], r = '';
+      for (var k = x.length - 1, c = 0; k >= 0; k--, c++) { if (c > 0 && c % 3 === 0) r = '.' + r; r = x[k] + r; }
+      return r + ',' + p[1];
+    }
+    function pad(t, n) { t = String(t); return t.length >= n ? t : t + new Array(n - t.length + 1).join(' '); }
+    function padS(t, n) { t = String(t); return t.length >= n ? t : new Array(n - t.length + 1).join(' ') + t; }
+    function costiTab(testo) {
+      if (testo.indexOf('\u250c\u2500 COLLEGAMENTI') < 0) return testo;
+      var i = testo.indexOf('\u2551  COSTI STIMATI \u2014 ');
+      var D = window._croUltimoCosto;
+      if (i < 0 || !D || !D.righe) return testo;
+      var a = testo.lastIndexOf('\n\u2554', i); if (a < 0) return testo;
+      var fine = testo.length, fP = testo.indexOf('\u2551  COSTI STIMATI \u2014 COLLEGAMENTO PROTETTO', i + 5);
+      var fN = testo.indexOf('\u26a0 NOTA SUBPATH', i);
+      if (fP > 0) fine = testo.lastIndexOf('\n\u2554', fP);
+      else if (fN > 0) fine = testo.lastIndexOf('\n', fN) + 1;
+      var m = /\n\u2514(\u2500{20,})\n/.exec(testo), LARGA = m ? m[1].length - 1 : 120;
+      var righe = D.righe, W = { seg: 4, km: 9, tar: 10, hw: 26, eur: 12 };
+      righe.forEach(function (r) {
+        if (r.rtn) return;
+        W.seg = Math.max(W.seg, String(r.lbl || '').replace(/^Rete\s+/, '').length);
+        W.hw = Math.max(W.hw, String(r.hw || '').length);
+        W.eur = Math.max(W.eur, (fmt(r.costo) + ' \u20ac').length);
+        if (r.rig) W.hw = Math.max(W.hw, ('con rigeneratore: ' + (r.rig.hw || 'da configurare')).length);
+      });
+      W.eur = Math.max(W.eur, (fmt(D.totale) + ' \u20ac').length);
+      var riga = function (c) { return new Array(LARGA + 1).join(c); };
+      var L = [];
+      L.push('\u0001T:COSTI STIMATI \u00b7 ' + D.cap + ' \u00b7 ' + D.zona + (D.rig ? ' \u00b7 \u26a0 RIGENERATORE' : '') + '   (soglia rigeneratore ' + D.soglia + ' km)');
+      L.push(pad('N.', 4) + pad('SEG', W.seg + 2) + padS('km', W.km) + '  ' + pad('Tariffa', W.tar + 2) + pad('Apparato / configurazione', W.hw + 2) + padS('Costo', W.eur) + '  ' + 'Valore');
+      L.push(riga('-'));
+      var n = 0;
+      righe.forEach(function (r) {
+        if (r.rtn) { L.push(pad('--', 4) + pad('RTN', W.seg + 2) + padS('', W.km) + '  Rete di Trasporto Nazionale'); return; }
+        n++;
+        L.push(pad((n < 10 ? '0' : '') + n, 4) + pad(String(r.lbl).replace(/^Rete\s+/, ''), W.seg + 2) + padS(r.dist != null ? Number(r.dist).toFixed(2).replace('.', ',') : '', W.km) + '  '
+          + pad(r.isNO ? 'NORD OVEST' : 'ITALIA STD', W.tar + 2) + pad(r.hw || '\u2014', W.hw + 2) + padS(r.costo ? fmt(r.costo) + ' \u20ac' : '\u2014', W.eur) + '  ' + (r.costo ? Math.round(r.costo) : ''));
+        if (r.rig) L.push(pad('', 4) + pad('', W.seg + 2) + padS('', W.km) + '  ' + pad('', W.tar + 2)
+          + pad('con rigeneratore: ' + (r.rig.hw || '\u23f3 da configurare'), W.hw + 2) + padS(r.rig.costo ? fmt(r.rig.costo) + ' \u20ac' : '', W.eur));
+      });
+      L.push(riga('-'));
+      if (D.totale > 0) L.push(pad('TOT', 4) + pad('', W.seg + 2) + padS('', W.km) + '  ' + pad('', W.tar + 2) + pad('', W.hw + 2) + padS(fmt(D.totale) + ' \u20ac', W.eur) + '  ' + Math.round(D.totale));
+      L.push('\u0001E');
+      L = window.croTxtCarte(L, LARGA);
+      var resto = testo.slice(fine);
+      /* blocco del protetto: stessa forma, senza la cornice */
+      resto = resto.replace(/\n\u2554\u2550+\n\u2551  COSTI STIMATI \u2014 COLLEGAMENTO PROTETTO \u2014 ([^\n]*)\n((?:\u2551[^\n]*\n)*)\u255a\u2550+\n((?:[^\n]*\n?)*?)(?=\n*(?:\u250c\u2500 )?\u26a0 NOTA SUBPATH|$)/, function (x, tit, corpo, righeP) {
+        return '\n' + window.croTxtCarte(protTab(tit, corpo.replace(/^\u2551  ?/gm, '').replace(/\s+$/, ''), righeP).split('\n').concat(['\u0001E']), LARGA).join('\n') + '\n';
+      });
+      return testo.slice(0, a).replace(/\s*$/, '') + '\n\n' + L.join('\n') + '\n' + resto;
+    }
+    /* costi del protetto: le righe «voce [tariffa] apparato» + «costo --> valore» diventano righe di tabella */
+    function protTab(tit, intest, righeP) {
+      var R = [], cur = null, note = [], pre = [], tot = null;
+      String(righeP || '').split('\n').forEach(function (l) {
+        var m;
+        if (!l.trim()) return;
+        if ((m = /^ (\S.*?)\s{2,}\[([^\]]+)\]\s{2}(.*)$/.exec(l))) { cur = { v: m[1].trim(), t: m[2], hw: m[3], c: '', val: '', x: [] }; R.push(cur); return; }
+        if (/^ \uD83C\uDF10 RTN/.test(l)) { R.push({ rtn: true }); cur = null; return; }
+        if ((m = /^ Totale protetto\s+([\d.,]+ \u20ac)\s+-->\s+(\d+)/.exec(l))) { tot = m; return; }
+        if (cur && (m = /^\s+([\d.,]+ \u20ac)\s+-->\s+(\d+)\s*$/.exec(l))) { cur.c = m[1]; cur.val = m[2]; return; }
+        if (cur && /^\s{3,}/.test(l)) { cur.x.push(l.trim()); return; }
+        if (!R.length) pre.push(l.trim()); else note.push(l.trim()); cur = null;
+      });
+      var m0 = /^\s*(\u2550{20,})/.exec(''), LARGA = 0;
+      var W = { v: 4, t: 7, hw: 25, c: 5 };
+      R.forEach(function (r) { if (r.rtn) return; W.v = Math.max(W.v, r.v.length); W.t = Math.max(W.t, r.t.length); W.hw = Math.max(W.hw, r.hw.length); W.c = Math.max(W.c, r.c.length); r.x.forEach(function (x) { W.hw = Math.max(W.hw, Math.min(x.length, 110)); }); });
+      if (tot) W.c = Math.max(W.c, tot[1].length);
+      LARGA = Math.max(120, 4 + W.v + 2 + W.t + 2 + W.hw + 2 + W.c + 10);
+      var riga = function (ch) { return new Array(LARGA + 1).join(ch); };
+      var L = ['\u0001T:COSTI STIMATI \u00b7 COLLEGAMENTO PROTETTO \u00b7 ' + tit];
+      intest.split('\n').forEach(function (l) { if (l.trim()) L.push(l.trim()); });
+      pre.forEach(function (x) { L.push(x); });
+      if (!R.length) { note.forEach(function (n) { L.push(n); }); return L.join('\n'); }
+      if (L.length > 1) L.push(riga('-'));
+      L.push(pad('N.', 4) + pad('Voce', W.v + 2) + pad('Tariffa', W.t + 2) + pad('Apparato / configurazione', W.hw + 2) + padS('Costo', W.c) + '  Valore');
+      L.push(riga('-'));
+      var n = 0;
+      R.forEach(function (r) {
+        if (r.rtn) { L.push(pad('--', 4) + pad('RTN', W.v + 2) + 'Rete di Trasporto Nazionale'); return; }
+        n++;
+        L.push(pad((n < 10 ? '0' : '') + n, 4) + pad(r.v, W.v + 2) + pad(r.t, W.t + 2) + pad(r.hw, W.hw + 2) + padS(r.c || '\u2014', W.c) + '  ' + r.val);
+        r.x.forEach(function (x) { L.push(/^IRP\b/.test(x) ? x : pad('', 4 + W.v + 2 + W.t + 2) + x); });
+      });
+      L.push(riga('-'));
+      if (tot) L.push(pad('TOT', 4) + pad('', W.v + 2 + W.t + 2 + W.hw + 2) + padS(tot[1], W.c) + '  ' + tot[2]);
+      if (note.length) { L.push(''); note.forEach(function (x) { L.push(x); }); }
+      return L.join('\n');
+    }
+    window.croTxtNotaInFondo = function (testo) {
+      try { testo = costiTab(testo); } catch (e) { console.error('[V12.26|102 costi TXT]', e); }
+      /* scheda a card: la card della NOTA SUBPATH si sposta intera in fondo */
+      var iN = testo.indexOf('\u250c\u2500 \u26a0 NOTA SUBPATH');
+      if (iN >= 0) {
+        var a0 = testo.lastIndexOf('\n', iN) + 1, f0 = testo.indexOf('\n\u2514', iN);
+        if (f0 < 0) return testo;
+        var f1 = testo.indexOf('\n', f0 + 1); if (f1 < 0) f1 = testo.length;
+        var nota = testo.slice(a0, f1), resto = testo.slice(0, a0) + testo.slice(f1 + 1);
+        return resto.replace(/\n{3,}/g, '\n\n').replace(/\s*$/, '') + '\n\n' + nota + '\n';
+      }
+      return fondo(testo);
+    };
+  })();
 })();
 
 
@@ -116972,7 +117618,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 100';
+  var REVISIONE = 'V12.26 | 104';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -123339,7 +123985,7 @@ window.CSDF_MODO = 2;
       { t: 'Opzioni dell’export', opz: true,
         d: 'Prima di esportare, nella finestra del risultato premi <b>📄 Esporta</b> (percorsi Std o Std + Div) e poi <b>⚙️ Opzioni</b>: scegli cosa includere (<b>KMZ</b>, <b>Includi Costi</b>, <b>Dati Servizio</b>, <b>Coda</b>, <b>Protetto</b>) e i <b>Riferimenti SdF</b> Std e Div. Con Tutti o Nessuno scegli i percorsi; il contatore dice quanti ne esporti.',
         rec: [/^⚙️ Opzioni$|^KMZ$|Includi Costi|Dati Servizio|^Coda$|^Protetto$/] },
-      { t: 'Export', d: '<b>Esporta TXT</b> o <b>Esporta XLSX</b> (con foglio IRP e, se scelti, KMZ, costi e coda). <b>📤 Invia a NAT / Mappa NAT</b> manda il percorso alla mappa NAT, <b>🌍</b> lo apre in Google Earth. Undo (ultime 20) e Richiama Ultima Ricerca riportano a una ricerca precedente.',
+      { t: 'Export', d: '<b>Esporta TXT</b> (scheda tabellare a card: collegamenti, catene CLLI e C-FOS, sequenze, verifica NNI, costi, nota subpath) o <b>Esporta XLSX</b> (con foglio IRP e, se scelti, KMZ, costi e coda). <b>📤 Invia a NAT / Mappa NAT</b> manda il percorso alla mappa NAT, <b>🌍</b> lo apre in Google Earth. Undo (ultime 20) e Richiama Ultima Ricerca riportano a una ricerca precedente.',
         rec: [/Esporta TXT|Esporta XLSX|Mappa NAT|Invia a NAT/] }
     ];
   };
@@ -123827,7 +124473,20 @@ window.CSDF_MODO = 2;
     setTimeout(via, 4000); setTimeout(function () { addEventListener('mousedown', via, true); }, 50);
   }
 
-  /* 3) Calcola con gli stessi parametri: riaprire o ricalcolare? */
+  /* V12.26|101: stessa ricerca, risultato riaperto subito; l'avviso accanto a ⚡ Calcola offre «⚡ Ricalcola» per 7 secondi */
+  function ricalcolaBreve(tab, btnCalc) {
+    var vecchio = document.getElementById('rpAvviso'); if (vecchio) vecchio.remove();
+    var f = document.createElement('div'); f.id = 'rpAvviso'; f.setAttribute('role', 'status'); f.style.pointerEvents = 'auto';
+    f.innerHTML = 'Stessi parametri dell’ultima ricerca: <b>ho riaperto il risultato</b> senza ricalcolare. <button type="button" class="btn btn-secondary rp-ric" style="margin-left:6px;padding:2px 10px;font-size:12px">⚡ Ricalcola</button>';
+    document.body.appendChild(f);
+    var r = btnCalc.getBoundingClientRect();
+    f.style.left = Math.max(8, Math.min(innerWidth - 380, r.left)) + 'px'; f.style.top = Math.round(r.bottom + 10) + 'px';
+    requestAnimationFrame(function () { f.classList.add('su'); });
+    var via = function () { f.classList.remove('su'); setTimeout(function () { f.remove(); }, 350); };
+    f.querySelector('.rp-ric').onclick = function () { via(); var w = finestraRis(); if (w) { var x = w.querySelector('.cric-x'); if (x) x.click(); } bypass = true; try { btnCalc.click(); } finally { bypass = false; } };
+    setTimeout(via, 7000);
+  }
+  /* 3) Calcola con gli stessi parametri: riaprire o ricalcolare? (V12.26|101: non più usato al clic su ⚡ Calcola) */
   function chiedi(tab, btnCalc) {
     var vecchio = document.getElementById('rpChiedi'); if (vecchio) vecchio.remove();
     var velo = document.createElement('div'); velo.id = 'rpChiedi';
@@ -123852,7 +124511,7 @@ window.CSDF_MODO = 2;
     var oc = b.getAttribute('onclick') || '', txt = (b.textContent || '').replace(/\s+/g, ' ').trim();
     var eCalc = oc.indexOf(TAB[tab].calc) >= 0;
     if (eCalc && ris[tab] && stessa(tab) && apriCard(tab) && !apriCard(tab).disabled && !finestraRis()) {
-      e.preventDefault(); e.stopImmediatePropagation(); chiedi(tab, b); return;
+      e.preventDefault(); e.stopImmediatePropagation(); riapri(tab); ricalcolaBreve(tab, b); return;   /* V12.26|101: si apre subito; prima chiedeva (chiedi) */
     }
     if (eCalc || /Richiama Ultima Ricerca|Multi-Path|Calcola Percorso Cliente/.test(txt)) pendente = { tab: tab, t: Date.now() };
   }, true);
@@ -123892,6 +124551,63 @@ window.CSDF_MODO = 2;
 
   } catch (e) { console.error('[V12.26|006 riapri.js]', e); } }, 600);
 })(); })();
+</script>
+<script>
+/* ════ [[CRO:JS-APRI-RISULTATO]] V12.26|101: la finestra del risultato si apre sempre dopo una ricerca ════
+   Prima si apriva solo con il clic su «⚡ Calcola» e solo se il calcolo finiva entro 30 secondi: non si apriva dopo
+   «Calcola comunque», «Accendi RTN», «Nodo A1 senza RTN», «Ripristina ed Esegui», «🚀 Calcola Percorso Cliente» e nelle
+   ricerche lunghe. Qui si guarda il risultato stesso: quando dopo una di queste azioni l'elenco dei percorsi del tab è
+   nuovo, la finestra si apre (se non è già aperta). Strato: non tocca calcolo né finestre, preme il bottone «📊 Risultato». */
+(function () {
+  if (window.__croApri101) return; window.__croApri101 = 1;
+  var TABS = {
+    'search': { dati: function () { return window._baseRoutesRC; }, info: 'routeBaseInfo' },
+    'search-ra': { dati: function () { return window._baseRoutesRA || window.baseRoutesRA; }, info: 'routeBaseInfoRA' },
+    'search-unified': { dati: function () { return window._baseRoutesUNIFIED; }, info: null }
+  };
+  var AZIONE = /run(Base|Unified)\w*|croCalcolaUNI|runUnifiedClientToClient|restoreAndRunFromHistoryModal|Calcola Percors|Calcola Percorso Cliente|Calcola comunque|Accendi RTN|Nodo A1 senza RTN|Ricalcola|Richiama Ultima Ricerca|Ripristina ed Esegui/;
+  var attesa = null;
+  function tabAttivo() { var t = [].filter.call(document.querySelectorAll('.tab-content'), function (x) { return !x.classList.contains('hidden') && TABS[x.id.replace(/^tab-/, '')]; })[0]; return t ? t.id.replace(/^tab-/, '') : ''; }
+  function aperta() { return [].some.call(document.querySelectorAll('.cric-win.cric-princ'), function (w) { return !w.hidden && w.getClientRects().length; }); }
+  function inCalcolo() { var l = document.getElementById('loadingOverlay') || document.querySelector('.loading-overlay.active, .cro-attesa.on'); return !!(l && l.offsetParent !== null && getComputedStyle(l).display !== 'none'); }
+  function firma(tab) { var c = TABS[tab], d = c.dati(), i = c.info && document.getElementById(c.info); return { d: d, n: d && d.length || 0, i: i ? i.textContent : '' }; }
+  function apri(tab) {
+    if (aperta()) return true;
+    if (tab === 'search-unified') { if (typeof window.cricApriRis === 'function') { window.cricApriRis(); return true; } }
+    var b = document.querySelector('#tab-' + tab + ' .cric-rb');
+    if (b && !b.disabled) { b.click(); return true; }
+    return false;
+  }
+  function segui(tab, max) {
+    var f0 = firma(tab), t0 = Date.now(); max = max || 300000;
+    attesa = { tab: tab };
+    var me = attesa;
+    (function guarda() {
+      if (attesa !== me) return;
+      if (aperta()) { attesa = null; return; }   /* l'ha già aperta il tool */
+      var f = firma(tab), nuovo = (f.d && f.d !== f0.d && f.n) || (f.n && f.n !== f0.n) || (TABS[tab].info && f.i !== f0.i && /\d+\s+percors/.test(f.i));
+      if (nuovo && !inCalcolo()) { setTimeout(function () { if (attesa === me && !aperta() && apri(tab)) attesa = null; else if (attesa === me) attesa = null; }, 250); return; }
+      if (Date.now() - t0 < max) setTimeout(guarda, 300); else attesa = null;   /* fino a 5 minuti: anche le ricerche lunghe */
+    })();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.closest('.cric-win, .cric-fascia')) return;   /* i bottoni dentro la finestra del risultato (Div, Espandi) hanno le loro finestre */
+    var testo = (b.getAttribute('onclick') || '') + ' ' + (b.textContent || '');
+    if (!AZIONE.test(testo)) return;
+    var tab = tabAttivo(); if (!tab) return;
+    setTimeout(function () { segui(tab); }, 0);
+  }, true);
+  /* Invio nei campi di partenza e arrivo, se il tab calcola con l'Invio */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target || e.target.tagName !== 'INPUT') return;
+    var tab = tabAttivo(); if (!tab || !document.getElementById('tab-' + tab).contains(e.target)) return;
+    setTimeout(function () { if (!attesa) segui(tab, 60000); }, 0);
+  }, true);
+  window.croApriRisultato = { segui: segui, apri: apri };
+})();
+</script>
+<script>
 
 /* ════ V12.26|018: la nota sui tipi di centrale va nel riquadro verde delle centrali del tab RA ════ */
 (function () { var t0 = Date.now(); (function sposta() { try {
@@ -127798,7 +128514,7 @@ mostra();
   new MutationObserver(tema).observe(document.body, { attributes: true, attributeFilter: ['class'] }); tema();
 
   /* cassetto «Note e regole» del CRO */
-  var VOCI = "<li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🎯 A cosa serve</strong>: prepara lo <b>Swap dalla Rete Current alla Rete Revolution</b> di una TD: trova dove staccare i cavi lato A e lato Z (le <b>terminazioni</b>) e scrive l’<b>Instradamento ATTUALE</b>, come chiede il foglio di raccolta dello Swap (INSTR, INSTR2, C.LE A, TERM A, C.LE Z, TERM Z).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🤖 Crò e Assistente CRO (V12.26 | 097)</strong>: il bottone «🤖 Crò» nella barra apre la guida passo passo del tab, che si spunta da sola. Nella chat: la TD (es. «988488/93») dà la scheda con terminazioni, avvisi, INSTR e INSTR2; «/perche 988488/93» il perché di ogni terminazione; «/tecnico 988488/93» il testo per il tecnico; «subpath current 988488/93» i Subpath MNE…; «riepilogo swap» e «anomalie swap» tutte le TD caricate; «TD con VEROITBZE01» le TD che passano da un elemento; «dove carico gli instradamenti» fa lampeggiare il comando; più azioni insieme, per esempio «apri la TD 988488/93 e copiami le terminazioni».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔁 Porta Revolution accanto al PXM3 (V12.26 | 096)</strong>: se nella centrale il PXM3 è collegato con una bretella a una porta RXM (già Rete Revolution), la terminazione resta la porta RXM. Avviso e suggerimento del lato lo dicono: la bretella verso il PXM3 si toglie con la parte Current e sulla porta RXM va la nuova bretella verso il nuovo apparato Revolution (es. N00190/18: VICEITAU/RXM5/001).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧩 Elementi NON Utilizzati (V12.26 | 096)</strong>: quando NNI divide il servizio in due file, «(Instradamento)» e «(Elementi_NON_Utilizzati)», il tab legge tutti e due. La TD compare due volte: <b>catena completa</b> (instradamento in uso fino alla prima posizione non utilizzata, più gli elementi non utilizzati) e <b>solo in uso su NNI</b> (il solo file «Instradamento», separato). Un avviso, in tutte e due, dice dove finisce oggi il percorso in uso (es. THIEITAH/OLTA/220) e quali elementi sono non utilizzati, da verificare su NNI. In INSTR la riga finale «CLIENTE >>>» è l’estremo vero di ciascuna voce: SCHIITAC per la catena completa, THIEITAH per il solo instradamento in uso. Nell’Excel senza foglio va una riga sola, la catena completa.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🛡 Tratto Protetto in INSTR e INSTR2 (V12.26 | 096)</strong>: con LEG_NAME «ESERCIZIO» e «RISERVA» la Riserva è trattata come l’Esercizio. In INSTR i cavi della Riserva seguono quelli dell’Esercizio, poi un blocco con la rete e il path che contiene il tratto (es. «NEP050 &gt; SCHIIT0A235/THIEITAC/EPL/000008»), la riga «ESERCIZIO &gt;» e la riga «RISERVA &gt;» con i cavi uniti da « + », una riga per ogni tratto. In INSTR2 porte e cavi della Riserva seguono quelli dell’Esercizio, senza gli apparati agli estremi del tratto (es. PTN3). Le terminazioni non cambiano.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📭 Path senza il suo servizio (V12.26 | 096)</strong>: se la sola TD trovata è un path richiamato dal servizio (EPL, PW, LSP, PEPK, SEC, OSS, RT00) e il file del servizio non c’è o non lo richiama, la voce è «manca il servizio» con un avviso che lo spiega, invece di «Terminazione non trovata».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏷 Servizi senza TD (V12.26 | 092)</strong>: un servizio che passa per un ODU o un OCH ma non ha una TD (es. i servizi S3T) si identifica con <b>Subpath</b> e <b>CAC</b>. Il tab lo riconosce dalla colonna TD dell’Excel (es. «SUBPATH X5NE06_2 - CAC C9HJH03», il solo CAC o la cella vuota) e anche caricando le sole cartelle: il Subpath si legge in COORD_1 delle righe OPH, il CAC in COORD_1 dell’ODU quando c’è. Il numero dopo il Subpath (_1, _2) e un CAC non scritto nei CSV si leggono dall’Excel. È una terza voce, «Servizio senza TD», accanto a TD cliente e TD oggetto, e segue la regola dei casi 1 e 2 (apparati TIM agli estremi: caso 2).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔁 Parte già su Rete Revolution (V12.26 | 092)</strong>: se un tratto del servizio ha OCH e OTS solo su apparati RXM, è già Revolution: l’OCH dello Swap non è mai quello, lo Swap riguarda solo la parte su Rete Current. Il tratto è segnalato negli avvisi, nel riquadro del lato («🔁 Già Revolution»), nei File per l’analisi e in NOTE; in INSTR il suo OTS ha l’ID Trail con «(Rete Revolution)».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔗 OCH in sequenza (V12.26 | 092)</strong>: se per andare da un estremo all’altro il servizio passa per più OCH di Rete Current uno dopo l’altro (es. THIEITAC → PADOITBA → VEROITBZ), lo Swap li considera tutti: lo dicono gli avvisi, i File per l’analisi («1° di 2 OCH in sequenza») e la NOTE, con la centrale di transito.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⚠ Senza Rete Current (V12.26 | 092)</strong>: se nel servizio non c’è un PXM3 (es. trasporto su OADM con raccordi R-FOS e giunzioni C-FOS) non c’è un punto d’intercetto: le terminazioni sono le porte agli estremi. Un avviso solo dice su cosa viaggia il servizio e se le due centrali hanno la Rete Revolution (DB RA o DB RC), per decidere se fare lo Swap o lasciarlo così; lo stesso nel riquadro del lato («⚠ Senza Rete Current») e in NOTE. ODUCN è un livello come ODU4.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✂ Punti di taglio (V12.26 | 092)</strong>: la dorsale Current è un blocco che si cambia tutto, senza punti di taglio dentro: la centrale di <b>ingresso</b> ha a sinistra la porta <b>esterna</b> (verso il Lato A) e a destra la porta che entra in <b>dorsale</b>; la centrale di <b>uscita</b> ha a sinistra la porta che arriva dalla <b>dorsale</b> e a destra la porta <b>esterna</b> (verso il Lato Z); la porta di un apparato esterno alla dorsale (GBE, RXM, RDG, AD16…) è sempre sul lato «esterna»; un tratto già Revolution o su un’altra rete (es. OADM) è fuori dal blocco, come «Già su Rete Revolution» o «Non Rete Current»; fuori dal blocco c’è il resto del servizio, Lato A a sinistra e Lato Z a destra. Un lato dove non si taglia dice perché: «inizio», «fine», «dorsale» o «non si taglia». Nella fila restano anche i punti con un’alternativa o con il taglio in uso. Zoom e «Ingrandisci» sono nella riga Stato, accanto a Legenda.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🛡 Tratto Protetto (V12.26 | 091)</strong>: quando un path ha righe con LEG_NAME «ESERCIZIO» e «RISERVA» (es. un PW con due LSP), l’<b>Esercizio</b> è la via principale e la <b>Riserva</b> la sua protezione. Le terminazioni si calcolano sull’Esercizio; la Riserva si percorre a parte dallo stesso punto e si mostra <b>in parallelo</b> in tutte le viste del Routing (Esercizio in ciano, Riserva in magenta), con una tabella per le due centrali dove le vie si dividono e si riuniscono: per ogni via la porta di <b>entrata</b> sul permutatore, i raccordi e il cavo di <b>uscita</b>, con le terminazioni. Sotto il grafico le due vie sono una sopra l’altra. Nel riquadro del lato che ha la terminazione nella centrale dello split ci sono le scelte <b>Esercizio</b> e <b>Riserva</b>: la terminazione diventa la porta di entrata di quella via. La Regola resta il Taglio Comune alle due vie. Il Tratto Protetto finisce anche nella colonna NOTE dell’Excel.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📄 Tutti i dati dei CSV (V12.26 | 091)</strong>: le porte scritte nei file insieme ai path (OMS, OCH, SEC10, GB8…) e le porte di passaggio sono nella sequenza, al loro posto; una riga TRAIL vale come un PATH. Accanto al nome di ogni file ci sono CAC, COORD_1, COORD_2 e CANALE della riga che lo richiama; sotto le porte c’è l’RNM. Se un CSV ha un valore che il tab non conosce (TIPO_OGGETTO, LEG_NAME, TIPO_CAVO, VERSO), compare l’avviso «Dati non gestiti» con file, posizione e valore.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏷 Colonne dell’Excel (V12.26 | 091)</strong>: al posto delle lettere ci sono le sigle <b>INSTR</b> (Instradamento ATTUALE), <b>INSTR2</b> (Instradamento ATTUALE 2), <b>C.LE A</b> e <b>TERM A</b> (C.LE e terminazione TD lato A), <b>C.LE Z</b> e <b>TERM Z</b> (lato Z). Nel riquadro del lato la scelta in uso è piena con ✓ e la riga «✓ In uso» dice cosa restituisce.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧭 Dove si trova</strong>: menu <b>Verifica Swap</b>, dopo Verifica Routing Current su Revolution (dalla V12.26 | 086; dalla 046 alla 085 in Analisi Extra). La revisione del tab è nella barra dei file: «Revisione tab 037».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📂 File da caricare</strong>: «📂 Carica instradamenti», «🗂 Cartella» o trascinamento nel tab. Per una TD cliente bastano: il <b>servizio</b> (es. ARSIIT0A001_MILOIT0B073_L12_000001), l’<b>ODU0 di accesso</b>, l’<b>OPH prima e quello dopo</b> l’ODU0 dello Swap, l’<b>ODU0 dello Swap</b>, il suo <b>ODU2</b> e il suo <b>OCH</b>. Non servono OMS e OTS della dorsale, né OCH e OMS dell’accesso: il tab usa gli instradamenti del CRO, gli stessi di Verifica Routing Current su Revolution. L’OPH del cliente serve solo se lì c’è un raccordo.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📥 File per l’analisi</strong>: il bottone nella barra dei file (con il numero dei file che mancano alla TD scelta), «📥 Quali file mi servono?» nella pagina vuota e «📥 Cosa manca» nel dettaglio aprono la lista dei file della TD, a livelli: il servizio, i path che si leggono nel servizio (ODU0 di accesso, OPH prima e dopo, ODU0 dello Swap), poi quelli che si leggono nell’ODU0 dello Swap (ODU2) e nell’ODU2 (OCH). Per ognuno: ✓ caricato, <b>da scaricare</b> con il nome esatto del path e del CSV («📋 Copia» per cercarlo su NNI), facoltativo, «si vede dopo» (il nome si legge nel file sopra, non ancora caricato), dal CRO o non serve. «📋 Copia i nomi da scaricare» li copia uno per riga. L’OCH del foglio (colonna R) si conosce subito.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✔ Non c’è altro</strong>: se su NNI non c’è altro da scaricare, «✔ Non c’è altro: calcola con questi file» calcola la TD con quello che c’è: dove manca un path il tab usa il livello sotto; se manca l’OCH prende come ODU0 dello Swap il primo ODU fuori dall’accesso e lo scrive negli avvisi. La TD diventa <b>«calcolata con file parziali»</b> e nel foglio, colonna <b>S «NOTE»</b> della stessa riga, si accoda una nota con cosa mancava (la nota che c’è resta). La nota si vede anche in Avvisi e Confronto. «↺ Annulla «Non c’è altro»» la toglie; se poi carichi i file mancanti la TD torna «calcolata» e la nota non si scrive.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⟳ Instradamenti più nuovi del CRO</strong>: OMS e OTS della dorsale non servono, ma se li carichi valgono i tuoi. Se un file caricato è diverso da quello del CRO (righe diverse, a parte ordine e verso del censimento) il tab usa il file caricato, lo segna «più nuovo del CRO» nella lista dei file e negli avvisi, e nella barra di stato compare «⟳ N instradamenti più nuovi del CRO»: va comunicato che il DB del CRO va aggiornato («📋 Copia gli instradamenti da aggiornare»).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📊 Foglio dello Swap</strong>: «📊 Carica Excel» (.xlsx o .xlsm). Il foglio si riconosce dall’intestazione «C.LE terminazione TD lato A» e le colonne si trovano per nome, non per lettera. Le TD sono le righe con il <b>Path</b>; l’<b>OCH dello Swap</b> viene dalla colonna «OCH + STATO OCH» e si usa solo quello. Senza Excel le TD si cercano negli instradamenti dei servizi.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔀 TD cliente e TD apparati</strong>: la <b>TD cliente</b> inizia con un numero (929525/42), la <b>TD apparati</b> (oggetto) con una lettera (N00190/17). La regola è quella della FASE 3 per tutte; se il servizio comincia o finisce con una porta, quella porta è l’alternativa «Estremo Servizio». Nella sequenza entrano anche le porte e i cavi scritti direttamente nel servizio (apparato, raccordi R-FOS, C-FO), nell’ordine delle posizioni.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📏 Perimetro</strong>: si lavora sul tratto del servizio che contiene l’<b>ODU0 dello Swap</b>, cioè quello che passa nell’OCH del foglio. Il tratto si ferma all’ingresso nella <b>rete RTN</b> (path KT00 o con i due estremi su nodi H01, H02…): il nodo RTN conta come cliente lato Z.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🅰️ Terminazione lato A</strong>: regola della <b>FASE 3</b> (Studio del reinstradamento, punti d’intercetto), dalla V12.26 | 077. Dall’estremo A del perimetro si va verso il centro fino al <b>primo nodo Current PXM3</b>: la sua centrale è quella dell’intercetto. La terminazione è quella su cui oggi è bretellato il PXM3, dalla parte dell’estremo: la <b>porta di un altro apparato</b> nella stessa centrale (apparato TIM GBE o RDG, nodo RTN KXC, apparato Fibercop PXM1 o EXC, PTN) oppure il <b>cavo che arriva nella centrale</b> (C-FO del cliente o C-FOS di prolungamento), con le terminazioni dalla parte della centrale e non quelle nella sede del cliente. I raccordi R-FOS dentro la centrale si saltano. Esempi: A03463/71 PADOITAX/GBE/303 DA.D.04.D1/06-03 T/10G/001 con F065/009/H/0139 e 0140; 929537/97 SCHIIT0A369/SCHIITAC/C-FO/00001 con F500/001/D/0134 e 0135. Se prima del PXM3 non c’è nulla resta la porta del PXM3 con l’avviso «non documentato»; se prima del PXM3 c’è già un RXMx il lato è «già su Rete Revolution».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏁 Terminazione lato Z</strong>: la stessa regola partendo dall’estremo Z. Esempi: A03463/71 THIEITAC/GBE/001 D.B.07.A1/01-00-00 T/10G/001 con F500/003/E/0077 e 0078; 929537/97 VICEIT0A035/VICEITAU/C-FO/00002 con F500/001/B/0039 e 0040; con la rete RTN in mezzo l’estremo del perimetro è il nodo RTN (es. VEROITBZH01/KXC/001 C.G.09.A1/19-13 U/1G/001). Slot e porta sono separati da « | », come nell’Excel dello Swap (nelle indicazioni tecniche per la FASE 3 c’è uno spazio).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔙 Estremo Servizio e Rete Revolution</strong>: la regola è sempre quella delle indicazioni tecniche per la FASE 3 (dalla V12.26 | 079). Se il servizio comincia o finisce con una porta, quella porta è l’alternativa «Estremo Servizio» nell’interruttore del lato (es. N00200/14: SCHIITAC/RDG/003 e VALDITAD/RGFB/001; 988483/51/01: SCHIIT0A393/GBE/001 con C.LE THIEITAC, la centrale dall’altra parte del primo path). Se non c’è un PXM3 e il percorso è su rete FiberCop, l’apparato FCOPR si considera come se fosse un PXM3 (dalla V12.26 | 080). <b>Rete Revolution in una centrale</b>: il suo CLLI è nel DB RA o nel DB RC del CRO. Il Piano di Struttura (PST) rispecchia i DB RA e RC: un CLLI che non c’è non è sulla Rete Revolution né nel PST, e la soluzione va valutata con Ingegneria. <b>FCOPR</b> è rete FiberCop: né Rete Current (PXM*) né Rete Revolution (RXM*). Quando nel perimetro non c’è un PXM3 (es. TD 920696/21 e 920757/88), l’apparato FCOPR si considera come se fosse un PXM3, con le stesse regole della FASE 3 (apparato accanto o cavo che arriva nella centrale, R-FOS saltati, caso 2 «Arretra»); il caso del riquadro finisce con «· Rete FiberCop» e un avviso dice che il percorso è su Rete FiberCop (dalla V12.26 | 080).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✂️ Entrata e uscita</strong>: la terminazione è il punto che <b>esiste oggi</b>: il tecnico lo trova, stacca e ricollega i cavi sulla Rete Revolution. Non si taglia la centrale: si staccano i cavi su un lato, <b>entrata</b> (a sinistra nel grafico) o <b>uscita</b> (a destra), nel verso del percorso dal lato A al lato Z.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔢 C.LE terminazione</strong>: i <b>primi 8 caratteri</b> dell’apparato o della centrale (VEROITBZH01/KXC/001 dà VEROITBZ), come il foglio CALCOLO TERMINAZIONI.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔁 Opzione sulla C-FO</strong>: se il lato ha un cliente collegato con una <b>C-FO</b>, il tab propone anche la terminazione sull’estremo della C-FO nella centrale che la riceve (es. ARSIIT0A001/ARSIITAB/C-FO/00001 in ARSIITAB, F008/005/C/0011 e 0012): cavo e ODF, come nella riga 13 del foglio. Nel grafico è tratteggiata.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✋ Taglio Manuale</strong>: se il punto proposto non va bene: clic su un’<b>entrata o un’uscita</b> nel grafico (quadratino con il bordo più spesso), oppure su un’entrata o un’uscita nella fila «✂ Punti di taglio» sotto il grafico (una card per centrale, solo dove si può tagliare: entrata a sinistra, uscita a destra, a righe il lato dove non si taglia; sotto il lato le pastiglie «Terminazione A/Z» in uso, «Arretra A/Z» o «Alternativa A/Z» e «Manuale A/Z»; in mezzo il blocco «Dorsale dello Swap · non si taglia» con i Subpath Current, es. MNE146 › MNE143 › MNE141), oppure «✂ Cambia punto» nel riquadro del lato. Nella finestra scegli il punto (porta o cavo: per ognuno vedi slot e porta o coppie, C.LE, fonte e la terminazione da scrivere) e «Usa per lato A» o «Usa per lato Z». Il tab crea C.LE e terminazione dai file; se il punto è quello della regola o dell’opzione lo dice e usa quella. Si può tagliare solo su <b>accesso e raccordi</b>: le estremità dei Subpath di dorsale no, perché lì si taglierebbe tutto l’OTS con tutti i canali. Le scelte valgono finché il CRO resta aperto.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🎚️ Regola, Arretra, Manuale</strong>: nel riquadro del lato l’interruttore decide cosa va in C.LE A, TERM A, C.LE Z e TERM Z, nella copia e nel confronto. Il riquadro mostra da che parte della centrale si staccano i cavi (disegno con ✂), le colonne del foglio (Y e Z per il lato A, AA e AB per il lato Z) con C.LE e terminazione, e se il foglio oggi ha un valore diverso. «↺ Togli il manuale» cancella il Taglio Manuale.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧵 Instradamento ATTUALE (U)</strong>: si scende di livello come nelle scatole cinesi (ODU0, ODU1, ODU2, OCH, OMS, OTS) fino ai cavi. In testa e in fondo la riga CLIENTE; l’accesso del cliente una riga per cavo (DROP CLIENTE per le C-FO, GIUNZIONE per le C-FOS, RACCORDO GIUNZIONE per le R-FOS); la dorsale una riga per Subpath con apparati e cavi (MNE146 &gt;&gt;&gt; THIEITAC &gt; PXM3 &gt; R-FOS &gt; C-FOS &gt; R-FOS &gt; PXM3 &gt; SCHIITAC).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧾 Instradamento ATTUALE 2 (V)</strong>: apparati e cavi prima dell’ODU0 dello Swap, poi tra due + gli ODU del tratto, poi apparati e cavi dopo, poi per ogni Subpath le sue C-FOS. Il blocco lato A comprende anche l’apparato dell’OCH in centrale (THIEITAC/PXM3/001), come il blocco lato Z comprende VEROITBZ/PXM3/002.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🪜 Livelli mancanti</strong>: se un path non c’è tra i file, il tab lo dice negli avvisi e prosegue con il livello sotto che ha gli stessi estremi (es. ODU1 che su NNI non esiste: si passa all’OTS). OMS e OCH sostituiti dall’OTS finiscono in un solo avviso informativo. OMS e OMSI interni di centrale non hanno cavi e si saltano. Nel foglio non si segnala nulla.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🖼️ Grafico del routing</strong>: tutto il routing del servizio, dal cliente lato A al cliente lato Z, <b>su una riga continua che scorre di lato</b> (rotella del mouse o barra sotto), a partire dal cliente lato A. La parte oltre il perimetro (rete RTN e resto del servizio) è in grigio, un tratto per path, con la parentesi «Oltre il perimetro: non si tocca». Centrali come riquadri con entrata e uscita, cavi di accesso e Subpath sui tratti (passa col mouse per i nomi completi), raccordo verso il nodo RTN in viola, parentesi sotto i tratti dell’ODU0 dello Swap con OCH e CAC. Giallo: terminazione della regola; tratteggiato: opzione C-FO; arancio: Taglio Manuale. <b>− +</b> cambiano lo zoom, <b>Adatta</b> fa entrare tutta la riga nella larghezza; «⤢ Ingrandisci» apre la finestra con la riga ingrandita (zoom suo) e la vista su due corsie, lato A e tratto dello Swap. «ℹ Legenda» spiega tutto.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🪟 Finestre</strong>: «🧾 U e V», «⤢ Ingrandisci», «🗂 Routing» (cinque viste nella barra «Vista:»: 🧾 Instradamento NNI, come nel tab Verifica Routing Current su Revolution, con «Terminazioni: Compatte» una riga per cavo e con «Complete» una riga per posizione (dalla V12.26 | 061); ▦ Tabella Unica, tutto il percorso in una tabella con le colonne Partenza e Arrivo, centrale e terminazioni; 🧭 Per Rete, i tratti numerati uno per file con riassunto e taglio; 📝 Scheda di Lavoro, il percorso raccontato tappa per tappa da copiare o scaricare in .txt; 🧵 Schema delle Fibre, centrali come telai e cavi come coppie di fibre con il verso; per tutte e cinque «Terminazioni: Compatte · Complete»; il Subpath della Rete Current è la pastiglia verde, una volta per file; la vista scelta resta alla riapertura; file per file nell’ordine di percorrenza dal cliente lato A al lato Z: i CSV censiti al contrario si leggono girati, con CLLI e terminazioni dei cavi scambiati e «⇄ verso opposto al censimento»; terminazioni evidenziate), «⚖️ Confronto» con l’Excel e «Avvisi» si aprono in finestra, così il tab sta tutto in una pagina. Si chiudono con ✕, Esc o un clic fuori.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🗂 Viste del routing</strong>: In testa alla finestra «🗂 Routing» la TD in grande e la barra «Vista:» con cinque viste, in quest’ordine: Tabella Unica, Instradamento NNI, Per Rete, Schema delle Fibre, Scheda di Lavoro; alla prima apertura sono scelte ▦ Tabella Unica e «Terminazioni: Compatte» (dalla V12.26 | 060), poi resta l’ultima scelta. 🧾 Instradamento NNI: i file come in Verifica Routing, con «Terminazioni: Compatte» una riga per cavo e con «Complete» una riga per posizione (dalla V12.26 | 061). ▦ Tabella Unica: una tabella sola, una riga per cavo o porta chiave, colonne Partenza e Arrivo con la centrale e le sue terminazioni, striscia colorata per il file (arancio accesso cliente, grigio in centrale, verde Rete Current). 🧭 Per Rete: un tratto per file, numerato nell’ordine di percorrenza, con nome parlante, centrali attraversate, file, apparati, cavi e il riquadro del taglio (in uso, possibile o «qui non si taglia»); clic per il dettaglio. 📝 Scheda di Lavoro: il percorso a frasi, tappa per tappa, con in verde dove si trova il servizio; nelle centrali con due porte la porta tagliata è segnata «✂ Lato A»; «📋 Copia il testo» e «⬇ Scarica .txt». 🧵 Schema delle Fibre: centrali come telai, cavi come coppie di fibre con il numero e la freccia del verso, terminazioni di partenza a sinistra e di arrivo a destra; nei telai ENTRA, ESCE e DENTRO LA CENTRALE. «Terminazioni: Compatte · Complete» vale per tutte e cinque le viste. Il Subpath della Rete Current (es. MNE146) è la pastiglia verde «Subpath MNE146», scritta una volta sola: nella riga del file, nel titolo del tratto o nell’intestazione del blocco; nello Schema delle Fibre, che non ha righe di file, sta sopra i cavi della Rete Current. Nomi tecnici sempre per esteso. La vista e il tipo di terminazioni restano alla riapertura. Dalla V12.26 | 082 in tutte le viste la terminazione scelta del cavo tagliato è nel riquadro arancio «✂ Lato A · terminazione in uso · centrale» e l’altra metà del cavo è attenuata; il suggerimento è la stessa tabella tecnica del grafico.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⚖️ Confronto con l’Excel</strong>: per ogni colonna: <b>uguale</b>, <b>diversa</b> (righe in più in verde, in meno barrate in arancio) o <b>era vuota: compilata ora</b>. Lo stesso esito compare nei riquadri lato A e lato Z.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⬇️ Excel compilato e copia</strong>: «⬇️ Scarica Excel compilato» scrive solo INSTR, INSTR2, C.LE A, TERM A, C.LE Z e TERM Z delle TD calcolate o calcolate con file parziali (per queste anche la nota in S «NOTE»); le TD da completare non si scrivono: formati, formule e macro restano come sono e all’apertura Excel ricalcola. Sul PC di lavoro il download può essere bloccato: «📋 Terminazioni» e «📋 Instradamenti» copiano le celle da incollare nella cella Y o U della riga.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧼 Reset Tab</strong>: svuota instradamenti, Excel, Tagli Manuali, scelte «Non c’è altro» e passi di «Come si usa». Gli instradamenti del CRO restano.</p> </li>";
+  var VOCI = "<li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🎯 A cosa serve</strong>: prepara lo <b>Swap dalla Rete Current alla Rete Revolution</b> di una TD: trova dove staccare i cavi lato A e lato Z (le <b>terminazioni</b>) e scrive l’<b>Instradamento ATTUALE</b>, come chiede il foglio di raccolta dello Swap (INSTR, INSTR2, C.LE A, TERM A, C.LE Z, TERM Z).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🤖 Crò e Assistente CRO (V12.26 | 097)</strong>: il bottone «🤖 Crò» nella barra apre la guida passo passo del tab, che si spunta da sola. Nella chat: la TD (es. «988488/93») dà la scheda con terminazioni, avvisi, INSTR e INSTR2; «/perche 988488/93» il perché di ogni terminazione; «/tecnico 988488/93» il testo per il tecnico; «subpath current 988488/93» i Subpath MNE…; «riepilogo swap» e «anomalie swap» tutte le TD caricate; «TD con VEROITBZE01» le TD che passano da un elemento; «dove carico gli instradamenti» fa lampeggiare il comando; più azioni insieme, per esempio «apri la TD 988488/93 e copiami le terminazioni».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔁 Porta Revolution accanto al PXM3 (V12.26 | 096)</strong>: se nella centrale il PXM3 è collegato con una bretella a una porta RXM (già Rete Revolution), la terminazione resta la porta RXM. Avviso e suggerimento del lato lo dicono: la bretella verso il PXM3 si toglie con la parte Current e sulla porta RXM va la nuova bretella verso il nuovo apparato Revolution (es. N00190/18: VICEITAU/RXM5/001).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧩 Elementi NON Utilizzati (V12.26 | 096)</strong>: quando NNI divide il servizio in due file, «(Instradamento)» e «(Elementi_NON_Utilizzati)», il tab legge tutti e due. La TD compare due volte: <b>catena completa</b> (instradamento in uso fino alla prima posizione non utilizzata, più gli elementi non utilizzati) e <b>solo in uso su NNI</b> (il solo file «Instradamento», separato). Un avviso, in tutte e due, dice dove finisce oggi il percorso in uso (es. THIEITAH/OLTA/220) e quali elementi sono non utilizzati, da verificare su NNI. In INSTR la riga finale «CLIENTE >>>» è l’estremo vero di ciascuna voce: SCHIITAC per la catena completa, THIEITAH per il solo instradamento in uso. Nell’Excel senza foglio va una riga sola, la catena completa.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🛡 Tratto Protetto in INSTR e INSTR2 (V12.26 | 096)</strong>: con LEG_NAME «ESERCIZIO» e «RISERVA» la Riserva è trattata come l’Esercizio. In INSTR i cavi della Riserva seguono quelli dell’Esercizio, poi un blocco con la rete e il path che contiene il tratto (es. «NEP050 &gt; SCHIIT0A235/THIEITAC/EPL/000008»), la riga «ESERCIZIO &gt;» e la riga «RISERVA &gt;» con i cavi uniti da « + », una riga per ogni tratto. In INSTR2 porte e cavi della Riserva seguono quelli dell’Esercizio, senza gli apparati agli estremi del tratto (es. PTN3). Le terminazioni non cambiano.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📭 Path senza il suo servizio (V12.26 | 096)</strong>: se la sola TD trovata è un path richiamato dal servizio (EPL, PW, LSP, PEPK, SEC, OSS, RT00) e il file del servizio non c’è o non lo richiama, la voce è «manca il servizio» con un avviso che lo spiega, invece di «Terminazione non trovata».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏷 Servizi senza TD (V12.26 | 092)</strong>: un servizio che passa per un ODU o un OCH ma non ha una TD (es. i servizi S3T) si identifica con <b>Subpath</b> e <b>CAC</b>. Il tab lo riconosce dalla colonna TD dell’Excel (es. «SUBPATH X5NE06_2 - CAC C9HJH03», il solo CAC o la cella vuota) e anche caricando le sole cartelle: il Subpath si legge in COORD_1 delle righe OPH, il CAC in COORD_1 dell’ODU quando c’è. Il numero dopo il Subpath (_1, _2) e un CAC non scritto nei CSV si leggono dall’Excel. È una terza voce, «Servizio senza TD», accanto a TD cliente e TD oggetto, e segue la regola dei casi 1 e 2 (apparati TIM agli estremi: caso 2).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔁 Parte già su Rete Revolution (V12.26 | 092)</strong>: se un tratto del servizio ha OCH e OTS solo su apparati RXM, è già Revolution: l’OCH dello Swap non è mai quello, lo Swap riguarda solo la parte su Rete Current. Il tratto è segnalato negli avvisi, nel riquadro del lato («🔁 Già Revolution»), nei File per l’analisi e in NOTE; in INSTR il suo OTS ha l’ID Trail con «(Rete Revolution)».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔗 OCH in sequenza (V12.26 | 092)</strong>: se per andare da un estremo all’altro il servizio passa per più OCH di Rete Current uno dopo l’altro (es. THIEITAC → PADOITBA → VEROITBZ), lo Swap li considera tutti: lo dicono gli avvisi, i File per l’analisi («1° di 2 OCH in sequenza») e la NOTE, con la centrale di transito.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⚠ Senza Rete Current (V12.26 | 092)</strong>: se nel servizio non c’è un PXM3 (es. trasporto su OADM con raccordi R-FOS e giunzioni C-FOS) non c’è un punto d’intercetto: le terminazioni sono le porte agli estremi. Un avviso solo dice su cosa viaggia il servizio e se le due centrali hanno la Rete Revolution (DB RA o DB RC), per decidere se fare lo Swap o lasciarlo così; lo stesso nel riquadro del lato («⚠ Senza Rete Current») e in NOTE. ODUCN è un livello come ODU4.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏢 Centrali A→Z (V12.26 | 101)</strong>: vista del Routing con le sole centrali, dal lato A al lato Z, su tutti gli instradamenti del servizio (C-FO, C-FOS, R-FOS e gli altri). Una <b>tratta</b> unisce due centrali diverse; un cavo nella stessa centrale è un <b>raccordo interno</b> e resta in tabella in grigio. Una centrale attraversata due volte è segnata «Nª volta» e contata in «Centrali ripassate». La «Sequenza CLLI A→Z» si copia o si scarica in .txt (sequenza, tratte, raccordi, cavi per tipo, note) per replicare il routing sulla Rete Revolution. Con il Tratto Protetto c’è una sezione per l’<b>Esercizio</b> e una per ogni <b>Riserva</b>; dalla V12.26 | 102 l’interruttore «Esercizio | Riserva» ne mostra una alla volta. Dalla V12.26 | 104 la tabella è un solo routing in ordine, con i raccordi nella loro centrale, i due estremi come cliente e ✂ sulle centrali del taglio. La tabella scorre con l’intestazione ferma (barre come nel tab Database) e la sequenza resta sempre in fondo alla finestra.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✂ Punti di taglio (V12.26 | 092)</strong>: la dorsale Current è un blocco che si cambia tutto, senza punti di taglio dentro: la centrale di <b>ingresso</b> ha a sinistra la porta <b>esterna</b> (verso il Lato A) e a destra la porta che entra in <b>dorsale</b>; la centrale di <b>uscita</b> ha a sinistra la porta che arriva dalla <b>dorsale</b> e a destra la porta <b>esterna</b> (verso il Lato Z); la porta di un apparato esterno alla dorsale (GBE, RXM, RDG, AD16…) è sempre sul lato «esterna»; un tratto già Revolution o su un’altra rete (es. OADM) è fuori dal blocco, come «Già su Rete Revolution» o «Non Rete Current»; fuori dal blocco c’è il resto del servizio, Lato A a sinistra e Lato Z a destra. Un lato dove non si taglia dice perché: «inizio», «fine», «dorsale» o «non si taglia». Nella fila restano anche i punti con un’alternativa o con il taglio in uso. Zoom e «Ingrandisci» sono nella riga Stato, accanto a Legenda.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🛡 Tratto Protetto (V12.26 | 091)</strong>: quando un path ha righe con LEG_NAME «ESERCIZIO» e «RISERVA» (es. un PW con due LSP), l’<b>Esercizio</b> è la via principale e la <b>Riserva</b> la sua protezione. Le terminazioni si calcolano sull’Esercizio; la Riserva si percorre a parte dallo stesso punto e si mostra <b>in parallelo</b> in tutte le viste del Routing (Esercizio in ciano, Riserva in magenta), con una tabella per le due centrali dove le vie si dividono e si riuniscono: per ogni via la porta di <b>entrata</b> sul permutatore, i raccordi e il cavo di <b>uscita</b>, con le terminazioni. Sotto il grafico le due vie sono una sopra l’altra. Nel riquadro del lato che ha la terminazione nella centrale dello split ci sono le scelte <b>Esercizio</b> e <b>Riserva</b>: la terminazione diventa la porta di entrata di quella via. La Regola resta il Taglio Comune alle due vie. Il Tratto Protetto finisce anche nella colonna NOTE dell’Excel.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📄 Tutti i dati dei CSV (V12.26 | 091)</strong>: le porte scritte nei file insieme ai path (OMS, OCH, SEC10, GB8…) e le porte di passaggio sono nella sequenza, al loro posto; una riga TRAIL vale come un PATH. Accanto al nome di ogni file ci sono CAC, COORD_1, COORD_2 e CANALE della riga che lo richiama; sotto le porte c’è l’RNM. Se un CSV ha un valore che il tab non conosce (TIPO_OGGETTO, LEG_NAME, TIPO_CAVO, VERSO), compare l’avviso «Dati non gestiti» con file, posizione e valore.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏷 Colonne dell’Excel (V12.26 | 091)</strong>: al posto delle lettere ci sono le sigle <b>INSTR</b> (Instradamento ATTUALE), <b>INSTR2</b> (Instradamento ATTUALE 2), <b>C.LE A</b> e <b>TERM A</b> (C.LE e terminazione TD lato A), <b>C.LE Z</b> e <b>TERM Z</b> (lato Z). Nel riquadro del lato la scelta in uso è piena con ✓ e la riga «✓ In uso» dice cosa restituisce.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧭 Dove si trova</strong>: menu <b>Verifica Swap</b>, dopo Verifica Routing Current su Revolution (dalla V12.26 | 086; dalla 046 alla 085 in Analisi Extra). La revisione del tab è nella barra dei file: «Revisione tab 037».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📂 File da caricare</strong>: «📂 Carica instradamenti», «🗂 Cartella» o trascinamento nel tab. Per una TD cliente bastano: il <b>servizio</b> (es. ARSIIT0A001_MILOIT0B073_L12_000001), l’<b>ODU0 di accesso</b>, l’<b>OPH prima e quello dopo</b> l’ODU0 dello Swap, l’<b>ODU0 dello Swap</b>, il suo <b>ODU2</b> e il suo <b>OCH</b>. Non servono OMS e OTS della dorsale, né OCH e OMS dell’accesso: il tab usa gli instradamenti del CRO, gli stessi di Verifica Routing Current su Revolution. L’OPH del cliente serve solo se lì c’è un raccordo.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📥 File per l’analisi</strong>: il bottone nella barra dei file (con il numero dei file che mancano alla TD scelta), «📥 Quali file mi servono?» nella pagina vuota e «📥 Cosa manca» nel dettaglio aprono la lista dei file della TD, a livelli: il servizio, i path che si leggono nel servizio (ODU0 di accesso, OPH prima e dopo, ODU0 dello Swap), poi quelli che si leggono nell’ODU0 dello Swap (ODU2) e nell’ODU2 (OCH). Per ognuno: ✓ caricato, <b>da scaricare</b> con il nome esatto del path e del CSV («📋 Copia» per cercarlo su NNI), facoltativo, «si vede dopo» (il nome si legge nel file sopra, non ancora caricato), dal CRO o non serve. «📋 Copia i nomi da scaricare» li copia uno per riga. L’OCH del foglio (colonna R) si conosce subito.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✔ Non c’è altro</strong>: se su NNI non c’è altro da scaricare, «✔ Non c’è altro: calcola con questi file» calcola la TD con quello che c’è: dove manca un path il tab usa il livello sotto; se manca l’OCH prende come ODU0 dello Swap il primo ODU fuori dall’accesso e lo scrive negli avvisi. La TD diventa <b>«calcolata con file parziali»</b> e nel foglio, colonna <b>S «NOTE»</b> della stessa riga, si accoda una nota con cosa mancava (la nota che c’è resta). La nota si vede anche in Avvisi e Confronto. «↺ Annulla «Non c’è altro»» la toglie; se poi carichi i file mancanti la TD torna «calcolata» e la nota non si scrive.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⟳ Instradamenti più nuovi del CRO</strong>: OMS e OTS della dorsale non servono, ma se li carichi valgono i tuoi. Se un file caricato è diverso da quello del CRO (righe diverse, a parte ordine e verso del censimento) il tab usa il file caricato, lo segna «più nuovo del CRO» nella lista dei file e negli avvisi, e nella barra di stato compare «⟳ N instradamenti più nuovi del CRO»: va comunicato che il DB del CRO va aggiornato («📋 Copia gli instradamenti da aggiornare»).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📊 Foglio dello Swap</strong>: «📊 Carica Excel» (.xlsx o .xlsm). Il foglio si riconosce dall’intestazione «C.LE terminazione TD lato A» e le colonne si trovano per nome, non per lettera. Le TD sono le righe con il <b>Path</b>; l’<b>OCH dello Swap</b> viene dalla colonna «OCH + STATO OCH» e si usa solo quello. Senza Excel le TD si cercano negli instradamenti dei servizi.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔀 TD cliente e TD apparati</strong>: la <b>TD cliente</b> inizia con un numero (929525/42), la <b>TD apparati</b> (oggetto) con una lettera (N00190/17). La regola è quella della FASE 3 per tutte; se il servizio comincia o finisce con una porta, quella porta è l’alternativa «Estremo Servizio». Nella sequenza entrano anche le porte e i cavi scritti direttamente nel servizio (apparato, raccordi R-FOS, C-FO), nell’ordine delle posizioni.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">📏 Perimetro</strong>: si lavora sul tratto del servizio che contiene l’<b>ODU0 dello Swap</b>, cioè quello che passa nell’OCH del foglio. Il tratto si ferma all’ingresso nella <b>rete RTN</b> (path KT00 o con i due estremi su nodi H01, H02…): il nodo RTN conta come cliente lato Z.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🅰️ Terminazione lato A</strong>: regola della <b>FASE 3</b> (Studio del reinstradamento, punti d’intercetto), dalla V12.26 | 077. Dall’estremo A del perimetro si va verso il centro fino al <b>primo nodo Current PXM3</b>: la sua centrale è quella dell’intercetto. La terminazione è quella su cui oggi è bretellato il PXM3, dalla parte dell’estremo: la <b>porta di un altro apparato</b> nella stessa centrale (apparato TIM GBE o RDG, nodo RTN KXC, apparato Fibercop PXM1 o EXC, PTN) oppure il <b>cavo che arriva nella centrale</b> (C-FO del cliente o C-FOS di prolungamento), con le terminazioni dalla parte della centrale e non quelle nella sede del cliente. I raccordi R-FOS dentro la centrale si saltano. Esempi: A03463/71 PADOITAX/GBE/303 DA.D.04.D1/06-03 T/10G/001 con F065/009/H/0139 e 0140; 929537/97 SCHIIT0A369/SCHIITAC/C-FO/00001 con F500/001/D/0134 e 0135. Se prima del PXM3 non c’è nulla resta la porta del PXM3 con l’avviso «non documentato»; se prima del PXM3 c’è già un RXMx il lato è «già su Rete Revolution».</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🏁 Terminazione lato Z</strong>: la stessa regola partendo dall’estremo Z. Esempi: A03463/71 THIEITAC/GBE/001 D.B.07.A1/01-00-00 T/10G/001 con F500/003/E/0077 e 0078; 929537/97 VICEIT0A035/VICEITAU/C-FO/00002 con F500/001/B/0039 e 0040; con la rete RTN in mezzo l’estremo del perimetro è il nodo RTN (es. VEROITBZH01/KXC/001 C.G.09.A1/19-13 U/1G/001). Slot e porta sono separati da « | », come nell’Excel dello Swap (nelle indicazioni tecniche per la FASE 3 c’è uno spazio).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔙 Estremo Servizio e Rete Revolution</strong>: la regola è sempre quella delle indicazioni tecniche per la FASE 3 (dalla V12.26 | 079). Se il servizio comincia o finisce con una porta, quella porta è l’alternativa «Estremo Servizio» nell’interruttore del lato (es. N00200/14: SCHIITAC/RDG/003 e VALDITAD/RGFB/001; 988483/51/01: SCHIIT0A393/GBE/001 con C.LE THIEITAC, la centrale dall’altra parte del primo path). Se non c’è un PXM3 e il percorso è su rete FiberCop, l’apparato FCOPR si considera come se fosse un PXM3 (dalla V12.26 | 080). <b>Rete Revolution in una centrale</b>: il suo CLLI è nel DB RA o nel DB RC del CRO. Il Piano di Struttura (PST) rispecchia i DB RA e RC: un CLLI che non c’è non è sulla Rete Revolution né nel PST, e la soluzione va valutata con Ingegneria. <b>FCOPR</b> è rete FiberCop: né Rete Current (PXM*) né Rete Revolution (RXM*). Quando nel perimetro non c’è un PXM3 (es. TD 920696/21 e 920757/88), l’apparato FCOPR si considera come se fosse un PXM3, con le stesse regole della FASE 3 (apparato accanto o cavo che arriva nella centrale, R-FOS saltati, caso 2 «Arretra»); il caso del riquadro finisce con «· Rete FiberCop» e un avviso dice che il percorso è su Rete FiberCop (dalla V12.26 | 080).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✂️ Entrata e uscita</strong>: la terminazione è il punto che <b>esiste oggi</b>: il tecnico lo trova, stacca e ricollega i cavi sulla Rete Revolution. Non si taglia la centrale: si staccano i cavi su un lato, <b>entrata</b> (a sinistra nel grafico) o <b>uscita</b> (a destra), nel verso del percorso dal lato A al lato Z.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔢 C.LE terminazione</strong>: i <b>primi 8 caratteri</b> dell’apparato o della centrale (VEROITBZH01/KXC/001 dà VEROITBZ), come il foglio CALCOLO TERMINAZIONI.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🔁 Opzione sulla C-FO</strong>: se il lato ha un cliente collegato con una <b>C-FO</b>, il tab propone anche la terminazione sull’estremo della C-FO nella centrale che la riceve (es. ARSIIT0A001/ARSIITAB/C-FO/00001 in ARSIITAB, F008/005/C/0011 e 0012): cavo e ODF, come nella riga 13 del foglio. Nel grafico è tratteggiata.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">✋ Taglio Manuale</strong>: se il punto proposto non va bene: clic su un’<b>entrata o un’uscita</b> nel grafico (quadratino con il bordo più spesso), oppure su un’entrata o un’uscita nella fila «✂ Punti di taglio» sotto il grafico (una card per centrale, solo dove si può tagliare: entrata a sinistra, uscita a destra, a righe il lato dove non si taglia; sotto il lato le pastiglie «Terminazione A/Z» in uso, «Arretra A/Z» o «Alternativa A/Z» e «Manuale A/Z»; in mezzo il blocco «Dorsale dello Swap · non si taglia» con i Subpath Current, es. MNE146 › MNE143 › MNE141), oppure «✂ Cambia punto» nel riquadro del lato. Nella finestra scegli il punto (porta o cavo: per ognuno vedi slot e porta o coppie, C.LE, fonte e la terminazione da scrivere) e «Usa per lato A» o «Usa per lato Z». Il tab crea C.LE e terminazione dai file; se il punto è quello della regola o dell’opzione lo dice e usa quella. Si può tagliare solo su <b>accesso e raccordi</b>: le estremità dei Subpath di dorsale no, perché lì si taglierebbe tutto l’OTS con tutti i canali. Le scelte valgono finché il CRO resta aperto.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🎚️ Regola, Arretra, Manuale</strong>: nel riquadro del lato l’interruttore decide cosa va in C.LE A, TERM A, C.LE Z e TERM Z, nella copia e nel confronto. Il riquadro mostra da che parte della centrale si staccano i cavi (disegno con ✂), le colonne del foglio (Y e Z per il lato A, AA e AB per il lato Z) con C.LE e terminazione, e se il foglio oggi ha un valore diverso. «↺ Togli il manuale» cancella il Taglio Manuale.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧵 Instradamento ATTUALE (U)</strong>: si scende di livello come nelle scatole cinesi (ODU0, ODU1, ODU2, OCH, OMS, OTS) fino ai cavi. In testa e in fondo la riga CLIENTE; l’accesso del cliente una riga per cavo (DROP CLIENTE per le C-FO, GIUNZIONE per le C-FOS, RACCORDO GIUNZIONE per le R-FOS); la dorsale una riga per Subpath con apparati e cavi (MNE146 &gt;&gt;&gt; THIEITAC &gt; PXM3 &gt; R-FOS &gt; C-FOS &gt; R-FOS &gt; PXM3 &gt; SCHIITAC).</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧾 Instradamento ATTUALE 2 (V)</strong>: apparati e cavi prima dell’ODU0 dello Swap, poi tra due + gli ODU del tratto, poi apparati e cavi dopo, poi per ogni Subpath le sue C-FOS. Il blocco lato A comprende anche l’apparato dell’OCH in centrale (THIEITAC/PXM3/001), come il blocco lato Z comprende VEROITBZ/PXM3/002.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🪜 Livelli mancanti</strong>: se un path non c’è tra i file, il tab lo dice negli avvisi e prosegue con il livello sotto che ha gli stessi estremi (es. ODU1 che su NNI non esiste: si passa all’OTS). OMS e OCH sostituiti dall’OTS finiscono in un solo avviso informativo. OMS e OMSI interni di centrale non hanno cavi e si saltano. Nel foglio non si segnala nulla.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🖼️ Grafico del routing</strong>: tutto il routing del servizio, dal cliente lato A al cliente lato Z, <b>su una riga continua che scorre di lato</b> (rotella del mouse o barra sotto), a partire dal cliente lato A. La parte oltre il perimetro (rete RTN e resto del servizio) è in grigio, un tratto per path, con la parentesi «Oltre il perimetro: non si tocca». Centrali come riquadri con entrata e uscita, cavi di accesso e Subpath sui tratti (passa col mouse per i nomi completi), raccordo verso il nodo RTN in viola, parentesi sotto i tratti dell’ODU0 dello Swap con OCH e CAC. Giallo: terminazione della regola; tratteggiato: opzione C-FO; arancio: Taglio Manuale. <b>− +</b> cambiano lo zoom, <b>Adatta</b> fa entrare tutta la riga nella larghezza; «⤢ Ingrandisci» apre la finestra con la riga ingrandita (zoom suo) e la vista su due corsie, lato A e tratto dello Swap. «ℹ Legenda» spiega tutto.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🪟 Finestre</strong>: «🧾 U e V», «⤢ Ingrandisci», «🗂 Routing» (cinque viste nella barra «Vista:»: 🧾 Instradamento NNI, come nel tab Verifica Routing Current su Revolution, con «Terminazioni: Compatte» una riga per cavo e con «Complete» una riga per posizione (dalla V12.26 | 061); ▦ Tabella Unica, tutto il percorso in una tabella con le colonne Partenza e Arrivo, centrale e terminazioni; 🧭 Per Rete, i tratti numerati uno per file con riassunto e taglio; 📝 Scheda di Lavoro, il percorso raccontato tappa per tappa da copiare o scaricare in .txt; 🧵 Schema delle Fibre, centrali come telai e cavi come coppie di fibre con il verso; per tutte e cinque «Terminazioni: Compatte · Complete»; il Subpath della Rete Current è la pastiglia verde, una volta per file; la vista scelta resta alla riapertura; file per file nell’ordine di percorrenza dal cliente lato A al lato Z: i CSV censiti al contrario si leggono girati, con CLLI e terminazioni dei cavi scambiati e «⇄ verso opposto al censimento»; terminazioni evidenziate), «⚖️ Confronto» con l’Excel e «Avvisi» si aprono in finestra, così il tab sta tutto in una pagina. Si chiudono con ✕, Esc o un clic fuori.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🗂 Viste del routing</strong>: In testa alla finestra «🗂 Routing» la TD in grande e la barra «Vista:» con cinque viste, in quest’ordine: Tabella Unica, Instradamento NNI, Per Rete, Schema delle Fibre, Scheda di Lavoro; alla prima apertura sono scelte ▦ Tabella Unica e «Terminazioni: Compatte» (dalla V12.26 | 060), poi resta l’ultima scelta. 🧾 Instradamento NNI: i file come in Verifica Routing, con «Terminazioni: Compatte» una riga per cavo e con «Complete» una riga per posizione (dalla V12.26 | 061). ▦ Tabella Unica: una tabella sola, una riga per cavo o porta chiave, colonne Partenza e Arrivo con la centrale e le sue terminazioni, striscia colorata per il file (arancio accesso cliente, grigio in centrale, verde Rete Current). 🧭 Per Rete: un tratto per file, numerato nell’ordine di percorrenza, con nome parlante, centrali attraversate, file, apparati, cavi e il riquadro del taglio (in uso, possibile o «qui non si taglia»); clic per il dettaglio. 📝 Scheda di Lavoro: il percorso a frasi, tappa per tappa, con in verde dove si trova il servizio; nelle centrali con due porte la porta tagliata è segnata «✂ Lato A»; «📋 Copia il testo» e «⬇ Scarica .txt». 🧵 Schema delle Fibre: centrali come telai, cavi come coppie di fibre con il numero e la freccia del verso, terminazioni di partenza a sinistra e di arrivo a destra; nei telai ENTRA, ESCE e DENTRO LA CENTRALE. «Terminazioni: Compatte · Complete» vale per tutte e cinque le viste. Il Subpath della Rete Current (es. MNE146) è la pastiglia verde «Subpath MNE146», scritta una volta sola: nella riga del file, nel titolo del tratto o nell’intestazione del blocco; nello Schema delle Fibre, che non ha righe di file, sta sopra i cavi della Rete Current. Nomi tecnici sempre per esteso. La vista e il tipo di terminazioni restano alla riapertura. Dalla V12.26 | 082 in tutte le viste la terminazione scelta del cavo tagliato è nel riquadro arancio «✂ Lato A · terminazione in uso · centrale» e l’altra metà del cavo è attenuata; il suggerimento è la stessa tabella tecnica del grafico.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⚖️ Confronto con l’Excel</strong>: per ogni colonna: <b>uguale</b>, <b>diversa</b> (righe in più in verde, in meno barrate in arancio) o <b>era vuota: compilata ora</b>. Lo stesso esito compare nei riquadri lato A e lato Z.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">⬇️ Excel compilato e copia</strong>: «⬇️ Scarica Excel compilato» scrive solo INSTR, INSTR2, C.LE A, TERM A, C.LE Z e TERM Z delle TD calcolate o calcolate con file parziali (per queste anche la nota in S «NOTE»); le TD da completare non si scrivono: formati, formule e macro restano come sono e all’apertura Excel ricalcola. Sul PC di lavoro il download può essere bloccato: «📋 Terminazioni» e «📋 Instradamenti» copiano le celle da incollare nella cella Y o U della riga.</p> </li><li><p style=\"margin-top: 1rem;\"> <strong style=\"color: #004C99;\">🧼 Reset Tab</strong>: svuota instradamenti, Excel, Tagli Manuali, scelte «Non c’è altro» e passi di «Come si usa». Gli instradamenti del CRO restano.</p> </li>";
   var velo = document.createElement('div'); velo.className = 'rn-velo';
   var dr = document.createElement('aside'); dr.className = 'rn-drawer rn3-nuovo'; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-label', 'Note su Verifica e Analisi Swap TD');
   dr.innerHTML = '<div class="rn-head"><h4>Note e regole — Verifica e Analisi Swap TD</h4><button type="button" class="rn-chiudi" title="Chiudi">✕</button></div><div class="rn-indice"></div>' +
@@ -129546,7 +130262,8 @@ mostra();
     ['', '🧾 Instradamento NNI', 'L’instradamento come nei file NNI, file per file: con «Compatte» una riga per cavo, con «Complete» una riga per posizione'],
     ['rete', '🧭 Per Rete', 'Il percorso a tratti numerati, uno per file, con il riassunto e il taglio; clic sul tratto per il dettaglio'],
     ['fib', '🧵 Schema delle Fibre', 'Centrali come telai e cavi come coppie di fibre, con il verso del percorso'],
-    ['sch', '📝 Scheda di Lavoro', 'Il percorso raccontato tappa per tappa; si copia o si scarica in .txt']];
+    ['sch', '📝 Scheda di Lavoro', 'Il percorso raccontato tappa per tappa; si copia o si scarica in .txt'],
+    ['cen', '🏢 Centrali A→Z', 'Il routing di centrale dal lato A al lato Z: tutte le centrali (CLLI) attraversate dai cavi C-FO, C-FOS, R-FOS e dagli altri, nell’ordine; la sequenza si copia o si scarica per costruire lo stesso routing su Revolution']];   /* V12.26|101 */
   function impHtml2() {
     var grp = function (lab, items) { return '<div class="rt-grp"><span class="rt-gl">' + lab + '</span>' + items + '</div>'; };
     var bt = function (attr, val, on, txt, tip) { return '<button type="button" class="btn chip rt-b' + (on ? ' on' : '') + '" ' + attr + '="' + val + '" title="' + esc(tip) + '">' + txt + '</button>'; };
@@ -129760,6 +130477,205 @@ mostra();
     });
     TAB_N = n; return h + '</table></div>';
   }
+  /* V12.26|101: «🏢 Centrali A→Z», il routing di centrale dal lato A al lato Z con tutte le centrali (CLLI) attraversate
+     dai cavi degli instradamenti (C-FO, C-FOS, R-FOS e gli altri), nell'ordine di percorrenza: la base per ricostruire
+     lo stesso routing su Revolution. Solo lettura del modello (modelloRt / modelloDa): nessun calcolo cambia. */
+  var CEN_CSS = '<style>' +
+    '.cz-w{font:13px Inter,"Segoe UI",sans-serif;color:#1e293b}' +
+    '.cz-sez{margin:6px 0 16px;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;background:#fff}' +
+    '.cz-sez.es{border-left:5px solid #0891b2}.cz-sez.ri{border-left:5px solid #c026d3}' +
+    '.cz-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:10px}' +
+    '.cz-h b.t{font-size:13.5px}.cz-sez.es b.t{color:#0e7490}.cz-sez.ri b.t{color:#a21caf}' +
+    '.cz-k{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:999px;padding:2px 10px;white-space:nowrap}' +
+    '.cz-k b{color:#0f172a}' +
+    '.cz-ch{display:flex;flex-wrap:wrap;align-items:center;row-gap:16px;padding:16px 4px 6px}' +
+    '.cz-n{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:2px solid #7c3aed;background:#faf5ff;border-radius:8px;padding:4px 10px;font:700 12.5px Consolas,monospace;color:#0f172a;white-space:nowrap}' +
+    '.cz-n small{font:600 10px Inter,sans-serif;color:#6d28d9}' +
+    '.cz-n.e{border-color:#334155;background:#f1f5f9}.cz-n.e small{color:#334155}' +
+    '.cz-n.cl{border-color:#b45309;background:#fffbeb}.cz-n.cl small{color:#92400e}' +
+    '.cz-a{display:inline-flex;flex-direction:column;align-items:center;min-width:74px;margin:0 2px;position:relative;top:-6px}' +
+    '.cz-a i{font:700 10.5px Consolas,monospace;font-style:normal;padding:1px 7px;border-radius:4px;white-space:nowrap;background:#f1f5f9;color:#334155}' +
+    '.cz-a i.cur{background:#dcfce7;color:#166534}' +
+    '.cz-a span{display:block;width:100%;border-top:2.5px solid #94a3b8;margin-top:3px;position:relative}' +
+    '.cz-a span.cur{border-top:2.5px dashed #16a34a}' +
+    '.cz-a span:after{content:"";position:absolute;right:-2px;top:-6px;border:5px solid transparent;border-left:7px solid #94a3b8}' +
+    '.cz-a span.cur:after{border-left-color:#16a34a}' +
+    '.cz-a em{font:10px Consolas,monospace;font-style:normal;color:#64748b;white-space:nowrap;margin-top:2px}' +
+    'table.cz-t{width:100%;border-collapse:collapse;margin-top:8px}' +
+    'table.cz-t th{position:sticky;top:0;background:#eef2f7;text-align:left;font-size:11.5px;color:#334155;font-weight:700;padding:6px 8px;border-bottom:1px solid #cbd5e1;white-space:nowrap;z-index:1}' +
+    'table.cz-t td{padding:5px 8px;border-bottom:1px solid #eef2f7;font-size:12.5px;white-space:nowrap;vertical-align:top}' +
+    'table.cz-t td.m{font-family:Consolas,monospace}table.cz-t td.n{color:#64748b;text-align:right}' +
+    'table.cz-t tr.cur td.k{color:#166534;font-weight:700}table.cz-t tr.rac td{color:#64748b;background:#fafafa}' +
+    '.cz-tc{display:inline-block;font:700 11px Consolas,monospace;padding:0 6px;border-radius:4px;background:#f1f5f9;color:#334155}' +
+    '.cz-tc.cur{background:#dcfce7;color:#166534}' +
+    '.cz-seq{margin-top:10px;border:1px dashed #94a3b8;border-radius:8px;padding:8px 12px;background:#f8fafc}' +
+    '.cz-seq .l{font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;display:flex;align-items:center;gap:8px}' +
+    '.cz-seq pre{margin:0;font:12px Consolas,monospace;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:#0f172a}' +
+    '.cz-seq .btn:first-of-type{margin-left:auto}' +
+    '.cz-nota{font-size:12px;color:#64748b;margin:4px 0}' +
+    '.cz-n.tg{outline:3px solid #ea580c;outline-offset:2px}.cz-k.tg{border-color:#ea580c;color:#9a3412;background:#fff7ed}.cz-k.tg b{color:#7c2d12}' +
+    '.cz-a i.pas{background:#ede9fe;color:#5b21b6}.cz-a span.pas{border-top:2.5px dotted #7c3aed}.cz-a span.pas:after{border-left-color:#7c3aed}' +
+    'table.cz-t tr.pas td{color:#5b21b6;background:#faf5ff}table.cz-t tr.rac td.k{font-style:italic}table.cz-t tr.sal td{color:#b45309;background:#fffbeb}' +
+    ':host(.dk) .cz-n.tg{outline-color:#fb923c}:host(.dk) .cz-k.tg{background:#431407;border-color:#fb923c;color:#fed7aa}:host(.dk) .cz-k.tg b{color:#ffedd5}' +
+    ':host(.dk) .cz-a i.pas{background:#2e1065;color:#c4b5fd}:host(.dk) table.cz-t tr.pas td{background:#1e1b4b;color:#c4b5fd}:host(.dk) table.cz-t tr.sal td{background:#451a03;color:#fcd34d}' +
+    '.cz-w{display:flex;flex-direction:column;min-height:0}.cz-w>.rt-desc,.cz-via{flex:none}' +
+    '.cz-w .cz-sez{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;margin-bottom:4px}.cz-h,.cz-ch,.cz-seq,.cz-nota{flex:none}' +
+    '.cz-ch.scorre{overflow-y:auto;padding-right:6px}.cz-ch.scorre::-webkit-scrollbar{width:10px}.cz-ch.scorre::-webkit-scrollbar-track{background:#f1f5f9;border-radius:5px}.cz-ch.scorre::-webkit-scrollbar-thumb{background:#b8c2d0;border-radius:5px;border:2px solid #f1f5f9}' +
+    ':host(.dk) .cz-ch.scorre::-webkit-scrollbar-track{background:#0f172a}:host(.dk) .cz-ch.scorre::-webkit-scrollbar-thumb{background:#475569;border-color:#0f172a}' +
+    '.cz-ts{flex:1 1 auto;min-height:120px;overflow:auto;margin-top:8px;border:1px solid #e2e8f0;border-radius:8px;background-color:#fff;background-image:linear-gradient(to bottom,#eef2f7 0,#eef2f7 29px,#cbd5e1 29px,#cbd5e1 30px,transparent 30px);background-repeat:no-repeat}' +
+    '.cz-ts table.cz-t{margin-top:0}.cz-ts table.cz-t th{height:30px;box-sizing:border-box;padding-top:0;padding-bottom:0}' +
+    '.cz-ts::-webkit-scrollbar{width:10px;height:10px}.cz-ts::-webkit-scrollbar-track{background:#f1f5f9;border-radius:5px}' +
+    '.cz-ts::-webkit-scrollbar-track:vertical{margin-top:30px}.cz-ts::-webkit-scrollbar-thumb{background:#b8c2d0;border-radius:5px;border:2px solid #f1f5f9}' +
+    '.cz-ts::-webkit-scrollbar-thumb:hover{background:#8a97a8}.cz-ts::-webkit-scrollbar-corner{background:transparent}' +
+    '.cz-via{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:12.5px;color:#475569}.cz-via b{color:#0f172a}' +
+    '.cz-via button{font:600 12.5px Inter,sans-serif;border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:6px;padding:5px 14px;cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s}' +
+    '.cz-via button:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(15,23,42,.15)}' +
+    '.cz-via button.es.on{background:#0891b2;border-color:#0891b2;color:#fff}.cz-via button.ri.on{background:#c026d3;border-color:#c026d3;color:#fff}' +
+    '.cz-via button.es:not(.on){color:#0e7490;border-color:#67c6d8}.cz-via button.ri:not(.on){color:#a21caf;border-color:#e3a3ef}' +
+    ':host(.dk) .cz-w{color:#e2e8f0}:host(.dk) .cz-sez{background:#0f172a;border-color:#334155}:host(.dk) .cz-sez.es{border-left-color:#22d3ee}:host(.dk) .cz-sez.ri{border-left-color:#e879f9}' +
+    ':host(.dk) .cz-sez.es b.t{color:#67e8f9}:host(.dk) .cz-sez.ri b.t{color:#f0abfc}:host(.dk) .cz-h b.t{color:#e2e8f0}' +
+    ':host(.dk) .cz-k{background:#1e293b;border-color:#334155;color:#cbd5e1}:host(.dk) .cz-k b{color:#f8fafc}' +
+    ':host(.dk) .cz-n{background:#2e1065;border-color:#a78bfa;color:#f5f3ff}:host(.dk) .cz-n small{color:#c4b5fd}' +
+    ':host(.dk) .cz-n.e{background:#1e293b;border-color:#94a3b8}:host(.dk) .cz-n.e small{color:#cbd5e1}:host(.dk) .cz-n.cl{background:#451a03;border-color:#f59e0b}:host(.dk) .cz-n.cl small{color:#fcd34d}' +
+    ':host(.dk) .cz-a i{background:#1e293b;color:#cbd5e1}:host(.dk) .cz-a i.cur{background:#14532d;color:#86efac}:host(.dk) .cz-a em{color:#94a3b8}' +
+    ':host(.dk) .cz-ts{background-color:#0f172a;border-color:#334155;background-image:linear-gradient(to bottom,#1e293b 0,#1e293b 29px,#475569 29px,#475569 30px,transparent 30px)}' +
+    ':host(.dk) table.cz-t th{background:#1e293b;color:#e2e8f0;border-bottom-color:#475569}:host(.dk) table.cz-t td{border-bottom-color:#1e293b;color:#e2e8f0}' +
+    ':host(.dk) table.cz-t td.n{color:#94a3b8}:host(.dk) table.cz-t tr.cur td.k{color:#86efac}:host(.dk) table.cz-t tr.rac td{background:#111827;color:#94a3b8}' +
+    ':host(.dk) .cz-tc{background:#1e293b;color:#cbd5e1}:host(.dk) .cz-tc.cur{background:#14532d;color:#86efac}' +
+    ':host(.dk) .cz-ts::-webkit-scrollbar-track{background:#0f172a}:host(.dk) .cz-ts::-webkit-scrollbar-thumb{background:#475569;border-color:#0f172a}' +
+    ':host(.dk) .cz-seq{background:#111827;border-color:#475569}:host(.dk) .cz-seq .l{color:#cbd5e1}:host(.dk) .cz-seq pre{color:#f8fafc}:host(.dk) .cz-nota{color:#94a3b8}' +
+    ':host(.dk) .cz-via{color:#cbd5e1}:host(.dk) .cz-via b{color:#f8fafc}:host(.dk) .cz-via button{background:#1e293b;border-color:#475569;color:#e2e8f0}' +
+    ':host(.dk) .cz-via button.es:not(.on){color:#67e8f9;border-color:#0e7490}:host(.dk) .cz-via button.ri:not(.on){color:#f0abfc;border-color:#a21caf}' +
+    ':host(.dk) .cz-via button.es.on{background:#0891b2;border-color:#0891b2;color:#fff}:host(.dk) .cz-via button.ri.on{background:#c026d3;border-color:#c026d3;color:#fff}' +
+    '</style>';
+  function cenHop(M) {   /* V12.26|104: un solo routing in ordine di percorrenza: tratte, raccordi dentro la centrale e passaggi senza cavo (es. OPH verso il nodo RTN) */
+    var S = [], H = [], rac = [], note = [], C = [], ter = {}, last = null;
+    var tipoF = function (f) { var p = String(f || '').split('/'); return p.length > 2 ? p[2] : 'path'; };
+    var segna = function (e, nodo) {
+      if (!e.seg || e.seg.cl !== 'ter') return;
+      var x = e.seg.x || {}, L = e.seg.L || (/Z/.test(e.seg.tag || '') ? 'Z' : 'A');
+      if (!ter[L]) ter[L] = { nodo: (x.m && x.m.nodo) || nodo, cle: x.cle || '', term: x.term || '', man: x.mode === 'manuale' || /manual/i.test(x.nome || '') };
+    };
+    var attesa = {};   /* raccordi di una centrale non ancora raggiunta: entrano quando ci si arriva */
+    var arriva = function (c) {
+      if (C[C.length - 1] !== c) C.push(c);
+      last = c;
+      if (attesa[c]) { attesa[c].forEach(function (o) { S.push(o); }); delete attesa[c]; }
+    };
+    var vai = function (c, t, daPorta) {   /* arrivo in una centrale; senza cavo in mezzo il passaggio è il path stesso (porte) o un tratto non documentato (cavi) */
+      if (!c) return;
+      if (last !== null && c !== last) {
+        var o = daPorta ? { da: last, a: c, tc: tipoF(t.file), id: t.file, fib: [], file: t.file, kind: 'pas', sp: '' }
+                        : { da: last, a: c, tc: '—', id: 'nessun cavo nei file caricati', fib: [], file: t.file, kind: 'sal', sp: '' };
+        S.push(o); H.push(o);
+      }
+      arriva(c);
+    };
+    M.forEach(function (t) {
+      if (t.nota) { note.push(t.nota); return; }
+      t.el.forEach(function (e) {
+        if (e.t === 'porta') { if (!t.extra) vai(e.cen, t, true); segna(e, e.cen); return; }
+        if (e.t !== 'cavo') return;
+        segna(e, e.da);
+        var o = { da: e.da, a: e.a, tc: e.tc, id: e.id, fib: e.fib, file: t.file, kind: e.rac ? 'rac' : t.kind, sp: e.sp || t.sp || '' };
+        if (e.rac) {   /* il raccordo sta nella sua centrale, anche se nel file la POSIZIONE lo mette dentro un altro cavo */
+          rac.push(o);
+          if (last === null || e.da === last) { if (last === null) arriva(e.da); S.push(o); return; }
+          for (var k = S.length - 1; k >= 0; k--) { if (S[k].kind !== 'rac' && S[k].kind !== 'sal') { if (S[k].da === e.da) { S.splice(k, 0, o); return; } break; } }
+          (attesa[e.da] = attesa[e.da] || []).push(o); return;
+        }
+        vai(e.da, t, false);
+        S.push(o); H.push(o);
+        arriva(e.a);
+      });
+    });
+    Object.keys(attesa).forEach(function (c) { attesa[c].forEach(function (o) { S.push(o); }); });
+    return { S: S, H: H, rac: rac, note: note, C: C, ter: ter };
+  }
+  function cenTratto(h) { return h.kind === 'rac' ? 'Raccordo nella centrale' : h.kind === 'sal' ? 'Tratto non documentato' : (h.kind === 'pas' ? 'Passaggio fra apparati (' + h.tc + ')' : (h.kind === 'cur' ? 'Rete Current' + (h.sp ? ' · ' + h.sp : '') : (h.kind === 'acc' ? 'Accesso cliente' : 'Collegamento'))); }
+  function cenTagli(Z) {
+    var r = [];
+    ['A', 'Z'].forEach(function (L) { var x = Z.ter[L]; if (x) r.push({ L: L, nodo: x.nodo, cle: x.cle, man: x.man }); });
+    return r;
+  }
+  function cenTxt(Z, v, tit) {
+    var L = [], W = 110, linea = new Array(W + 1).join('='), sott = new Array(W + 1).join('-');
+    var pad = function (x, n) { x = String(x == null ? '' : x); while (x.length < n) x += ' '; return x; };
+    L.push(linea, 'CRO ITALIA · ROUTING DI CENTRALE A→Z · ' + String(v.td).split('\n')[0] + (tit ? ' · ' + tit : ''), linea);
+    L.push('Centrali attraversate: ' + Z.C.length + ' (distinte ' + Object.keys(Z.C.reduce(function (o, c) { o[c] = 1; return o; }, {})).length + ') · tratte: ' + Z.H.length + ' · raccordi interni: ' + Z.rac.length);
+    cenTagli(Z).forEach(function (g) { L.push('Taglio lato ' + g.L + ': ' + g.nodo + (g.cle && g.cle !== g.nodo ? ' (C.LE ' + g.cle + ')' : '') + (g.man ? ' · Taglio Manuale' : '')); });
+    L.push('', 'SEQUENZA CLLI A→Z', '  ' + Z.C.join(' → '), '');
+    L.push('ROUTING IN ORDINE DI PERCORRENZA', pad('N.', 4) + pad('DA', 13) + pad('A', 13) + pad('TIPO', 9) + pad('CAVO / PATH', 34) + pad('FIBRE', 14) + pad('TRATTO', 32) + 'INSTRADAMENTO', sott);
+    Z.S.forEach(function (h, i) { L.push(pad(i + 1, 4) + pad(h.da, 13) + pad(h.a, 13) + pad(h.tc, 9) + pad(h.id, 34) + pad((h.fib || []).join(' · '), 14) + pad(cenTratto(h), 32) + h.file); });
+    var tipi = {}; Z.S.forEach(function (h) { if (h.kind !== 'pas' && h.kind !== 'sal') tipi[h.tc] = (tipi[h.tc] || 0) + 1; });
+    L.push('', 'CAVI PER TIPO: ' + Object.keys(tipi).map(function (k) { return k + ' ' + tipi[k]; }).join(' · '));
+    if (Z.note.length) L.push('', 'NOTE', Z.note.map(function (n) { return '  ' + n; }).join('\n'));
+    return L.join('\n');
+  }
+  var CEN_ULT = [];
+  function vCenSez(M, v, cls, tit) {
+    var Z = cenHop(M), ix = CEN_ULT.length; CEN_ULT.push({ Z: Z, tit: tit });
+    if (!Z.H.length) return '<div class="cz-sez ' + cls + '"><div class="cz-h"><b class="t">' + esc(tit) + '</b></div><p class="cz-nota">Nessun cavo tra centrali in questo instradamento.' + (Z.note.length ? ' ' + esc(Z.note.join(' · ')) : '') + '</p></div>';
+    var dist = Object.keys(Z.C.reduce(function (o, c) { o[c] = 1; return o; }, {})), tipi = {};
+    Z.S.forEach(function (h) { if (h.kind !== 'pas' && h.kind !== 'sal') tipi[h.tc] = (tipi[h.tc] || 0) + 1; });
+    var tg = cenTagli(Z), tgDi = {}; tg.forEach(function (g) { tgDi[g.nodo] = (tgDi[g.nodo] ? tgDi[g.nodo] + ' e ' : '') + g.L; });
+    var volte = {}, quante = {}; Z.C.forEach(function (c) { quante[c] = (quante[c] || 0) + 1; });
+    var ultimo = Z.C.length - 1, tgFatto = {};
+    var ch = '<div class="cz-ch">' + Z.C.map(function (c, i) {
+      volte[c] = (volte[c] || 0) + 1;
+      var bit = [];
+      if (i === 0) bit.push('lato A'); else if (i === ultimo) bit.push('lato Z');
+      var clie = i === 0 || i === ultimo || cliente(c);
+      if (clie) bit.push('cliente'); else if (i && i !== ultimo) bit.push('transito');
+      var taglio = tgDi[c] && !tgFatto[c]; if (taglio) { tgFatto[c] = 1; bit.push('✂ taglio ' + tgDi[c]); }
+      if (quante[c] > 1) bit.push(volte[c] + 'ª volta');
+      var n = '<span class="cz-n' + (clie ? ' cl' : (i && i !== ultimo ? '' : ' e')) + (taglio ? ' tg' : '') + '"' + (taglio ? ' data-tip="' + esc('Terminazione in uso lato ' + tgDi[c] + ': qui il tecnico stacca e ricollega sulla Rete Revolution') + '"' : '') + '>' + esc(c) + '<small>' + esc(bit.join(' · ')) + '</small></span>';
+      var h = Z.H[i], a = h ? '<span class="cz-a" data-tip="' + esc(h.tc + ' ' + h.id + (h.fib && h.fib.length ? ' · fibre ' + h.fib.join(' · ') : '') + ' · ' + h.file) + '"><i class="' + (h.kind === 'cur' ? 'cur' : (h.kind === 'pas' ? 'pas' : '')) + '">' + esc(h.tc) + '</i><span class="' + (h.kind === 'cur' ? 'cur' : (h.kind === 'pas' ? 'pas' : '')) + '"></span><em>' + esc(h.kind === 'sal' ? 'senza cavo' : String(h.id).split('/').pop()) + '</em></span>' : '';
+      return n + a;
+    }).join('') + '</div>';
+    var n0 = 0;
+    var tb = '<div class="cz-ts"><table class="cz-t"><thead><tr><th>N.</th><th>Da</th><th>A</th><th>Tipo</th><th>Cavo o path</th><th>Fibre</th><th>Tratto</th><th>Instradamento</th></tr></thead><tbody>' +
+      Z.S.map(function (h) {
+        n0++;
+        var cl = h.kind === 'cur' ? 'cur' : (h.kind === 'rac' ? 'rac' : (h.kind === 'pas' ? 'pas' : (h.kind === 'sal' ? 'sal' : '')));
+        var tagA = (tgDi[h.da] && h.kind !== 'rac') ? ' <span class="cz-tg" data-tip="Terminazione in uso">✂ ' + esc(tgDi[h.da]) + '</span>' : '';
+        return '<tr class="' + cl + '"><td class="n">' + n0 + '</td><td class="m">' + esc(h.da) + '</td><td class="m">' + esc(h.a) + '</td><td><span class="cz-tc' + (h.kind === 'cur' ? ' cur' : '') + '">' + esc(h.tc) + '</span></td><td class="m">' + esc(h.id) + '</td><td class="m">' + esc((h.fib || []).join(' · ')) + '</td><td class="k">' + esc(cenTratto(h)) + '</td><td class="m">' + esc(h.file) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    var seq = '<div class="cz-seq"><div class="l">Sequenza CLLI A→Z per Revolution<button type="button" class="btn chip" data-cen="copia" data-ix="' + ix + '">📋 Copia</button><button type="button" class="btn chip" data-cen="txt" data-ix="' + ix + '">⬇ Scarica .txt</button></div><pre>' + esc(Z.C.join(' → ')) + '</pre></div>';
+    return '<div class="cz-sez ' + cls + '"><div class="cz-h"><b class="t">' + esc(tit) + '</b>' +
+      '<span class="cz-k">Centrali <b>' + Z.C.length + '</b> · distinte <b>' + dist.length + '</b></span><span class="cz-k">Tratte <b>' + Z.H.length + '</b></span>' + (dist.length < Z.C.length ? '<span class="cz-k" data-tip="Il percorso passa più volte dalla stessa centrale: la catena la ripete nell’ordine in cui la attraversa">Centrali ripassate <b>' + esc(Object.keys(quante).filter(function (c) { return quante[c] > 1; }).join(', ')) + '</b></span>' : '') +
+      Object.keys(tipi).map(function (k) { return '<span class="cz-k">' + esc(k) + ' <b>' + tipi[k] + '</b></span>'; }).join('') +
+      (Z.rac.length ? '<span class="cz-k">Raccordi interni <b>' + Z.rac.length + '</b></span>' : '') +
+      tg.map(function (g) { return '<span class="cz-k tg" data-tip="' + esc('Terminazione in uso lato ' + g.L + (g.cle ? ' · C.LE ' + g.cle : '') + (g.man ? ' · Taglio Manuale' : ' · regola della FASE 3')) + '">✂ Taglio lato ' + g.L + ' <b>' + esc(g.nodo) + '</b></span>'; }).join('') +
+      '</div>' + ch + tb + seq +
+      (Z.note.length ? '<p class="cz-nota">' + esc(Z.note.join(' · ')) + '</p>' : '') + '</div>';
+  }
+  var CEN_VIA = 0;   /* V12.26|102: via mostrata con il Tratto Protetto (0 = Esercizio, 1… = Riserva) */
+  function vCenTutto(R, v) {
+    CEN_ULT = [];
+    var M = modelloRt(R, v), P = R.prot || [], h = '', bar = '';
+    if (!P.length) h = vCenSez(M, v, '', 'Routing di centrale dal lato A al lato Z');
+    else {
+      if (CEN_VIA > P.length) CEN_VIA = 0;
+      var nomeRi = function (p, i) { return 'Riserva' + (P.length > 1 ? ' ' + (i + 1) : ''); };
+      bar = '<div class="cz-via"><b>Tratto Protetto:</b><button type="button" class="es' + (CEN_VIA === 0 ? ' on' : '') + '" data-cenvia="0" data-tip="La via principale: le terminazioni si calcolano su questa">Esercizio</button>' +
+        P.map(function (p, i) { return '<button type="button" class="ri' + (CEN_VIA === i + 1 ? ' on' : '') + '" data-cenvia="' + (i + 1) + '" data-tip="' + esc('Protezione dell’Esercizio' + (p.id ? ' · ' + p.id : '')) + '">' + nomeRi(p, i) + '</button>'; }).join('') +
+        '<span>una via alla volta: la tabella scorre e la sequenza resta in fondo</span></div>';
+      var sez = [vCenSez(M.filter(function (t) { return t.nota || t.leg !== 'RI'; }), v, 'es', 'Esercizio · routing di centrale dal lato A al lato Z')];
+      P.forEach(function (p, i) { sez.push(vCenSez(modelloDa(R, v, p.riF.map(xDaFoglia)), v, 'ri', nomeRi(p, i) + (p.id ? ' · ' + p.id : ''))); });
+      h = sez.map(function (s, i) { return i === CEN_VIA ? s : s.replace('<div class="cz-sez ', '<div style="display:none" class="cz-sez '); }).join('');
+    }
+    return CEN_CSS + '<div class="rtv cz-w"><p class="rt-desc">' + LEGENDA_V.cen + '</p>' + bar + h + '</div>';
+  }
+  function cenFit() {   /* V12.26|102: la vista occupa l'altezza della finestra, così la sequenza resta in fondo */
+    var pb = $('pb'), w = pb && pb.querySelector('.cz-w'); if (!w) return;
+    var top = w.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop;
+    var cs = getComputedStyle(pb), pad = parseFloat(cs.paddingBottom) || 0;
+    w.style.height = Math.max(320, pb.clientHeight - top - pad - 2) + 'px';
+    var s = [].filter.call(w.querySelectorAll('.cz-sez'), function (x) { return x.style.display !== 'none'; })[0], ch = s && s.querySelector('.cz-ch');
+    if (ch) { ch.style.maxHeight = ''; var tr = w.scrollHeight - w.clientHeight; if (tr > 0) { ch.style.maxHeight = Math.max(62, ch.offsetHeight - tr) + 'px'; ch.classList.add('scorre'); } else ch.classList.remove('scorre'); }
+  }
+  var cenFitRis = false;
   /* ② per rete */
   function contaCavi(t) { var c = {}; t.el.forEach(function (e) { if (e.t === 'cavo') { var k = e.rac ? 'R|' + e.tc : e.tc; c[k] = (c[k] || 0) + 1; } }); var k = Object.keys(c), tot = k.reduce(function (s, x) { return s + c[x]; }, 0); return tot ? tot + ': ' + k.map(function (x) { return c[x] + ' ' + (x.indexOf('R|') === 0 ? (c[x] > 1 ? 'raccordi ' : 'raccordo ') + x.slice(2) : x); }).join(' e ') : ''; }
   function centraliDi(t) { var s = [t.da]; t.el.forEach(function (e) { if (e.t === 'cavo') { if (s[s.length - 1] !== e.da) s.push(e.da); if (s[s.length - 1] !== e.a) s.push(e.a); } }); if (s[s.length - 1] !== t.a) s.push(t.a); return s; }
@@ -129937,6 +130853,7 @@ mostra();
   var LEGENDA_V = {
     tab: '<b>Tabella Unica.</b> Tutto il percorso in una tabella, nell’ordine di percorrenza; il cambio di file è una riga sottile con la striscia colorata (arancio accesso cliente, grigio in centrale, verde Rete Current). Partenza e Arrivo: la centrale con le sue terminazioni. Nella riga del taglio la terminazione scelta è nel riquadro arancio «✂ Lato A · terminazione in uso · centrale», l’altra metà del cavo è attenuata; passando sul riquadro o sulla pastiglia ✂ il dettaglio (caso, C.LE, terminazione, raccordi saltati, PXM3 da abbandonare). Le porte di passaggio sono nella vista «🧾 Instradamento NNI».',
     rete: '<b>Per Rete.</b> Il percorso a tratti numerati, uno per file: cos’è, da quale centrale a quale va, cosa contiene e se lì si taglia. Clic sulla fascia per il dettaglio; all’apertura i dettagli sono chiusi e «Dettaglio: ▾ Espandi tutto · ▴ Comprimi tutto» in alto li apre o li chiude tutti. Cambiare le terminazioni non apre né chiude nulla. Il riquadro arancio del taglio dice cavo, fibre, la centrale della terminazione scelta (partenza o arrivo del cavo), C.LE e terminazioni da scrivere (Y e Z per il lato A, AA e AB per il lato Z) e il caso.',
+    cen: '<b>Centrali A→Z.</b> Il routing di centrale nell’ordine di percorrenza, dal lato A al lato Z: ogni centrale (CLLI) attraversata dai cavi degli instradamenti caricati, qualunque sia il tipo (C-FO, C-FOS, R-FOS e gli altri). Sopra la catena delle centrali con il tipo e il nome del cavo su ogni tratto (verde tratteggiato la Rete Current, viola le centrali di transito, ambra i due estremi lato A e lato Z (sede del cliente o nodo di estremo), bordo arancio con ✂ le centrali delle terminazioni in uso); sotto la tabella del routing in ordine di percorrenza, con i raccordi dentro le centrali e i passaggi fra apparati (es. OPH verso il nodo RTN) al loro posto, cavo, fibre e file di instradamento. In fondo la «Sequenza CLLI A→Z per Revolution» da copiare o scaricare in .txt: è il routing attuale da ricostruire sulla rete Revolution. Con una soluzione protetta, Esercizio (ciano) e Riserva (magenta) hanno ognuno la sua sequenza: l’interruttore «Esercizio | Riserva» mostra una via alla volta. La tabella scorre con l’intestazione ferma e la sequenza resta sempre in fondo; con poco spazio scorre anche la catena.',
     sch: '<b>Scheda di Lavoro.</b> Il percorso raccontato tappa per tappa: in verde dove si trova il servizio, sotto come ci arriva. «📋 Copia il testo» e «⬇ Scarica .txt» usano le terminazioni scelte (compatte o complete).',
     fib: '<b>Schema delle Fibre.</b> Ogni centrale è un telaio, ogni cavo la sua coppia di fibre con il numero sopra; sopra le fibre il tipo e il taglio, e sotto il nome intero del cavo su una riga; sotto le fibre, a sinistra le terminazioni dove il cavo parte e a destra dove arriva; sul cavo del taglio la terminazione scelta è nel riquadro arancio «✂ Lato A · terminazione in uso», l’altra è attenuata. Nei telai: ENTRA (verde), ESCE (ambra), DENTRO LA CENTRALE (grigio), ognuno con Porta, Terminazioni (Compatte: la coppia su una riga; Complete: le due intere, numerate 1 e 2) e Instradamento, il file da cui viene quella parte; le due porte interne dello stesso file stanno insieme. I cavi dello stesso Subpath della Rete Current stanno in una fascia verde col nome in alto, un Subpath chiaro e il successivo più scuro. I telai sono chiusi: «▾ Porte e terminazioni» apre quello che serve, «▴ Comprimi» lo richiude; «Telai: ▾ Espandi tutto · ▴ Comprimi tutto» in alto li apre o li chiude tutti. Due cavi per riga, uno se non ci stanno con l’aria giusta; la riga dopo ricomincia dall’ultima centrale, tratteggiata.'
   };
@@ -129962,6 +130879,7 @@ mostra();
   function corpoRt(R, v) {
     RT_CUR = { R: R, v: v };
     if (!vistaRt) return '<div class="csvw">' + tabCsv(R, v) + '</div>';
+    if (vistaRt === 'cen') return vCenTutto(R, v);   /* V12.26|101 */
     var M = modelloRt(R, v), f = { tab: vTab, rete: vRete, sch: vScheda, fib: vFibre }[vistaRt], P = R.prot || [];
     if (!P.length) return '<div class="rtv"><p class="rt-desc">' + LEGENDA_V[vistaRt] + '</p>' + f(M) + '</div>';
     SUBV = true; TAB_N = 0; SL_N = 0; SL_BAR = 0; RE_N = 0; SF_IX = [];
@@ -130011,6 +130929,18 @@ mostra();
     [].forEach.call($('pb').querySelectorAll('details.rete2[data-r2]'), function (d) { d.addEventListener('toggle', function () {   /* V12.26|069: la scelta resta al cambio delle terminazioni */
       var k = d.getAttribute('data-r2'); if (d.open) RE_APERTI[k] = 1; else delete RE_APERTI[k]; $('pa').innerHTML = impHtml2();
     }); });
+    [].forEach.call($('pb').querySelectorAll('[data-cenvia]'), function (b) { b.onclick = function () {   /* V12.26|102: Esercizio | Riserva */
+      CEN_VIA = +b.getAttribute('data-cenvia') || 0; $('pb').innerHTML = corpoRt(R, v); legaRt(R, v);
+    }; });
+    if ($('pb').querySelector('.cz-w')) {
+      cenFit(); requestAnimationFrame(cenFit);
+      if (!cenFitRis) { cenFitRis = true; var tmc = 0; window.addEventListener('resize', function () { clearTimeout(tmc); tmc = setTimeout(cenFit, 120); }); }
+    }
+    [].forEach.call($('pb').querySelectorAll('[data-cen]'), function (b) { b.onclick = function () {   /* V12.26|101: sequenza delle centrali */
+      var u = CEN_ULT[+b.getAttribute('data-ix')]; if (!u) return; var tx = cenTxt(u.Z, v, u.tit);
+      if (b.getAttribute('data-cen') === 'copia') { copia(u.Z.C.join(' → '), 'Copiata la sequenza delle centrali.'); return; }
+      try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + tx.replace(/\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' })); a.download = 'Routing_centrali_' + String(v.td).split('\n')[0].replace(/[^A-Za-z0-9_-]+/g, '_') + '.txt'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {}
+    }; });
     [].forEach.call($('pb').querySelectorAll('[data-sl]'), function (b) { b.onclick = function () {
       var tx = schedaTxt(modelloRt(R, v), v);
       if (b.getAttribute('data-sl') === 'copia') { copia(tx, 'Copiata la scheda di lavoro.'); return; }
