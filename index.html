@@ -4,13 +4,20 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 116  (rev. pubblicata: V12.26 | 116 | Dic 2026)              ║
+║   Versione: 12.26 | 117  (rev. pubblicata: V12.26 | 117 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 117 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   OVERVIEW · «🧭 RICERCA PERCORSI»                                                ║
+║   - La prima sezione si chiama «🧭 Ricerca Percorsi»: gli Studi di Fattibilità    ║
+║     sono nella sezione Progettazione; descrizione con Solo RA, Solo RC, RA + RC  ║
+║     e Modalità RTN dell’Unificato                                                ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 116 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34831,7 +34838,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 116 | Dic 2026</div>
+<div class="version-tag">V12.26 | 117 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -34904,8 +34911,8 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
             <p class="cpt-p ov3-intro">Sistema integrato per gli <b>studi di fattibilità</b> sulla Rete Revolution di Telecom Italia e per lo <b>Swap dalla Rete Current alla Rete Revolution</b>. Il database integrale della rete live alimenta ogni funzione ed è consultabile per individuare disallineamenti da aggiornare.</p>
             <div class="cpt-r3">
               <div class="cpt-card fa">
-                <div class="cpt-h">🧭 Ricerca Percorsi e Studi di Fattibilità</div>
-                <p class="cpt-p">Routing e costi da inserire in IRP su <b class="ov3-ra">Rete Aggregation (RA)</b>, <b class="ov3-rc">Rete Core (RC)</b> o Unificata, con i punti di rilancio verso la Rete di Trasporto Nazionale (RTN). Note tecniche ed export TXT, Excel e KMZ.</p>
+                <div class="cpt-h">🧭 Ricerca Percorsi</div>
+                <p class="cpt-p">Routing e costi da inserire in IRP su <b class="ov3-ra">Rete Aggregation (RA)</b>, <b class="ov3-rc">Rete Core (RC)</b> o Unificata (Solo RA, Solo RC o RA + RC, anche in Modalità RTN). Note tecniche ed export TXT, Excel e KMZ.</p>
                 <div class="fa-acts">
     <button data-ov3tip="sopra" class="btn btn-ra" onclick="switchTab('search-ra')" title="Percorsi Std e Div sulla Rete RA, da una centrale T2 o T1 a una T1 dello stesso arco">
       <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36179,10 +36186,20 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #0e7490;">
+              <details class="cl-item" open style="--cl-accent: #1e3a5f;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🏠 Novità V12.26 | 117 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Overview · «🧭 Ricerca Percorsi»</strong>: la prima sezione ha solo Ricerca RA, Ricerca RC e Ricerca UNIFICATA, quindi si chiama «🧭 Ricerca Percorsi» (prima «Ricerca Percorsi e Studi di Fattibilità»); gli Studi di Fattibilità sono nella sezione «🧩 Progettazione». La descrizione dice «o Unificata (Solo RA, Solo RC o RA + RC, anche in Modalità RTN)» al posto dei punti di rilancio verso la RTN, che ci sono solo nell’Unificato; le tre descrizioni restano lunghe uguali.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0e7490;">
                 <summary class="cl-sum">
                   <span class="cl-ver">🧭 Novità V12.26 | 116 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -55525,7 +55542,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
             <div class="db-card-body">
               <h4 class="docs-section-title">0) Dove sono le cose</h4>
               <ul class="docs-list">
-                <li><strong>Overview</strong>: tre sezioni, <em>Ricerca Percorsi e Studi di Fattibilità</em> (Ricerca RA, RC e UNIFICATA, Progettazione SdF con il Wizard, Progettazione Percorso), <em>Swap Current → Revolution</em> (Verifica Routing Current su Revolution, Verifica e Analisi Swap TD) e <em>Database Rete Revolution</em> (bottone Database e stato dei DB RA e RC); sotto, «Cosa è cambiato nei database»; poi «🔍 Dettaglio», la finestra «✨ Funzionalità» con tutte le schede (filtro «🆕 Novità») e «🖥️ Verifica schermo» con lo zoom di Chrome consigliato per il tuo schermo.</li>
+                <li><strong>Overview</strong>: quattro sezioni (dalla V12.26 | 113), <em>Ricerca Percorsi</em> (Ricerca RA, RC e UNIFICATA; fino alla V12.26 | 116 «Ricerca Percorsi e Studi di Fattibilità»), <em>Progettazione</em> (Progettazione SdF con il Wizard, Progettazione Percorso), <em>Swap Current → Revolution</em> (Verifica Routing Current su Revolution, Verifica e Analisi Swap TD) e <em>Database Rete Revolution</em> (bottone Database e stato dei DB RA e RC); sotto, «Cosa è cambiato nei database»; poi «🔍 Dettaglio», la finestra «✨ Funzionalità» con tutte le schede (filtro «🆕 Novità») e «🖥️ Verifica schermo» con lo zoom di Chrome consigliato per il tuo schermo.</li>
                 <li><strong>Barra</strong>: Ricerca Percorso RA, RC e Unificato; Analisi Costi; Database; <em>Progettazione</em> (SdF e Percorso); <em>Verifica Swap</em> (Verifica Routing Current su Revolution, Verifica e Analisi Swap TD, Verifica RXMx e PXMx); <em>Analisi Extra</em> (Analisi Fattibilità, Analisi per Soluzioni Protette, Sezione Sperimentale in Lavorazione; Analisi e Confronto Piani di Struttura); Guida.</li>
                 <li>In ogni tab di lavoro <strong>📘 Note e regole</strong> spiega funzioni e regole del tab e in cima ha <strong>🧭 Come si usa</strong>: i passi nell’ordine, con lo stato fatto o da fare e «📍 Mostra». Il robottino <strong>Assistente CRO</strong> (o Ctrl+K) cerca centrali, subpath, sigle e testi.</li>
               </ul>
@@ -58302,7 +58319,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 116 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 117 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -58321,7 +58338,18 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #0e7490;border-radius:12px;overflow:hidden;background:#ecfeff;">
+              <details open style="border:1px solid #1e3a5f;border-radius:12px;overflow:hidden;background:#f1f5f9;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#1e3a5f;display:flex;align-items:center;gap:0.5rem;background:#e2e8f0;">
+            🏠 V12.26 | 117 | Dic 2026 | Overview: «🧭 Ricerca Percorsi»
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Titolo della prima <code>.cpt-card.fa</code> «🧭 Ricerca Percorsi» e nuova descrizione (stesso numero di righe delle altre due a 1280–2560 px). Guida (Overview a quattro sezioni) e Assistente CRO: riconosce sia «Ricerca Percorsi» sia il nome di prima.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0e7490;border-radius:12px;overflow:hidden;background:#ecfeff;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#155e75;display:flex;align-items:center;gap:0.5rem;background:#cffafe;">
             🧭 V12.26 | 116 | Dic 2026 | Instradamento Futuro: migliore, solo attivi, ricerca ad hoc · bottoni a gruppi · Excel del Routing
           </summary>
@@ -118033,7 +118061,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 116';
+  var REVISIONE = 'V12.26 | 117';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -132528,7 +132556,7 @@ mostra();
     ['docs', 'Guida', /^GUIDA DEL TOOL$|^DOCUMENTAZIONE$/]
   ];
   var SEZ = [
-    [/^RICERCA PERCORSI E STUDI DI FATTIBILITA$|^STUDI DI FATTIBILITA$/, 'Ricerca Percorsi e Studi di Fattibilità', 'La prima sezione della Overview: Ricerca RA, RC e Unificata, Progettazione SdF con il Wizard e Progettazione Percorso.', [['search-ra', 'Ricerca RA'], ['search', 'Ricerca RC'], ['search-unified', 'Ricerca Unificata'], ['compositore', 'Progettazione SdF'], ['instradamento', 'Progettazione Percorso']]],
+    [/^RICERCA PERCORSI E STUDI DI FATTIBILITA$|^STUDI DI FATTIBILITA$|^RICERCA PERCORSI$/, 'Ricerca Percorsi', 'La prima sezione della Overview: Ricerca RA, RC e Unificata (fino alla V12.26 | 116 «Ricerca Percorsi e Studi di Fattibilità»); Progettazione SdF con il Wizard e Progettazione Percorso sono nella sezione Progettazione.', [['search-ra', 'Ricerca RA'], ['search', 'Ricerca RC'], ['search-unified', 'Ricerca Unificata'], ['compositore', 'Progettazione SdF'], ['instradamento', 'Progettazione Percorso']]],
     [/^SWAP( CURRENT)?( REVOLUTION)?$|^SWAP CURRENT > REVOLUTION$|^VERIFICA SWAP$/, 'Swap Current → Revolution', 'La sezione Swap della Overview e il menu Verifica Swap: Verifica Routing Current su Revolution (i Subpath Current MNE… sui DB RA e RC) e Verifica e Analisi Swap TD (terminazioni A e Z, punti di taglio, Instradamento ATTUALE di ogni TD).', [['verifica-routing', 'Verifica Routing'], ['swap-td', 'Swap TD']]],
     [/^DATABASE RETE REVOLUTION$/, 'Database Rete Revolution', 'La sezione dei DB nella Overview: date di aggiornamento di RA e RC, le 8 card con i conteggi e il bottone del tab Database.', [['database', 'Database']]]
   ];
