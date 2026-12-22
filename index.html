@@ -4,13 +4,19 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 117  (rev. pubblicata: V12.26 | 117 | Dic 2026)              ║
+║   Versione: 12.26 | 118  (rev. pubblicata: V12.26 | 118 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 118 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   PRESTAZIONI · PAGINA FERMA PIÙ LEGGERA                                         ║
+║   - Il controllo dell’altezza dei tab (fondo unico) gira a ogni fotogramma solo  ║
+║     per 2 secondi dopo un’azione; a pagina ferma due volte al secondo            ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 117 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34838,7 +34844,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 117 | Dic 2026</div>
+<div class="version-tag">V12.26 | 118 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -36186,10 +36192,20 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #1e3a5f;">
+              <details class="cl-item" open style="--cl-accent: #0066cc;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">⚡ Novità V12.26 | 118 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Prestazioni</strong>: in una lunga sessione la memoria non cresce (prova con 20 ricerche diverse e 6 giri di tab e finestre: circa 30–46 MB), ma a pagina ferma il tool lavorava di continuo. Il controllo che allinea il fondo dei tab all’altezza della finestra girava 60 volte al secondo e a ogni giro faceva rimisurare la pagina; ora lo fa a ogni fotogramma solo per 2 secondi dopo un clic, un tasto, la rotella, o un cambio di misura della finestra, e a pagina ferma due volte al secondo. L’allineamento resta lo stesso.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #1e3a5f;">
                 <summary class="cl-sum">
                   <span class="cl-ver">🏠 Novità V12.26 | 117 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -58319,7 +58335,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 117 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 118 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -58338,7 +58354,18 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #1e3a5f;border-radius:12px;overflow:hidden;background:#f1f5f9;">
+              <details open style="border:1px solid #0066cc;border-radius:12px;overflow:hidden;background:#eff6ff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#1e40af;display:flex;align-items:center;gap:0.5rem;background:#dbeafe;">
+            ⚡ V12.26 | 118 | Dic 2026 | Prestazioni: fondo unico solo quando serve
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Fondo unico (V12.26|051): <code>giro()</code> resta su <code>requestAnimationFrame</code> ma chiama <code>allinea()</code> a ogni fotogramma solo fino a <code>vivoFino</code> (2 s dopo <code>pointerdown</code>, <code>keydown</code>, <code>wheel</code>, <code>input</code>, <code>change</code>, <code>transitionend</code>, <code>animationend</code>, <code>resize</code> ), altrimenti ogni 500 ms (i cambi della pagina senza azione, come i risultati che arrivano, li prende il controllo ogni 500 ms o il <code>ResizeObserver</code>). Il <code>ResizeObserver</code> sulle card resta. Misura a pagina ferma, 10 s sulla home: prima circa 600 ms di lavoro di questo controllo.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #1e3a5f;border-radius:12px;overflow:hidden;background:#f1f5f9;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#1e3a5f;display:flex;align-items:center;gap:0.5rem;background:#e2e8f0;">
             🏠 V12.26 | 117 | Dic 2026 | Overview: «🧭 Ricerca Percorsi»
           </summary>
@@ -118061,7 +118088,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 117';
+  var REVISIONE = 'V12.26 | 118';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -132828,7 +132855,17 @@ mostra();
     var g = k.g === '@tab' ? tab : tab.querySelector(k.g); if (g) ro.observe(g);
     [].forEach.call(tab.querySelectorAll(k.c || CARD), function (c) { ro.observe(c); });
   }
-  function giro() { requestAnimationFrame(giro); if (!document.hidden) { try { var t = tabVisibile(); osserva(t); allinea(); } catch (e) {} } }
+  var vivoFino = 0, ultimoLento = 0;
+  function sveglia() { vivoFino = performance.now() + 2000; }
+  ['pointerdown', 'keydown', 'wheel', 'input', 'change', 'transitionend', 'animationend'].forEach(function (ev) { window.addEventListener(ev, sveglia, true); });
+  window.addEventListener('resize', sveglia, true);
+  function giro() {
+    requestAnimationFrame(giro); if (document.hidden) return;
+    var ora = performance.now();
+    if (ora > vivoFino && ora - ultimoLento < 500) return;   /* a pagina ferma: due volte al secondo */
+    ultimoLento = ora;
+    try { var t = tabVisibile(); osserva(t); allinea(); } catch (e) {}
+  }
   /* la finestra cambia misura: prima che i tab si adattino (capture) rimetto le loro misure, poi la correzione riparte dal loro calcolo */
   function pulisci() {
     [].forEach.call(document.querySelectorAll('[data-fondo]'), function (g) {
