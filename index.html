@@ -4,13 +4,21 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 121  (rev. pubblicata: V12.26 | 121 | Dic 2026)              ║
+║   Versione: 12.26 | 122  (rev. pubblicata: V12.26 | 122 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 122 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   PODIO DIV NELLE FINESTRE E PATH MULTIPLO CON LA FRECCIA                        ║
+║   - Finestra Percorsi Div (Unificato e RC): il podio Miglior, Secondo e Terzo Div║
+║     compare sempre, anche se arriva dopo l apertura o con Riapri Div             ║
+║   - Database, Filtro per Path Multiplo: anche la freccia separa gli Id           ║
+║     (CNE069 → CNE070 → CNE071); i segni RC↔RA e [RTN] si ignorano                ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 121 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34866,7 +34874,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 121 | Dic 2026</div>
+<div class="version-tag">V12.26 | 122 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -36214,10 +36222,21 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #b45309;">
+              <details class="cl-item" open style="--cl-accent: #4f46e5;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🏅 Novità V12.26 | 122 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Finestra «Percorsi Div»</strong> (Unificato e RC): le pastiglie del podio («🥇 Miglior Div», «🥈 Secondo Div», «🥉 Terzo Div» e la riga «Podio Div dello Std») compaiono sempre. Prima mancavano quando la finestra si apriva prima che il podio fosse pronto, perché le righe dei Div finivano nella tabella della finestra, che il podio non guardava.</li>
+    <li><strong>Database · 🔗 Filtro per Path Multiplo</strong>: oltre a virgola, + e a capo, anche la freccia → (o -&gt;) separa gli Id, per esempio <code>CNE069 → CNE070 → CNE071</code>, come li copia l’Unificato. I segni di cambio rete (RC↔RA, [RTN]) si ignorano.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #b45309;">
                 <summary class="cl-sum">
                   <span class="cl-ver">🔀 Novità V12.26 | 121 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -45549,10 +45568,11 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
               Incolla l'elenco dei subpath in uno di questi formati (anche misti tra loro):<br>
               <code style="font-size:0.7rem;">CLO083, CLO123, CLO006, CLO125</code> &nbsp;•&nbsp;
               <code style="font-size:0.7rem;">CLO083+CLO123+CLO006+CLO125</code> &nbsp;•&nbsp;
-              <code style="font-size:0.7rem;">CLO083+123+006+125</code>
+              <code style="font-size:0.7rem;">CLO083+123+006+125</code> &nbsp;•&nbsp;
+              <code style="font-size:0.7rem;">CNE069 → CNE070 → CNE071</code>
             </div>
             <textarea id="dbPathMultiInput" rows="3"
-                      placeholder="Es. CLO083, CLO123, CLO006, CLO125, CLO107, CLO148, CLO129, CLO134"
+                      placeholder="Es. CLO083, CLO123, CLO006, CLO125 oppure CNE069 → CNE070 → CNE071"
                       style="width:100%; box-sizing:border-box; font-size:0.8rem; font-family:monospace; border:1px solid #cbd5e1; border-radius:6px; padding:0.5rem 0.65rem; resize:vertical;"></textarea>
             <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem; flex-wrap:wrap;">
               <button id="btnDbPathMultiApply" class="btn btn-primary btn-losscalc" type="button" onclick="window.applyDbPathMulti()">🔎 Applica Filtro</button>
@@ -58390,7 +58410,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 121 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 122 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -58409,7 +58429,19 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #b45309;border-radius:12px;overflow:hidden;background:#fffbeb;">
+              <details open style="border:1px solid #4f46e5;border-radius:12px;overflow:hidden;background:#eef2ff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#3730a3;display:flex;align-items:center;gap:0.5rem;background:#e0e7ff;">
+            🏅 V12.26 | 122 | Dic 2026 | Podio Div nelle finestre, Path Multiplo con la freccia
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li>Modulo del podio Div: <code>passa()</code> lavora su <code>corpi()</code>, cioè le tabelle dei tab (<code>uRouteBody</code>, <code>routeBaseBody</code>, <code>routeAltBody</code>) più ogni <code>tbody</code> che contiene righe di Div, quindi anche quelle delle finestre <code>.cric-rwin</code>; ogni corpo nuovo ha il suo MutationObserver (<code>osservaCorpo</code>), e un observer su <code>document.body</code> (solo figli diretti) fa ripassare il podio quando si apre una finestra con una tabella.</li>
+              <li><code>parseDbPathCodes</code>: divide su <code>→</code>, <code>-&gt;</code>, <code>⟶</code>, <code>➔</code>, virgola, + e a capo; scarta i token <code>RC↔RA</code>, <code>RA↔RC</code>, <code>[RTN]</code> e i trattini. Esempio e placeholder del pannello aggiornati.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #b45309;border-radius:12px;overflow:hidden;background:#fffbeb;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#92400e;display:flex;align-items:center;gap:0.5rem;background:#fef3c7;">
             🔀 V12.26 | 121 | Dic 2026 | Info instradamento cavo per cavo
           </summary>
@@ -70415,8 +70447,9 @@ let dbState = null;
   // ── Filtro Path Multiplo (elenco Id Collegamento in vari formati) ─────────
   window.parseDbPathCodes = function(text) {
     if (!text) return [];
-    // Divide su virgola, "+" e spazi/a-capo
-    const tokens = text.split(/[,+\n\r]+/).map(t => t.trim()).filter(Boolean);
+    // Divide su virgola, "+", a capo e (V12.26|122) freccia → o ->; toglie i segni di cambio rete (RC↔RA, [RTN], trattini)
+    const tokens = text.split(/\s*(?:→|->|⟶|➔|[,+\n\r])\s*/).map(t => t.trim()).filter(Boolean)
+      .filter(t => !/^(?:R[AC]\s*↔\s*R[AC]|\[?RTN\]?|-+)$/i.test(t));
     if (!tokens.length) return [];
 
     // Individua prefisso alfabetico + lunghezza cifre dal primo token completo (es. "CLO083" -> "CLO", 3 cifre)
@@ -118177,7 +118210,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 121';
+  var REVISIONE = 'V12.26 | 122';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -121889,9 +121922,22 @@ body.dark-mode tr.cfa-rx td { background: #3b0f0f; } body.dark-mode tr.cfa-r.hl 
       tb.insertBefore(r, primo);
     });
   }
+  /* V12.26|122: oltre alle tabelle dei tab, ogni tabella che contiene righe di Div (le finestre «Percorsi Div») */
+  function corpi() {
+    var out = [];
+    CORPI.forEach(function (id) { var tb = document.getElementById(id); if (tb) out.push(tb); });
+    Array.prototype.forEach.call(document.querySelectorAll(RIGHE), function (tr) { var tb = tr.parentNode; if (tb && tb.tagName === 'TBODY' && out.indexOf(tb) < 0) out.push(tb); });
+    return out;
+  }
+  function osservaCorpo(tb) {
+    if (!tb || tb._croPodioOss) return;
+    tb._croPodioOss = true;
+    var t = null;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(passa, 140); }).observe(tb, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  }
   function passa() {
-    CORPI.forEach(function (id) {
-      var tb = document.getElementById(id); if (!tb) return;
+    corpi().forEach(function (tb) {
+      osservaCorpo(tb);
       var piano = calcola(tb), f = firma(piano);
       if (tb._croPodioDiv === f && aPosto(tb) && tb.querySelectorAll('tr.cro-nastro-div').length === piano.reduce(function (s, p) { return s + p.top.length; }, 0)) return;
       tb._croPodioDiv = f;
@@ -121934,13 +121980,16 @@ body.dark-mode tr.cfa-rx td { background: #3b0f0f; } body.dark-mode tr.cfa-r.hl 
 
   function avvia() {
     if (!document.getElementById('croPodioDivStile')) { var st = document.createElement('style'); st.id = 'croPodioDivStile'; st.textContent = CSS; document.head.appendChild(st); }
-    CORPI.forEach(function (id) {
-      var tb = document.getElementById(id);
-      if (!tb || tb._croPodioOss) return;
-      tb._croPodioOss = true;
-      var t = null;
-      new MutationObserver(function () { clearTimeout(t); t = setTimeout(passa, 140); }).observe(tb, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
-    });
+    CORPI.forEach(function (id) { osservaCorpo(document.getElementById(id)); });
+    /* V12.26|122: una finestra nuova (figlia diretta del body) fa ripassare il podio, così le righe spostate lo ritrovano */
+    if (document.body && !document.body._croPodioWin) {
+      document.body._croPodioWin = true;
+      var tw = null;
+      new MutationObserver(function (ms) {
+        var nuova = ms.some(function (m) { return Array.prototype.some.call(m.addedNodes, function (x) { return x.nodeType === 1 && x.querySelector && x.querySelector('tbody'); }); });
+        if (nuova) { clearTimeout(tw); tw = setTimeout(passa, 160); }
+      }).observe(document.body, { childList: true });
+    }
     passa();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
@@ -124753,7 +124802,7 @@ window.CSDF_MODO = 2;
       ['🔍 Ricerca', 'la casella cerca in tutti i campi: Id collegamento, GAT, CLLI, nomi, zona, regione.'],
       ['🚦 Filtri di stato', 'ATTIVO, NON ATTIVO, IN ATTIVAZIONE, IN VARIAZIONE, IN REINSTRADAMENTO, MISTO, IN CESSAZIONE, ATTIVO > SATURO, DA VERIFICARE SU NNI: si combinano tra loro.'],
       ['🔷 Solo NODO A1 e 🏢 Solo Data Center', 'mostrano solo i collegamenti che toccano un Nodo A1 [T1] o un Data Center [DC].'],
-      ['🔗 Filtro per Path Multiplo', 'incolli un elenco di Id (per esempio i collegamenti di un percorso) e la tabella mostra solo quelli.'],
+      ['🔗 Filtro per Path Multiplo', 'incolli un elenco di Id (per esempio i collegamenti di un percorso), separati da virgola, +, a capo o freccia → (CNE069 → CNE070 → CNE071), e la tabella mostra solo quelli.'],
       ['🧩 Colonne', 'sceglie le colonne visibili; il bottone dice quante su 26.'],
       ['✅ Selezione', 'la riga si seleziona con la casella o cliccandola; «➕ Mostra Solo Selezionati» e «❌ Pulisci Selezione».'],
       ['📊 Statistiche', 'riepilogo del DB (stati, reti, centrali) con export Excel, RA e RC separati.'],
