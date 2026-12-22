@@ -4,13 +4,35 @@
 ╔══════════════════════════════════════════════════════════════════════════════════╗
 ║                                                                                  ║
 ║   CRO ITALIA - Central Routing Optimizer                                         ║
-║   Versione: 12.26 | 118  (rev. pubblicata: V12.26 | 118 | Dic 2026)              ║
+║   Versione: 12.26 | 121  (rev. pubblicata: V12.26 | 121 | Dic 2026)              ║
 ║   Data: 25 Novembre 2026                                                         ║
 ║                                                                                  ║
 ║   Tool enterprise per ottimizzazione percorsi rete TIM                           ║
 ║   Sviluppato con Design System unificato                                         ║
 ║                                                                                  ║
 ╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   CHANGELOG V12.26 | 121 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   SWAP TD · INFO INSTRADAMENTO CAVO PER CAVO                                     ║
+║   - Info instradamento: attuale e futuro divisi nei tratti fra le centrali in    ║
+║     comune; C-FOS dei subpath Revolution dai DB RA e RC; stesso cavo (=), stessa ║
+║     tratta con altro cavo, cavi senza coppia affiancati, solo attuale, solo futuro║
+║   - Instradamento Futuro: la finestra usa tutta l altezza anche con poche card   ║
+║                                                                                  ║
+║   CHANGELOG V12.26 | 120 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   SWAP TD · INFO INSTRADAMENTO E W                                               ║
+║   - Info instradamento: intestazioni ferme e piene, carattere più piccolo, niente║
+║     barra orizzontale; nota sui cavi C-FOS e sul routing nelle centrali A e Z    ║
+║   - W: la sequenza dei subpath resta su una riga sola                            ║
+║                                                                                  ║
+║   CHANGELOG V12.26 | 119 | Dic 2026:                                             ║
+║   ──────────────────────────                                                     ║
+║   SWAP TD · INSTRADAMENTO FUTURO                                                 ║
+║   - W con STANDARD e DIVERSIFICATO: centrali con nome, sequenza dei subpath, IdCavo║
+║   - «ℹ️ Info instradamento»: attuale e futuro a confronto; stato a colori        ║
+║   - «🔎 Nuovo Percorso con UNIFICATO»; tolta la colonna «Routing attuale»         ║
 ║                                                                                  ║
 ║   CHANGELOG V12.26 | 118 | Dic 2026:                                             ║
 ║   ──────────────────────────                                                     ║
@@ -34844,7 +34866,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
   <span class="dark-mode-icon" id="darkModeIcon">🌙</span>
 </button>
 
-<div class="version-tag">V12.26 | 118 | Dic 2026</div>
+<div class="version-tag">V12.26 | 121 | Dic 2026</div>
       </div>
     </div>
   </header>
@@ -36192,10 +36214,43 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
                 <p class="section-subtitle">Le modifiche rilasciate, dalla più recente. Apri una voce per leggerne il dettaglio.</p>
             </div>
             <div class="cl-list">
-              <details class="cl-item" open style="--cl-accent: #0066cc;">
+              <details class="cl-item" open style="--cl-accent: #b45309;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🔀 Novità V12.26 | 121 | Dic 2026</span>
+                  <span class="cl-badge">Nuovo</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Swap TD · ℹ️ Info instradamento</strong>: ora è il confronto cavo per cavo fra l’instradamento attuale e quello futuro della card. Attuale e futuro sono divisi nei tratti fra le centrali che hanno in comune; per ogni subpath Revolution ci sono i C-FOS presi dai DB RA e RC, nell’ordine fisico. Il segno al centro dice com’è il cavo: <b>=</b> stesso cavo (in giallo), <b>≈</b> stessa tratta fra le due centrali ma cavo diverso, <b>≠</b> al posto del cavo attuale c’è un altro cavo su un’altra tratta (i cavi senza coppia si affiancano nell’ordine, così attuale e futuro si leggono insieme), <b>←</b> solo nell’attuale, <b>→</b> solo nel futuro. In alto i conteggi: tratte e C-FOS dell’attuale, subpath e C-FOS del futuro, cavi uguali, tratti, km.</li>
+    <li><strong>Instradamento Futuro</strong>: la finestra usa tutta l’altezza dello schermo anche quando le card sono poche, così Info instradamento non resta più bassa.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0e7490;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">ℹ️ Novità V12.26 | 120 | Dic 2026</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Swap TD · ℹ️ Info instradamento</strong>: in ogni riquadro titolo, nota e catena delle centrali restano fermi e scorre solo la tabella, con l’intestazione piena (le righe non si vedono più sotto o attraverso); carattere più piccolo nelle tabelle, così non serve la barra di scorrimento orizzontale. Nell’attuale una nota dice cosa si analizza: i cavi C-FOS fra le centrali (con il conteggio) e il routing dentro le centrali di inizio e fine collegamento, righe evidenziate; nuova colonna «Tipo» con C-FOS in evidenza.</li>
+    <li><strong>W · Instradamento FUTURO</strong>: la sequenza dei subpath e degli IdCollegamento resta su una riga sola (prima andava a capo ogni cinque), per copiare e incollare meglio.</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #15803d;">
+                <summary class="cl-sum">
+                  <span class="cl-ver">🧭 Novità V12.26 | 119 | Dic 2026</span>
+                </summary>
+                <div class="cl-body">
+                  <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
+    <li><strong>Swap TD · Instradamento FUTURO (W)</strong>: nella vista «🧾 Instradamento FUTURO e colonne», nella copia e nell’Esporta TXT la colonna W ha due blocchi, «S T A N D A R D» (il percorso «✓ In Uso») e «D I V E R S I F I C A T O». In ognuno: la catena delle centrali con il nome (es. PADOVA STANGA (PADOITAX); per la RA anche [T1], [T2], [T3]; «RA↔RC» dove si cambia rete), la sequenza dei subpath RC e degli IdCollegamento RA (a capo ogni cinque) e una riga per subpath RC o IdCollegamento RA con tutti gli IdCavo del DB. Nella finestra e nella copia per Excel i subpath RC sono in rosso e gli IdCollegamento RA in blu. Il diversificato non ha centrali intermedie né collegamenti in comune con lo standard: prima con i soli collegamenti attivi, poi con tutti; per ognuno Solo RC, Solo RA, RA + RC; il più corto.</li>
+    <li><strong>Card</strong>: di partenza è in uso «② Migliore solo collegamenti attivi» (se c’è); tolta la colonna «Routing attuale»; lo stato è a colori (ATTIVO in verde, IN ATTIVAZIONE in ambra, NON ATTIVO in arancio scuro, da verificare in grigio); «ℹ️ Info instradamento» mostra attuale (Current) e futuro della card a confronto: catene, tratte, subpath e centrali che restano, escono o sono nuove. «🔎 Ricerca ad hoc» si chiama «🔎 Nuovo Percorso con UNIFICATO».</li>
+                  </ul>
+                </div>
+              </details>
+              <details class="cl-item" style="--cl-accent: #0066cc;">
                 <summary class="cl-sum">
                   <span class="cl-ver">⚡ Novità V12.26 | 118 | Dic 2026</span>
-                  <span class="cl-badge">Nuovo</span>
                 </summary>
                 <div class="cl-body">
                   <ul style="margin:0.5rem 0 0.5rem 1rem; padding:0; font-size:0.82rem; color:var(--gray-700); line-height:1.7;">
@@ -56167,7 +56222,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
                   <p><strong>Terminazioni (regola della FASE 3, dalla V12.26 | 077):</strong> da ogni estremo si va verso il centro fino al primo nodo Current PXM3; la terminazione è la porta dell’apparato accanto al PXM3 (es. PADOITAX/GBE/303 DA.D.04.D1/06-03 T/10G/001) o il cavo che arriva nella centrale, C-FO del cliente o C-FOS di prolungamento, con le terminazioni in centrale (es. SCHIIT0A369/SCHIITAC/C-FO/00001, F500/001/D/0134 e 0135). I raccordi R-FOS si saltano. È il punto che esiste oggi: il tecnico lo trova, stacca e ricollega i cavi sulla Rete Revolution. C.LE: i primi 8 caratteri dell’apparato.</p>
                   <p><strong>Arretra e Taglio Manuale:</strong> per le TD apparati TIM collegate al PXM3 con un C-FOS, «Arretra» porta l’intercetto sull’apparato; è la regola se la sua centrale è nella Rete Revolution (CLLI nel DB RA o RC). Se il servizio comincia o finisce con una porta, quella porta è l’alternativa «Estremo servizio» (dalla V12.26 | 079). Clic su un’entrata o un’uscita nel grafico, su un’entrata o un’uscita delle card della fila «✂ Punti di taglio» o su «✂ Cambia punto» per un Taglio Manuale su accesso e raccordi (la dorsale no: lì si taglierebbe tutto l’OTS). Nel riquadro del lato l’interruttore Regola / Arretra o Estremo servizio / Manuale decide cosa va nelle colonne Y:AB; le scelte valgono finché il CRO resta aperto.</p>
                   <p><strong>Grafico:</strong> tutto il routing del servizio, dal cliente lato A al cliente lato Z, su una riga continua che scorre di lato (rotella del mouse o barra sotto); la parte oltre il perimetro (rete RTN e resto del servizio) in grigio con la parentesi «Oltre il perimetro: non si tocca»; centrali come riquadri con entrata a sinistra e uscita a destra, cavi di accesso e Subpath sui tratti, raccordo verso il nodo RTN in viola, parentesi sotto i tratti dell’ODU0 dello Swap con l’OCH e il CAC. «− +» e «Adatta» per lo zoom; «⤢ Ingrandisci» apre la riga ingrandita e la vista su due corsie (lato A e tratto dello Swap). «ℹ Legenda» spiega i simboli.</p>
-                  <p><strong>Finestre:</strong> «🧾 U e V» (Instradamento ATTUALE: accesso cavo per cavo, dorsale per Subpath; Instradamento ATTUALE 2: apparati, ODU, C-FOS per Subpath), «⤢ Ingrandisci», «🧭 Instradamento Futuro» (dalla V12.26 | 107: il percorso sulla Rete Revolution fra le centrali dei due tagli; dalla V12.26 | 116 «Migliore percorso», «Migliore solo collegamenti attivi» e il percorso scelto con «🔎 Ricerca ad hoc» nella Ricerca Percorso Unificato, ognuno con Solo RC, Solo RA e Unificato; copie e Esporta TXT per W e per le colonne da AE a BL), «🗂 Routing Attuale» (fino alla V12.26 | 106 «🗂 Routing»; dalla V12.26 | 116 «🏢 Centrali A→Z» è la prima vista e «⬇ Excel tecnico» scarica un foglio per vista con le terminazioni complete; viste: 🧾 Instradamento NNI come in Verifica Routing, con righe per cavo o per posizione, e dalla V12.26 | 054 ▦ Tabella unica, 🧭 Per rete, 📝 Scheda di lavoro e 🧵 Schema delle fibre, con l’interruttore «Terminazioni: Compatte · Complete» per vedere la coppia su una riga, es. F003/001/A/0005·0006, o le terminazioni complete con il suffisso; nell’ordine di percorrenza dal lato A al lato Z con i CSV censiti al contrario girati, terminazioni evidenziate), «⚖️ Confronto» con l’Excel (uguale, diversa con le righe in più e in meno, era vuota) e «Avvisi». Il tab resta in una pagina sola.</p>
+                  <p><strong>Finestre:</strong> «🧾 U e V» (Instradamento ATTUALE: accesso cavo per cavo, dorsale per Subpath; Instradamento ATTUALE 2: apparati, ODU, C-FOS per Subpath), «⤢ Ingrandisci», «🧭 Instradamento Futuro» (dalla V12.26 | 107: il percorso sulla Rete Revolution fra le centrali dei due tagli; dalla V12.26 | 116 «Migliore percorso», «Migliore solo collegamenti attivi» e il percorso scelto con «🔎 Nuovo Percorso con UNIFICATO» (fino alla V12.26 | 118 «🔎 Ricerca ad hoc»), ognuno con Solo RC, Solo RA e Unificato; dalla V12.26 | 119 W con Standard e Diversificato, «ℹ️ Info instradamento» e stato a colori; copie e Esporta TXT per W e per le colonne da AE a BL), «🗂 Routing Attuale» (fino alla V12.26 | 106 «🗂 Routing»; dalla V12.26 | 116 «🏢 Centrali A→Z» è la prima vista e «⬇ Excel tecnico» scarica un foglio per vista con le terminazioni complete; viste: 🧾 Instradamento NNI come in Verifica Routing, con righe per cavo o per posizione, e dalla V12.26 | 054 ▦ Tabella unica, 🧭 Per rete, 📝 Scheda di lavoro e 🧵 Schema delle fibre, con l’interruttore «Terminazioni: Compatte · Complete» per vedere la coppia su una riga, es. F003/001/A/0005·0006, o le terminazioni complete con il suffisso; nell’ordine di percorrenza dal lato A al lato Z con i CSV censiti al contrario girati, terminazioni evidenziate), «⚖️ Confronto» con l’Excel (uguale, diversa con le righe in più e in meno, era vuota) e «Avvisi». Il tab resta in una pagina sola.</p>
                   <p><strong>Excel:</strong> «⬇️ Scarica Excel compilato» scrive solo INSTR, INSTR2, C.LE A, TERM A, C.LE Z e TERM Z delle TD calcolate (e la nota in S «NOTE» per quelle calcolate con file parziali); le TD da completare non si scrivono; formati, formule e macro restano come sono, e all’apertura Excel ricalcola. Se il PC di lavoro blocca il download, «📋 Terminazioni» e «📋 Instradamenti» copiano le celle da incollare nella riga.</p>
                 </div>
               </details>
@@ -57066,7 +57121,7 @@ body.dark-mode #tab-home .cpt-card.pr{border-top-color:#22b8cf}body.dark-mode #t
 
                           <div class="docs-callout" style="margin-top:1rem;"><strong>Dalla V12.26 | 011 · domande nuove</strong><br><strong>Ho chiuso il risultato: devo rifare la ricerca?</strong> No: «📊 Riapri Risultato» accanto a ⚡ Calcola o «Apri» nella card «🏆 Miglior percorso dell’ultima ricerca». Se premi Calcola con gli stessi parametri il tool chiede se riaprire o ricalcolare. Dopo un refresh usa «↻ Richiama Ultima Ricerca».<br><strong>Dove sono Analisi Fattibilità e Soluzioni Protette?</strong> Nel menu «Analisi Extra» (Sezione Sperimentale in Lavorazione), con Analisi e Confronto Piani di Struttura.<br><strong>Dove sono i tab dello Swap?</strong> Nel menu «Verifica Swap»: Verifica Routing Current su Revolution, Verifica e Analisi Swap TD, Verifica RXMx e PXMx.<br><strong>Dove trovo il routing Current di un Subpath per lo Swap?</strong> Menu «Verifica Swap» → «Verifica Routing Current su Revolution»: scrivi il Subpath (MNE…) e usa i 📋 o «📋 Copia routing per Swap» nella finestra. Più veloce: scrivi il Subpath nell’Assistente CRO, che dà il riepilogo con l’alternativa Revolution e «🔎 Apri nel tab, già filtrato». Per ora ci sono i Subpath del Nord Est.<br><strong>Come vedo cosa manca nel Revolution per un Subpath Current?</strong> Nella finestra del Subpath (o nella scheda dell’Assistente CRO) il disegno «Prima e dopo»: sotto ogni C-FOS del Current il collegamento Revolution che la usa oppure il tratto grigio «manca in Rete Revolution», con la copertura in alto.<br><strong>Perché per MNE079 l’alternativa Revolution è CNE035 e non una RA?</strong> Le RA con le stesse centrali hanno un estremo T3: è una centrale di solo passaggio dove la RA non esiste, quindi per lo Swap si va sulla RC.<br><strong>La tendina delle centrali dell’Unificato è vuota.</strong> Se scrivi un nome che nei DB c’è, il tool ricostruisce da solo l’elenco; se non basta, ricarica la pagina.<br><strong>Come capisco cosa fare in un tab?</strong> «📘 Note e regole» → «🧭 Come si usa»: i passi nell’ordine, quelli fatti segnati ✓, e «📍 Mostra» indica dove.<br><strong>Il wizard non parte.</strong> È disabilitato dalla V12.26 | 002 «Wizard Disabilitato. Funzionalità Sperimentale in fase di Ottimizzazione e Rilascio.»</div>
                           <div class="docs-callout" style="margin-top:1rem;"><strong>Dalla V12.26 | 056 · Schermo</strong><br><strong>Sul mio PC il CRO si vede tagliato: cosa faccio?</strong> Succede con finestre più piccole di 1850×860, per esempio 1920×1080 con Windows al 125% o al 150% e sui portatili 1366×768. Il CRO lo vede da solo: sotto il menu compare la fascia «🖥️» con lo zoom di Chrome da impostare (di solito l’80%, cioè <strong>Ctrl e −</strong> due volte). Quando lo zoom è giusto la fascia diventa verde e sparisce; Chrome se lo ricorda per il sito. Il bottone «🖥️ Verifica schermo» dell’Overview mostra le misure e il riquadro di prova. Per tornare al 100%: <strong>Ctrl e 0</strong>.</div>
-                          <div class="docs-callout" style="margin-top:1rem;"><strong>Dalla V12.26 | 046 · Swap TD</strong><br><strong>Dove trovo le terminazioni di una TD per lo Swap?</strong> Menu «Verifica Swap» → «Verifica e Analisi Swap TD»: carica gli instradamenti NNI della TD e il foglio dello Swap.<br><strong>Devo scaricare anche OMS e OTS?</strong> No: per la dorsale il tab usa gli instradamenti del CRO. Servono servizio, ODU0 di accesso, OPH prima e dopo l’ODU0 dello Swap, ODU0 dello Swap, ODU2 e OCH.<br><strong>Il punto proposto non va bene: posso tagliare altrove?</strong> Sì: clic su un’entrata o un’uscita nel grafico e scegli il punto; il tab crea le info di terminazione e nel riquadro del lato scegli «Manuale».<br><strong>Non so quali file scaricare da NNI.</strong> «📥 File per l’analisi»: per la TD scelta ti dà il nome esatto di ogni path che manca, livello per livello. Se su NNI non c’è altro, «✔ Non c’è altro» calcola con quello che hai e lascia una nota nella colonna S del foglio.<br><strong>Ho caricato un OTS e il tab dice «più nuovo del CRO».</strong> Il tuo file è diverso da quello del CRO: il tab usa il tuo; comunica che il DB del CRO va aggiornato.<br><strong>Il download dell’Excel non parte.</strong> Il PC di lavoro può bloccarlo: usa «📋 Terminazioni» e «📋 Instradamenti» e incolla nella riga della TD.<br><br><strong>Dalla V12.26 | 054 · Swap TD</strong><br><strong>Il routing della TD si legge male a tabelle separate: c’è altro?</strong> Nella finestra «🗂 Routing Attuale» ci sono quattro viste in più accanto a «🧾 Instradamento NNI»: «▦ Tabella unica» (tutto il percorso in una tabella, colonne Partenza e Arrivo con centrale e terminazioni), «🧭 Per rete» (tratti numerati con il taglio scritto per esteso), «📝 Scheda di lavoro» (il percorso a frasi, da copiare o scaricare in .txt) e «🧵 Schema delle fibre» (telai e coppie di fibre con il verso). «Terminazioni: Compatte · Complete» mostra la coppia su una riga (F003/001/A/0005·0006) o le terminazioni intere. La vista scelta resta alla riapertura.<br><br><strong>Dalla V12.26 | 107 · Swap TD</strong><br><strong>Come vedo il nuovo instradamento sulla Rete Revolution?</strong> Con «🧭 Instradamento Futuro», accanto a «🗂 Routing Attuale». Fra le centrali dei due tagli ci sono «① Migliore percorso» (il più corto) e «② Migliore solo collegamenti attivi»; con «🔎 Ricerca ad hoc» si cerca nella Ricerca Percorso Unificato con i vincoli che servono e con «🧭 Usa Percorso» il percorso torna nella finestra come «③ Scelto dall’Unificato». Si parte da Solo RC, poi Solo RA, poi Unificato, e con un clic si passa agli altri; «Usa» sceglie il percorso per W e per le colonne da AE a BL. Gli stati dei collegamenti vanno confermati su NNI.</div>
+                          <div class="docs-callout" style="margin-top:1rem;"><strong>Dalla V12.26 | 046 · Swap TD</strong><br><strong>Dove trovo le terminazioni di una TD per lo Swap?</strong> Menu «Verifica Swap» → «Verifica e Analisi Swap TD»: carica gli instradamenti NNI della TD e il foglio dello Swap.<br><strong>Devo scaricare anche OMS e OTS?</strong> No: per la dorsale il tab usa gli instradamenti del CRO. Servono servizio, ODU0 di accesso, OPH prima e dopo l’ODU0 dello Swap, ODU0 dello Swap, ODU2 e OCH.<br><strong>Il punto proposto non va bene: posso tagliare altrove?</strong> Sì: clic su un’entrata o un’uscita nel grafico e scegli il punto; il tab crea le info di terminazione e nel riquadro del lato scegli «Manuale».<br><strong>Non so quali file scaricare da NNI.</strong> «📥 File per l’analisi»: per la TD scelta ti dà il nome esatto di ogni path che manca, livello per livello. Se su NNI non c’è altro, «✔ Non c’è altro» calcola con quello che hai e lascia una nota nella colonna S del foglio.<br><strong>Ho caricato un OTS e il tab dice «più nuovo del CRO».</strong> Il tuo file è diverso da quello del CRO: il tab usa il tuo; comunica che il DB del CRO va aggiornato.<br><strong>Il download dell’Excel non parte.</strong> Il PC di lavoro può bloccarlo: usa «📋 Terminazioni» e «📋 Instradamenti» e incolla nella riga della TD.<br><br><strong>Dalla V12.26 | 054 · Swap TD</strong><br><strong>Il routing della TD si legge male a tabelle separate: c’è altro?</strong> Nella finestra «🗂 Routing Attuale» ci sono quattro viste in più accanto a «🧾 Instradamento NNI»: «▦ Tabella unica» (tutto il percorso in una tabella, colonne Partenza e Arrivo con centrale e terminazioni), «🧭 Per rete» (tratti numerati con il taglio scritto per esteso), «📝 Scheda di lavoro» (il percorso a frasi, da copiare o scaricare in .txt) e «🧵 Schema delle fibre» (telai e coppie di fibre con il verso). «Terminazioni: Compatte · Complete» mostra la coppia su una riga (F003/001/A/0005·0006) o le terminazioni intere. La vista scelta resta alla riapertura.<br><br><strong>Dalla V12.26 | 107 · Swap TD</strong><br><strong>Come vedo il nuovo instradamento sulla Rete Revolution?</strong> Con «🧭 Instradamento Futuro», accanto a «🗂 Routing Attuale». Fra le centrali dei due tagli ci sono «① Migliore percorso» (il più corto) e «② Migliore solo collegamenti attivi»; con «🔎 Nuovo Percorso con UNIFICATO» si cerca nella Ricerca Percorso Unificato con i vincoli che servono e con «🧭 Usa Percorso» il percorso torna nella finestra come «③ Scelto dall’Unificato»; di partenza è in uso ②. «ℹ️ Info instradamento» confronta cavo per cavo attuale e futuro della card: tratti fra le centrali in comune, C-FOS dei subpath Revolution dai DB RA e RC, = stesso cavo, ≈ stessa tratta con altro cavo, ≠ altro cavo su altra tratta, ← solo attuale, → solo futuro. La colonna W ha due blocchi, Standard (il percorso in uso) e Diversificato (senza centrali né collegamenti in comune, prima con i soli attivi). Si parte da Solo RC, poi Solo RA, poi Unificato, e con un clic si passa agli altri; «Usa» sceglie il percorso per W e per le colonne da AE a BL. Gli stati dei collegamenti vanno confermati su NNI.</div>
 </div>
           </div>
         </section>
@@ -58335,7 +58390,7 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
 <section id="docs-v112" style="margin-top:2rem; scroll-margin-top: 90px;">
   <div class="db-card">
     <div class="db-header">
-      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 118 | Dic 2026 → V16.31)</h3>
+      <h3 class="db-title">🧾 Changelog – ultime revisioni (V12.26 | 121 | Dic 2026 → V16.31)</h3>
       <p class="db-subtitle">
         Sintesi delle modifiche più recenti (focus su Analisi Costi Nord Ovest, Export Unificato, Analisi Fattibilità)
       </p>
@@ -58354,7 +58409,41 @@ polyline.bindPopup('Percorso ROMA-FIRENZE');</code></pre>
       <div style="display:flex;flex-direction:column;gap:0.75rem;">
 
         <div class="docs-callout docs-callout-success" style="margin:0 0 1rem;"><strong>📌 PUNTO ZERO della documentazione · V12.26 | 012 | Dic 2026.</strong> Guida (tutte le sezioni tranne questo changelog), Note e regole degli 11 tab di lavoro, «🧭 Come si usa» e schede Funzionalità sono stati riletti e allineati al tool di questa revisione. Dalle revisioni successive si ricontrollano solo i punti toccati, elencati nel loro changelog: quello che non viene toccato resta valido da qui. Changelog e riquadri «Novità» delle versioni precedenti sono storia e restano com’erano.</div>
-              <details open style="border:1px solid #0066cc;border-radius:12px;overflow:hidden;background:#eff6ff;">
+              <details open style="border:1px solid #b45309;border-radius:12px;overflow:hidden;background:#fffbeb;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#92400e;display:flex;align-items:center;gap:0.5rem;background:#fef3c7;">
+            🔀 V12.26 | 121 | Dic 2026 | Info instradamento cavo per cavo
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>futInfo(R, v)</code> riscritta: subpath Revolution da <code>p.tr</code> (RC uniti per subpath consecutivo, RA per IdCollegamento) con i C-FOS di <code>futCavo</code>, messi nell’ordine fisico dagli estremi dell’IdCavo; tratti fra le centrali in comune con un LCS sulle sequenze delle centrali; dentro ogni tratto LCS sui cavi con la chiave «estremi ordinati» (<code>tratta</code>) e poi <code>affianca</code> per le righe senza coppia. Segni <code>=</code> / <code>≈</code> / <code>≠</code> / <code>←</code> / <code>→</code>, righe <code>tr.ug</code>, <code>tr.ap</code>, <code>tr.cg</code>; tabella <code>.fq-t</code> in <code>.fq-w</code> con <code>thead</code> sticky, varianti scure.</li>
+              <li>Finestra: classe <code>.pw.futw</code> con <code>.pb{flex:1 1 auto}</code>, così <code>futAltezza()</code> misura tutta l’altezza della finestra (95vh). In 120 la classe delle tabelle di Info era <code>.fi-t</code>, già usata nel tool: rinominata <code>.fi-tb</code>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0e7490;border-radius:12px;overflow:hidden;background:#ecfeff;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#155e75;display:flex;align-items:center;gap:0.5rem;background:#cffafe;">
+            ℹ️ V12.26 | 120 | Dic 2026 | Info instradamento leggibile, W su una riga
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>.fi-g &gt; .fu-xc</code> a colonna senza scorrimento; <code>.fi-cat</code> al massimo 30% con scorrimento suo; <code>.fi-ts</code> scorre con <code>thead th</code> sticky a sfondo pieno; <code>.fi-t</code> 11,5 px (11 px sotto i 1500 px), colonne 1,15 / 0,95 / 0,9. <code>.fi-nota</code> con il conteggio dei cavi C-FOS (<code>h.tc</code>) e le centrali dei due tagli; righe <code>.fi-bordo</code> per la prima e l’ultima tratta; colonna «Tipo» con <code>.fi-tp.cf</code>. <code>futBlocco</code>: sequenza in una riga sola.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #15803d;border-radius:12px;overflow:hidden;background:#f0fdf4;">
+          <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#166534;display:flex;align-items:center;gap:0.5rem;background:#dcfce7;">
+            🧭 V12.26 | 119 | Dic 2026 | Instradamento FUTURO: Standard e Diversificato, Info instradamento
+          </summary>
+          <div style="padding:0.75rem 1rem;font-size:0.82rem;color:#374151;">
+            <ul style="margin:0.25rem 0 0.25rem 1rem;padding:0;line-height:1.7;">
+              <li><code>futBlocco(p)</code> e <code>futWtesto(std, div)</code> (testo e HTML con <code>.fw-rc</code>, <code>.fw-ra</code>, <code>.fw-x</code>; nomi da <code>GAT_A</code>/<code>GAT_Z</code> di RC e RA, tipo sede RA da <code>TipoSedeA</code>/<code>TipoSedeZ</code>); <code>futDiverso(std, cA, cZ)</code>: grafo senza le centrali intermedie dello standard, <code>_croUYen</code> (15 percorsi), controllo dopo <code>futEspandi</code> di centrali e collegamenti in comune, cache in <code>FUT_C</code>; <code>futCopiaW</code>: appunti con <code>text/plain</code> (cella fra virgolette) e <code>text/html</code> (cella con <code>mso-data-placement:same-cell</code> e colori). <code>futInfo</code> (<code>FUT_INFO</code>, <code>data-fuinfo</code>) con le tratte dell’attuale <code>FUT_ULT.H</code> fra i due tagli; ✕ ed Esc tornano alle card anche da qui. <code>futStCl</code> per i colori dello stato. Nessun calcolo delle terminazioni cambia.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details style="border:1px solid #0066cc;border-radius:12px;overflow:hidden;background:#eff6ff;">
           <summary style="cursor:pointer;padding:0.75rem 1rem;font-weight:700;font-size:0.88rem;color:#1e40af;display:flex;align-items:center;gap:0.5rem;background:#dbeafe;">
             ⚡ V12.26 | 118 | Dic 2026 | Prestazioni: fondo unico solo quando serve
           </summary>
@@ -118088,7 +118177,7 @@ div[style*="background:#f3f4f6"] label {
     ['oltre 100 km', 100, 1e9]
   ];
 
-  var REVISIONE = 'V12.26 | 118';
+  var REVISIONE = 'V12.26 | 121';
 
   function t(v) { return String(v == null ? '' : v).trim(); }
 
@@ -131315,6 +131404,31 @@ mostra();
     ':host(.dk) .fu-opt{background:#1e293b;border-color:#475569;color:#cbd5e1}:host(.dk) .fu-opt:hover:not([disabled]){background:#273449}:host(.dk) .fu-opt.on{background:#0b2a4a;border-color:#3b82f6;color:#bfdbfe;box-shadow:inset 0 0 0 1px #3b82f6}' +
     ':host(.dk) .fu-opt[disabled]{background:#111827;color:#64748b}:host(.dk) .fu-p.rc,:host(.dk) .cz-a i.fu-rc{background:#450a0a;color:#fca5a5}:host(.dk) .fu-p.ra,:host(.dk) .cz-a i.fu-ra{background:#172554;color:#93c5fd}:host(.dk) .fu-p.mix{background:#2e1065;color:#c4b5fd}' +
     ':host(.dk) .cz-n.fu-new{background:#111827;color:#cbd5e1}:host(.dk) .fu-ok{color:#4ade80}:host(.dk) .fu-no,:host(.dk) .fu-dv{color:#fb923c}:host(.dk) .fu-na,:host(.dk) table.cz-t td.fu-na{color:#f87171}' +
+    '.fw-rc{color:#c00000;font-weight:700}.fw-ra{color:#0047ab;font-weight:700}.fw-x{color:#6d28d9;font-weight:700}:host(.dk) .fw-rc{color:#f87171}:host(.dk) .fw-ra{color:#60a5fa}:host(.dk) .fw-x{color:#c4b5fd}' +
+    '.fu-st{font-weight:700}.fu-st.st-ok{color:#15803d}.fu-st.st-at{color:#b45309}.fu-st.st-no{color:#9a3412}.fu-st.st-ve{color:#64748b}:host(.dk) .fu-st.st-ok{color:#4ade80}:host(.dk) .fu-st.st-at{color:#fbbf24}:host(.dk) .fu-st.st-no{color:#fb923c}:host(.dk) .fu-st.st-ve{color:#94a3b8}' +
+    '.fu-xdv{color:#475569}:host(.dk) .fu-xdv{color:#94a3b8}' +
+    '.fi-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,.9fr);gap:10px;flex:1 1 auto;min-height:0}.fi-g>.fu-xc{overflow:hidden;display:flex;flex-direction:column;min-height:0}' +
+    '.fi-g .fi-cat{flex:0 0 auto;max-height:30%;overflow:auto}.fi-ts{flex:1 1 auto;min-height:0;overflow:auto;border:1px solid #e2e8f0;border-radius:8px}' +
+    '.fi-tb{width:100%;font-size:11.5px}.fi-tb th,.fi-tb td{padding:3px 5px}.fi-tb thead th{position:sticky;top:0;z-index:2;background:#f1f5f9;box-shadow:0 1px 0 #cbd5e1}.fi-tc td:first-child{white-space:normal}' +
+    '.fi-tb tr.fi-bordo td{background:#fff7ed}.fi-tp{display:inline-block;padding:0 5px;border-radius:4px;font:700 10.5px Inter,system-ui,sans-serif;background:#f1f5f9;color:#475569;white-space:nowrap}.fi-tp.cf{background:#dcfce7;color:#166534}' +
+    '.fi-nota{flex:0 0 auto;margin:0 0 6px;padding:5px 8px;border:1px solid #bbf7d0;border-left:4px solid #15803d;border-radius:6px;background:#f0fdf4;font:12px/1.45 Inter,system-ui,sans-serif;color:#14532d}' +
+    ':host(.dk) .fi-ts{border-color:#334155}:host(.dk) .fi-tb thead th{background:#1e293b;box-shadow:0 1px 0 #475569}:host(.dk) .fi-tb tr.fi-bordo td{background:#2a1a0a}:host(.dk) .fi-tp{background:#1e293b;color:#cbd5e1}:host(.dk) .fi-tp.cf{background:#052e16;color:#86efac}:host(.dk) .fi-nota{background:#052e16;border-color:#166534;color:#dcfce7}' +
+    '.fu-sh{display:none}@media (max-width:1700px){.fu-lg{display:none}.fu-sh{display:inline}}' +
+    '.fi-cat{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 8px}.fi-c{display:inline-flex;flex-direction:column;align-items:center;border:1.5px solid #94a3b8;border-radius:7px;padding:2px 7px;font:700 11.5px Inter,system-ui,sans-serif;color:#0f172a;background:#fff}.fi-c small{font:600 10px ui-monospace,Consolas,monospace;color:#475569}' +
+    '.fi-c.fi-esce{border-color:#15803d;background:#f0fdf4}.fi-c.fi-nuova{border-style:dashed;border-color:#7c3aed}.fi-f{color:#64748b;font-weight:700}.fi-cu{color:#15803d;font-weight:700}' +
+    '.fi-ok{color:#334155}.fi-esce{color:#15803d;font-weight:700}.fi-nuova{color:#7c3aed;font-weight:700}' +
+    '.fq-w{flex:1 1 0;min-height:0;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff}.fq-t{width:100%;border-collapse:collapse;font-size:12px}' +
+    '.fq-t th{position:sticky;top:0;z-index:2;background:#f1f5f9;text-align:left;padding:6px 8px;font-weight:700;color:#334155;box-shadow:0 1px 0 #cbd5e1;white-space:nowrap}.fq-t th.a{color:#15803d}' +
+    '.fq-t td{padding:3px 8px;border-bottom:1px solid #eef2f7;white-space:nowrap;vertical-align:top}.fq-t td.m{font-family:Consolas,monospace}.fq-t td.n{color:#64748b;text-align:right}.fq-t td.rip{opacity:.35}.fq-t tr.fi-bordo td{background:#fff7ed}' +
+    '.fq-t tr.fq-sg td{background:#f8fafc;font-weight:700;color:#0f172a;border-top:2px solid #cbd5e1;padding:5px 8px}.fq-t tr.fq-sg small{font:400 11px Consolas,monospace;color:#64748b}.fq-n{display:inline-block;margin-right:8px;padding:0 7px;border-radius:999px;background:#0f172a;color:#fff;font-size:11px}.fq-sc{margin-left:14px;font-weight:500;color:#475569}' +
+    '.fq-m{text-align:center;color:#94a3b8;border-left:1px solid #e2e8f0;border-right:1px solid #e2e8f0;font-weight:800}.fq-t tr.ug .fq-m{color:#92400e}.fq-t tr.ap .fq-m{color:#9a3412}.fq-t tr.cg .fq-m{color:#475569}' +
+    '.fq-cv{white-space:nowrap}.fq-cv.ug{background:#fef3c7;color:#92400e;border-radius:3px;padding:0 3px;font-weight:700}.fq-rc{color:#c00000;font-weight:700}.fq-ra{color:#0066cc;font-weight:700}.fq-vu{color:#94a3b8}.fq-ku b{color:#92400e}' +
+    '.pw.futw>.pb{flex:1 1 auto;min-height:0}' +
+    '@media (max-width:1500px){.fq-t{font-size:11px}.fq-t td,.fq-t th{padding:3px 5px}}' +
+    ':host(.dk) .fq-w{background:#0f172a;border-color:#334155}:host(.dk) .fq-t th{background:#1e293b;color:#cbd5e1;box-shadow:0 1px 0 #475569}:host(.dk) .fq-t th.a{color:#86efac}:host(.dk) .fq-t td{border-color:#1e293b;color:#e2e8f0}:host(.dk) .fq-t tr.fq-sg td{background:#111827;color:#f1f5f9;border-top-color:#475569}:host(.dk) .fq-t tr.fq-sg small,:host(.dk) .fq-sc{color:#94a3b8}:host(.dk) .fq-n{background:#e2e8f0;color:#0f172a}' +
+    ':host(.dk) .fq-t tr.fi-bordo td{background:#2a1a0a}:host(.dk) .fq-m{border-color:#334155}:host(.dk) .fq-t tr.ug .fq-m{color:#fcd34d}:host(.dk) .fq-t tr.ap .fq-m{color:#fdba74}:host(.dk) .fq-t tr.cg .fq-m{color:#cbd5e1}:host(.dk) .fq-cv.ug{background:#422006;color:#fde68a}:host(.dk) .fq-rc{color:#f87171}:host(.dk) .fq-ra{color:#60a5fa}:host(.dk) .fq-vu{color:#64748b}:host(.dk) .fq-ku b{color:#fcd34d}' +
+    '@media (max-width:1500px){.fi-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.3fr) minmax(0,1fr)}.fi-cf{grid-column:1 / -1}.fi-tb{font-size:11px}}' +
+    ':host(.dk) .fi-c{background:#1e293b;color:#e2e8f0;border-color:#64748b}:host(.dk) .fi-c small{color:#94a3b8}:host(.dk) .fi-c.fi-esce{background:#052e16;border-color:#22c55e}:host(.dk) .fi-c.fi-nuova{border-color:#a78bfa}:host(.dk) .fi-esce,:host(.dk) .fi-cu{color:#4ade80}:host(.dk) .fi-nuova{color:#c4b5fd}:host(.dk) .fi-ok{color:#cbd5e1}' +
     '.fu-cols.fu-c3{grid-template-columns:repeat(3,minmax(0,1fr))}.fu-c3 .fu-t td,.fu-c3 .fu-t th{padding-left:5px;padding-right:5px;font-size:11.5px}.fu-adh{font:600 12px Inter,system-ui,sans-serif;color:#475569;margin-right:6px;align-self:center}' +
     ':host(.dk) .fu-adh{color:#94a3b8}' +
     '.fu-uso{border:1px solid #cbd5e1;border-radius:6px;padding:4px 9px;background:#fff;font:600 11.5px Inter,system-ui,sans-serif;color:#334155;cursor:pointer;white-space:nowrap}.fu-uso:hover{background:#f1f5f9}.fu-uso.on{background:#ecfdf5;border-color:#16a34a;color:#15803d;box-shadow:inset 0 0 0 1px #16a34a}' +
@@ -131443,7 +131557,7 @@ mostra();
         (x ? ' · <b>' + (tipo === 'seg' ? x.ad + '/' + seq.length + ' · ' : '') + futKm(x.km) + ' km</b>' : ' · nessun percorso') + '</button>';
     }).join('');
     var h = '<div class="fu-card"><h4><span class="fu-n">' + n + '</span>' + tit + (p ? ' <span class="fu-p ' + p.cls.toLowerCase() + '">' + futRetiDi(p) + '</span>' : '') +
-      '<span class="fu-sp"></span>' + (p ? '<button type="button" class="fu-uso' + (FUT_ULT && FUT_ULT.uso === tipo ? ' on' : '') + '" data-fuuso="' + tipo + '" data-tip="' + esc(FUT_ULT && FUT_ULT.uso === tipo ? 'Questo percorso va in Instradamento FUTURO (W) e nelle colonne da AE a BL' : 'Usa questo percorso per Instradamento FUTURO (W) e per le colonne da AE a BL: le copie e l’Esporta TXT prendono questo') + '">' + (FUT_ULT && FUT_ULT.uso === tipo ? '✓ In Uso' : 'Usa') + '</button><button type="button" class="btn chip" data-fucp="' + tipo + '" data-tip="Sequenza CLLI e collegamenti, da incollare">📋 Copia</button>' : '') + '</h4><div class="fu-sel">' + sel + '</div>';
+      '<span class="fu-sp"></span>' + (p ? '<button type="button" class="fu-uso' + (FUT_ULT && FUT_ULT.uso === tipo ? ' on' : '') + '" data-fuuso="' + tipo + '" data-tip="' + esc(FUT_ULT && FUT_ULT.uso === tipo ? 'Questo percorso va in Instradamento FUTURO (W) e nelle colonne da AE a BL' : 'Usa questo percorso per Instradamento FUTURO (W) e per le colonne da AE a BL: le copie e l’Esporta TXT prendono questo') + '">' + (FUT_ULT && FUT_ULT.uso === tipo ? '✓ In Uso' : 'Usa') + '</button><button type="button" class="btn chip" data-fuinfo="' + tipo + '" data-tip="Confronta cavo per cavo l’instradamento attuale (Current) e questo futuro: i C-FOS dei subpath Revolution dai DB RA e RC accanto a quelli dell’attuale">ℹ️ <span class="fu-lg">Info instradamento</span><span class="fu-sh">Info</span></button><button type="button" class="btn chip" data-fucp="' + tipo + '" data-tip="Copia negli appunti la sequenza CLLI e i collegamenti di questa card">📋 Copia</button>' : '') + '</h4><div class="fu-sel">' + sel + '</div>';
     if (!p) return h + '<div class="fu-vuoto"><b>Nessun percorso</b> con questa scelta fra le due centrali.</div></div>';
     h += '<div class="cz-h" style="margin:0 0 4px"><span class="cz-k">Km <b>' + futKm(p.km) + '</b></span><span class="cz-k">Collegamenti <b>' + p.tr.length + '</b></span>' +
       '<span class="cz-k" data-tip="' + esc('Routing attuale fra i tagli: ' + seq.join(' → ')) + '">Centrali del routing attuale <b>' + p.ad + ' di ' + seq.length + '</b></span>' +
@@ -131455,13 +131569,13 @@ mostra();
       var cl = t.net === 'RC' ? 'fu-rc' : 'fu-ra';
       h += '<span class="cz-a" data-tip="' + esc((t.net === 'RC' ? 'Rete Core' : 'Rete Aggregation') + ' · ' + t.id + ' · ' + futKm(t.km) + ' km' + (t.st ? ' · ' + t.st : '')) + '"><i class="' + cl + '">' + esc(t.net === 'RC' ? t.id : futRaCorto(t.id)) + '</i><span class="' + cl + '"></span><em>' + futKm(t.km) + ' km</em></span>';
     });
-    h += '</div><div class="cz-ts" style="max-height:none"><table class="cz-t fu-t"><thead><tr><th>N.</th><th>Da</th><th>A</th><th>Rete</th><th>IdCollegamento</th><th>Km</th><th>Stato</th><th>Routing attuale</th></tr></thead><tbody>';
+    h += '</div><div class="cz-ts" style="max-height:none"><table class="cz-t fu-t"><thead><tr><th>N.</th><th>Da</th><th>A</th><th>Rete</th><th>IdCollegamento</th><th>Km</th><th>Stato</th></tr></thead><tbody>';
     p.tr.forEach(function (t, i) {
       var es, ia = pos[t.da], iz = pos[t.a];
       if (ia != null && iz != null && Math.abs(iz - ia) === 1) es = '<span class="fu-ok">✓ stessa tratta</span>';
       else if (ia != null && iz != null) es = '<span class="fu-no">salta ' + esc(seq.slice(Math.min(ia, iz) + 1, Math.max(ia, iz)).join(', ')) + '</span>';
       else es = '<span class="fu-dv">nuova tratta</span>';
-      h += '<tr><td class="n">' + (i + 1) + '</td><td class="m">' + esc(t.da) + '</td><td class="m">' + esc(t.a) + '</td><td><span class="fu-p ' + t.net.toLowerCase() + '">' + t.net + '</span></td><td class="m">' + esc(t.id) + '</td><td class="m">' + futKm(t.km) + '</td><td' + (futAttivo(t.st) ? '' : ' class="fu-na"') + '>' + esc(t.st || '') + '</td><td>' + es + '</td></tr>';
+      h += '<tr><td class="n">' + (i + 1) + '</td><td class="m">' + esc(t.da) + '</td><td class="m">' + esc(t.a) + '</td><td><span class="fu-p ' + t.net.toLowerCase() + '">' + t.net + '</span></td><td class="m">' + esc(t.id) + '</td><td class="m">' + futKm(t.km) + '</td><td class="fu-st ' + futStCl(t.st) + '">' + esc(t.st || '') + '</td></tr>';
     });
     return h + '</tbody></table></div></div>';
   }
@@ -131489,13 +131603,15 @@ mostra();
     var UNI = futAdhocCard(v.key, cA, cZ, seq);
     var pill = function (L, x, c) { return '<span class="cz-lt"><i>Lato ' + L + '</i><span class="tg">✂ Taglio <b>' + esc(x.nodo) + '</b></span>' + (c !== x.nodo ? '<span class="cl">C.LE <b>' + esc(c) + '</b></span>' : '') + '</span>'; };
     var PP = { mig: BM[kM], att: BA[kA], uni: UNI }, u0 = FUT_USO[v.key];
-    var usoK = u0 && PP[u0] ? u0 : (PP.mig ? 'mig' : PP.att ? 'att' : PP.uni ? 'uni' : 'mig');
-    FUT_ULT = { v: v, seq: seq, p: PP, uso: usoK, cA: cA, cZ: cZ };
+    var usoK = u0 && PP[u0] ? u0 : (PP.att ? 'att' : PP.mig ? 'mig' : PP.uni ? 'uni' : 'mig');
+    var HH = (Z.H || []).slice(), h0 = -1, h1 = -1; HH.forEach(function (h, i) { if (h0 < 0 && h.da === cA) h0 = i; if (h.a === cZ) h1 = i; });
+    HH = h0 >= 0 && h1 >= h0 ? HH.slice(h0, h1 + 1) : HH;
+    FUT_ULT = { v: v, seq: seq, p: PP, uso: usoK, cA: cA, cZ: cZ, H: HH };
     var nomeRi = function (p, i) { return 'Riserva' + (P.length > 1 ? ' ' + (i + 1) : ''); };
     var via = P.length ? '<div class="cz-via"><b>Tratto Protetto:</b><button type="button" class="es' + (FUT_VIA ? '' : ' on') + '" data-fuvia="0" data-tip="La via principale: le terminazioni si calcolano su questa">Esercizio</button>' + P.map(function (p, i) { return '<button type="button" class="ri' + (FUT_VIA === i + 1 ? ' on' : '') + '" data-fuvia="' + (i + 1) + '" data-tip="' + esc('Protezione dell’Esercizio' + (p.id ? ' · ' + p.id : '')) + '">' + nomeRi(p, i) + '</button>'; }).join('') + '<span>una via alla volta: i tagli e il routing attuale sono quelli della via mostrata</span></div>' : '';
     return via + '<div class="cz-sez"><div class="cz-h"><b class="t">Dalla Terminazione A alla Terminazione Z</b>' + pill('A', tA, cA) + pill('Z', tZ, cZ) +
       '<span class="cz-k" data-tip="' + esc(seq.join(' → ')) + '">Routing attuale fra i tagli <b>' + seq.length + '</b> centrali</span></div>' +
-      (PP[usoK] && FUT_XL ? futXl(R, v) : !BM.U && !UNI ? '<div class="fu-vuoto"><b>Nessun percorso</b> sulla Rete Revolution fra ' + esc(cA) + ' e ' + esc(cZ) + '. Con «🔎 Ricerca ad hoc» si può cercare nella Ricerca Percorso Unificato con altri vincoli.</div>' :
+      (PP[usoK] && FUT_XL ? futXl(R, v) : FUT_INFO && PP[FUT_INFO] ? futInfo(R, v) : !BM.U && !UNI ? '<div class="fu-vuoto"><b>Nessun percorso</b> sulla Rete Revolution fra ' + esc(cA) + ' e ' + esc(cZ) + '. Con «🔎 Nuovo Percorso con UNIFICATO» si può cercare nella Ricerca Percorso Unificato con altri vincoli.</div>' :
       '<div class="fu-cols' + (UNI ? ' fu-c3' : '') + '">' + futCard(1, 'Migliore percorso', BM, kM, seq, 'mig') + futCard(2, 'Migliore solo collegamenti attivi', BA, kA, seq, 'att') + (UNI ? futCard(3, 'Scelto dall’Unificato', { U: UNI }, 'U', seq, 'uni') : '') + '</div>') +
       '<div class="fu-leg"><span>Bordo pieno: centrale del routing attuale</span><span>Bordo tratteggiato: centrale nuova</span><span><span class="fu-p rc">RC</span> Rete Core</span><span><span class="fu-p ra">RA</span> Rete Aggregation (SubPath sulla catena, IdCollegamento completo in tabella)</span><span>① il più corto · ② il più corto con soli collegamenti attivi · per ognuno Solo RC, Solo RA, Unificato · proposte da confermare su NNI</span></div></div>';
   }
@@ -131544,7 +131660,7 @@ mostra();
   }
   function futTsv(a) { return a.map(function (x) { x = String(x || ''); return /[\t\n"]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join('\t'); }
   function futXl(R, v) {
-    var U = FUT_ULT, k = U.uso, p = U.p[k], X = futColonne(p), riga = v.riga ? ' ' + v.riga : '';
+    var U = FUT_ULT, k = U.uso, p = U.p[k], X = futColonne(p), riga = v.riga ? ' ' + v.riga : '', DV = futDivDi(p), WW = futWtesto(p, DV);
     var tit = { mig: 'Migliore percorso', att: 'Migliore solo collegamenti attivi', uni: 'Scelto dalla Ricerca Percorso Unificato' }[k] || k;
     var blocco = function (da, a, nome) {
       return '<div class="fu-xb"><div class="fu-xh">' + nome + '</div><table class="cz-t fu-xt"><thead><tr><th>Colonna</th><th>Intestazione del modello</th><th>Valore</th></tr></thead><tbody>' +
@@ -131554,20 +131670,197 @@ mostra();
     if (X.parti.length > 2) avv.push('Il percorso cambia rete ' + (X.parti.length - 1) + ' volte: il modello ha due parti, la seconda raccoglie tutto il resto (' + esc(X.parti.slice(1).map(function (u) { return u.net; }).join(' + ')) + ').');
     if (X.senzaCavo) avv.push(X.senzaCavo + (X.senzaCavo === 1 ? ' subpath non ha' : ' subpath non hanno') + ' l’IdCavo nel DB: nella riga c’è «IdCavo non nel DB».');
     if (p.na) avv.push(p.na + (p.na === 1 ? ' collegamento non è attivo' : ' collegamenti non sono attivi') + ' nel DB: stato da verificare su NNI.');
-    return '<div class="fu-xw"><div class="fu-xs"><b>' + tit + '</b> <span class="fu-p ' + p.cls.toLowerCase() + '">' + futRetiDi(p) + '</span> · ' + futKm(p.km) + ' km · ' + p.tr.length + ' collegamenti' +
-      '<span class="fu-sp"></span><button type="button" class="btn chip" data-fuxl="0" data-tip="Torna ai due percorsi">← Percorsi</button></div>' +
+    if (!DV) avv.push('Nessun percorso diversificato: fra le due centrali non c’è un percorso senza centrali e collegamenti in comune con lo standard.');
+    else if (!DV.att) avv.push('Diversificato con ' + DV.na + (DV.na === 1 ? ' collegamento non attivo' : ' collegamenti non attivi') + ': con i soli collegamenti attivi non c’è un percorso diversificato.');
+    return '<div class="fu-xw"><div class="fu-xs"><b>' + tit + '</b> <span class="fu-p ' + p.cls.toLowerCase() + '">' + futRetiDi(p) + '</span> · ' + futKm(p.km) + ' km · ' + p.tr.length + ' collegamenti' + (DV ? ' <span class="fu-xdv">· Diversificato <span class="fu-p ' + DV.cls.toLowerCase() + '">' + futRetiDi(DV) + '</span> ' + futKm(DV.km) + ' km · ' + DV.tr.length + ' collegamenti' + (DV.att ? ' · solo attivi' : '') + '</span>' : '') +
+      '<span class="fu-sp"></span><button type="button" class="btn chip" data-fuxl="0" data-tip="Torna alle card dei percorsi (anche con ✕ o Esc)">← Percorsi</button></div>' +
       (avv.length ? '<div class="fu-xa">' + avv.map(function (a) { return '<div>⚠ ' + a + '</div>'; }).join('') + '</div>' : '') +
-      '<div class="fu-xg"><div class="fu-xc"><div class="fu-xh">' + pc('W') + ' Instradamento FUTURO <span class="nota">una riga per subpath, con le centrali e tutti gli IdCavo del DB</span><span class="fu-sp"></span><button type="button" class="btn chip" data-fuex="w" data-tip="Scarica un file .txt con TD, riga, percorso (rete, km, collegamenti), C.LE dei tagli, sequenza CLLI e la colonna W, una riga per subpath con centrali e IdCavo">⬇ Esporta TXT</button></div><pre class="fu-xp">' + esc(X.W) + '</pre></div>' +
+      '<div class="fu-xg"><div class="fu-xc"><div class="fu-xh">' + pc('W') + ' Instradamento FUTURO <span class="nota">Standard e Diversificato: centrali, subpath (<span class="fw-rc">RC</span>) o IdCollegamento (<span class="fw-ra">RA</span>) e tutti gli IdCavo del DB</span><span class="fu-sp"></span><button type="button" class="btn chip" data-fuex="w" data-tip="Scarica un file .txt con TD, riga, percorso e la colonna W: Standard e Diversificato con le centrali, la sequenza dei subpath e gli IdCavo">⬇ Esporta TXT</button></div><pre class="fu-xp">' + WW.html + '</pre></div>' +
       '<div class="fu-xc"><div class="fu-xh">Colonne da ' + pc('AE') + ' a ' + pc('BL') + ' <span class="nota">in nero quelle del tool, «da NNI» quelle da cercare su NNI</span><span class="fu-sp"></span><button type="button" class="btn chip" data-fuex="c" data-tip="Scarica un file .txt con TD, riga e percorso e le 34 colonne da AE a BL in tabella (colonna, intestazione del modello, valore; «(da NNI)» quelle da cercare), divise in prima e seconda parte">⬇ Esporta TXT</button></div>' +
       '<div class="fu-xd">' + blocco(0, 18, 'Prima parte · ' + esc(X.parti[0].net === 'RC' ? 'Rete Core (RC)' : 'Rete Aggregation (RA)')) + blocco(18, 34, 'Seconda parte' + (X.parti.length > 1 ? ' · ' + esc(X.parti.slice(1).map(function (u) { return u.net === 'RC' ? 'Rete Core (RC)' : 'Rete Aggregation (RA)'; }).join(' + ')) : ' · non serve')) + '</div></div></div>' +
       '<div class="fu-leg"><span>Copia in alto: 📋 Colonne AE–BL (34 celle dalla cella ' + pc('AE') + ' della riga' + esc(riga) + ', ' + pc('AD') + ' resta vuota) · 📋 Instradamento FUTURO (la cella ' + pc('W') + ')</span><span>✕ o Esc: torna ai percorsi</span><span>Proposta da confermare su NNI</span></div></div>';
+  }
+  var FUT_NOMI = null, FUT_INFO = null;   /* V12.26|119 */
+  function futNomi() {
+    if (FUT_NOMI) return FUT_NOMI;
+    var N = {}, T = {}, ok = function (x) { return x != null && x !== '' && x !== '-'; };
+    (window.RAW_DB || []).forEach(function (r) { if (ok(r.GAT_A) && r.CLLI_A && !N[r.CLLI_A]) N[r.CLLI_A] = r.GAT_A; if (ok(r.GAT_Z) && r.CLLI_Z && !N[r.CLLI_Z]) N[r.CLLI_Z] = r.GAT_Z; });
+    (window.RAW_DB_RA || []).forEach(function (r) {
+      if (ok(r.GAT_A) && r.CLLI_A && !N[r.CLLI_A]) N[r.CLLI_A] = r.GAT_A; if (ok(r.GAT_Z) && r.CLLI_Z && !N[r.CLLI_Z]) N[r.CLLI_Z] = r.GAT_Z;
+      if (ok(r.TipoSedeA) && r.CLLI_A && !T[r.CLLI_A]) T[r.CLLI_A] = r.TipoSedeA; if (ok(r.TipoSedeZ) && r.CLLI_Z && !T[r.CLLI_Z]) T[r.CLLI_Z] = r.TipoSedeZ;
+    });
+    return (FUT_NOMI = { N: N, T: T });
+  }
+  function futNomeC(c, net) { var M = futNomi(); return (M.N[c] ? M.N[c] + ' (' + c + ')' : c) + (net === 'RA' && M.T[c] ? ' [T' + M.T[c] + ']' : ''); }
+  function futStCl(st) { var s = String(st || '').toUpperCase(); return futAttivo(st) ? 'st-ok' : /ATTIVAZIONE/.test(s) ? 'st-at' : /NON ATTIVO/.test(s) ? 'st-no' : 'st-ve'; }
+  /* un blocco del testo W: catena delle centrali con il nome, sequenza dei subpath (RC) e degli IdCollegamento (RA), righe con gli IdCavo */
+  function futBlocco(p) {
+    var E = function (s) { return esc(s); }, rc = function (s) { return '<span class="fw-rc">' + E(s) + '</span>'; }, ra = function (s) { return '<span class="fw-ra">' + E(s) + '</span>'; }, xx = function (s) { return '<span class="fw-x">' + E(s) + '</span>'; };
+    var cat = [], catH = [], tr = p.tr, n = p.nodi;
+    n.forEach(function (c, i) {
+      var pr = tr[i - 1] ? tr[i - 1].net : null, nx = tr[i] ? tr[i].net : null;
+      if (pr && nx && pr !== nx) { cat.push(futNomeC(c, pr), pr + '↔' + nx, futNomeC(c, nx)); catH.push(E(futNomeC(c, pr)), xx(pr + '↔' + nx), E(futNomeC(c, nx))); }
+      else { cat.push(futNomeC(c, pr || nx)); catH.push(E(futNomeC(c, pr || nx))); }
+    });
+    var sq = [], sqH = [], righe = [], righeH = [], ult = null;
+    tr.forEach(function (t) {
+      if (ult && ult.net !== t.net) { sq.push(ult.net + '↔' + t.net); sqH.push(xx(ult.net + '↔' + t.net)); }
+      var cv = futCavo(t.cavo).split(/\s*\+\s*/).filter(Boolean);
+      if (t.net === 'RC') {
+        var u = righe[righe.length - 1];
+        if (ult && ult.net === 'RC' && ult.sp === t.sp && u) { cv.forEach(function (c) { if (u.cavi.indexOf(c) < 0) u.cavi.push(c); }); }
+        else { sq.push(t.sp); sqH.push(rc(t.sp)); righe.push({ net: 'RC', id: t.sp, cavi: cv.slice() }); }
+      } else { sq.push(t.id); sqH.push(ra(t.id)); righe.push({ net: 'RA', id: t.id, cavi: cv.slice() }); }
+      ult = t;
+    });
+    var spezza = function (a) { return [a.join(' → ')]; };   /* V12.26|120: una riga sola, per copiare e incollare */
+    var T = [cat.join(' → '), ''].concat(spezza(sq)).concat(['']), H = [catH.join(' → '), ''].concat(spezza(sqH)).concat(['']);
+    righe.forEach(function (r) { var cv = r.cavi.length ? r.cavi.join(' + ') : 'IdCavo non nel DB'; T.push(r.id + ' >>> ' + cv); H.push((r.net === 'RC' ? rc(r.id) : ra(r.id)) + ' >>> ' + E(cv)); });
+    return { T: T, H: H };
+  }
+  var FUT_SEP_S = '--------------------- S T A N D A R D ---------------------', FUT_SEP_D = '----------------- D I V E R S I F I C A T O -----------------';
+  function futWtesto(std, div) {
+    var s = futBlocco(std), T = [FUT_SEP_S, ''].concat(s.T), H = ['<b>' + FUT_SEP_S + '</b>', ''].concat(s.H);
+    T.push('', '', FUT_SEP_D, ''); H.push('', '', '<b>' + FUT_SEP_D + '</b>', '');
+    if (div) { var d = futBlocco(div); T = T.concat(d.T); H = H.concat(d.H); }
+    else { T.push('Nessun percorso diversificato sulla Rete Revolution: nessun percorso fra le due centrali senza centrali e collegamenti in comune con lo standard.'); H.push('<i>Nessun percorso diversificato sulla Rete Revolution: nessun percorso fra le due centrali senza centrali e collegamenti in comune con lo standard.</i>'); }
+    while (T.length && T[T.length - 1] === '') { T.pop(); H.pop(); }
+    return { txt: T.join('\n'), html: H.join('\n'), righe: H };
+  }
+  /* diversificato: nessuna centrale intermedia e nessun collegamento in comune con lo standard; prima i soli collegamenti attivi, poi tutti; per ognuno Solo RC, Solo RA, RA + RC; il più corto */
+  function futDiverso(std, cA, cZ) {
+    if (!std) return null;
+    var ck = 'div|' + cA + '>' + cZ + '|' + std.tr.map(function (q) { return q.net + q.id; }).join('>');
+    if (FUT_C.hasOwnProperty(ck)) return FUT_C[ck];
+    var ban = {}; std.nodi.slice(1, -1).forEach(function (c) { ban[c] = 1; });
+    var usati = {}; std.tr.forEach(function (q) { usati[q.net + '|' + q.id] = 1; });
+    var RA = {}; (window.RAW_DB_RA || []).forEach(function (r) { if (r.IdCollegamento) RA[r.IdCollegamento] = r; });
+    var valido = typeof window._croUValido === 'function' ? window._croUValido : function () { return true; };
+    var base = function (k) { return String(k).split('::')[0]; }, trovato = null;
+    [true, false].some(function (att) {
+      return ['RC', 'RA', 'MIX'].some(function (tp) {
+        var g0 = att ? futVistaAtt(tp) : futVista(tp); if (!g0) return false;
+        var g = {}; Object.keys(g0).forEach(function (k) { if (ban[base(k)]) return; g[k] = (g0[k] || []).filter(function (e) { return !ban[base(e.to)]; }); });
+        var best = null;
+        futChiave(g, cA).forEach(function (s) { futChiave(g, cZ).forEach(function (z) {
+          var L = []; try { L = window._croUYen(g, s, z, 15) || []; } catch (e) { console.error('[V12.26|119 diversificato]', e); }
+          L.forEach(function (pp) {
+            if (!valido(pp)) return;
+            var x = futEspandi(pp, RA); if (!x.tr.length) return;
+            if (x.nodi[0] !== cA || x.nodi[x.nodi.length - 1] !== cZ) return;
+            if (x.nodi.slice(1, -1).some(function (c) { return ban[c]; })) return;
+            if (x.tr.some(function (q) { return usati[q.net + '|' + q.id]; })) return;
+            var nu = {}; for (var i = 0; i < x.nodi.length; i++) { if (nu[x.nodi[i]]) return; nu[x.nodi[i]] = 1; }
+            var reti = {}; x.tr.forEach(function (q) { reti[q.net] = 1; });
+            var cls = reti.RA && reti.RC ? 'MIX' : (reti.RC ? 'RC' : 'RA'); if (tp !== 'MIX' && cls !== tp) return;
+            var km = x.tr.reduce(function (s2, q) { return s2 + q.km; }, 0), na = x.tr.filter(function (q) { return !futAttivo(q.st); }).length;
+            if (att && na) return;
+            if (!best || km < best.km) best = { cls: cls, km: km, nodi: x.nodi, tr: x.tr, na: na, att: att };
+          });
+        }); });
+        if (best) { trovato = best; return true; } return false;
+      });
+    });
+    return (FUT_C[ck] = trovato);
+  }
+  function futDivDi(p) { return FUT_ULT ? futDiverso(p, FUT_ULT.cA, FUT_ULT.cZ) : null; }
+  /* copia per Excel: testo in una cella (fra virgolette) e la stessa cella in HTML con i colori (RC rosso, RA blu) */
+  function futCopiaW(W, okMsg) {
+    var cella = '<td style="mso-data-placement:same-cell;white-space:normal;vertical-align:top;font-family:Calibri,Arial,sans-serif;font-size:11pt">' +
+      W.righe.map(function (r) { return r.replace(/<span class="fw-rc">/g, '<font color="#C00000"><b>').replace(/<span class="fw-ra">/g, '<font color="#0047AB"><b>').replace(/<span class="fw-x">/g, '<font color="#6D28D9"><b>').replace(/<\/span>/g, '</b></font>'); }).join('<br style="mso-data-placement:same-cell">') + '</td>';
+    var html = '<html><head><meta charset="utf-8"></head><body><table><tr>' + cella + '</tr></table></body></html>', txt = futTsv([W.txt]);
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([txt], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]).then(function () { msg(okMsg, true); }, function () { copia(txt, okMsg); });
+        return;
+      }
+    } catch (e) {}
+    copia(txt, okMsg);
+  }
+  /* «ℹ️ Info instradamento»: attuale (Current, fra i due tagli) e futuro (Revolution) della card */
+  function futInfo(R, v) {   /* V12.26|121: confronto cavo per cavo fra attuale e futuro */
+    var U = FUT_ULT, k = FUT_INFO, p = U.p[k], seq = U.seq, H = U.H || [], N = futNomi().N;
+    var tit = { mig: 'Migliore percorso', att: 'Migliore solo collegamenti attivi', uni: 'Scelto dalla Ricerca Percorso Unificato' }[k] || k;
+    var nm = function (c) { return N[c] || ''; };
+    var spl = function (x) { return String(x || '').split(/\s*\+\s*/).filter(Boolean); };
+    var tratta = function (x) { var e = String(x).split('/'); return e.length > 2 ? [e[0], e[1]].sort().join('/') : String(x); };
+    var tipoH = function (h) { var x = String(h.tc || '').trim(); return x === '—' || !x ? 'nessun cavo' : x; };
+    /* subpath Revolution: RC uniti per subpath consecutivo, RA uno per IdCollegamento, con i C-FOS dal DB */
+    var S = [];
+    p.tr.forEach(function (q) {
+      var cv = spl(futCavo(q.cavo)), u = S[S.length - 1];
+      if (q.net === 'RC' && u && u.net === 'RC' && u.id === q.sp) { cv.forEach(function (x) { if (u.cv.indexOf(x) < 0) u.cv.push(x); }); u.a = q.a; u.km += q.km; }
+      else S.push({ net: q.net, id: q.net === 'RC' ? q.sp : q.id, da: q.da, a: q.a, km: q.km, st: q.st, cv: cv.slice() });
+    });
+    /* C-FOS di un subpath nell'ordine fisico, dagli estremi scritti nell'IdCavo */
+    var fisico = function (s) {
+      var res = [], rest = s.cv.slice(), cur = s.da, g = 0;
+      while (rest.length && g++ < 500) {
+        var j = -1; for (var i = 0; i < rest.length; i++) { var e = rest[i].split('/'); if (e[0] === cur || e[1] === cur) { j = i; break; } }
+        if (j < 0) break;
+        var e2 = rest[j].split('/'), nx = e2[0] === cur ? e2[1] : e2[0]; res.push(rest[j]); cur = nx; rest.splice(j, 1);
+      }
+      return res.concat(rest);
+    };
+    var lcs = function (a, b, eq) {
+      var n = a.length, m = b.length, D = [], i, j; for (i = 0; i <= n; i++) { var z = []; for (j = 0; j <= m; j++) z.push(0); D.push(z); }
+      for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) D[i][j] = eq(a[i], b[j]) ? D[i + 1][j + 1] + 1 : Math.max(D[i + 1][j], D[i][j + 1]);
+      var o = []; i = 0; j = 0;
+      while (i < n || j < m) { if (i < n && j < m && eq(a[i], b[j])) { o.push([a[i], b[j]]); i++; j++; } else if (j >= m || (i < n && D[i + 1][j] >= D[i][j + 1])) { o.push([a[i], null]); i++; } else { o.push([null, b[j]]); j++; } }
+      return o;
+    };
+    /* V12.26|121: fra due cavi uguali, quelli rimasti senza coppia si affiancano nell'ordine (≠), invece di andare uno sotto l'altro */
+    var affianca = function (o) {
+      var out = [], sx = [], dx = [], vuota = function () { for (var i = 0; i < Math.max(sx.length, dx.length); i++) out.push([sx[i] || null, dx[i] || null]); sx = []; dx = []; };
+      o.forEach(function (r) { if (r[0] && r[1]) { vuota(); out.push(r); } else if (r[0]) sx.push(r[0]); else dx.push(r[1]); });
+      vuota(); return out;
+    };
+    var cvA = {}, cvF = {}; H.forEach(function (h) { spl(h.id).forEach(function (x) { cvA[x] = 1; }); }); S.forEach(function (s) { s.cv.forEach(function (x) { cvF[x] = 1; }); });
+    var nCvA = Object.keys(cvA).length, nCvF = Object.keys(cvF).length, nUg = Object.keys(cvF).filter(function (x) { return cvA[x]; }).length;
+    /* tratti: si spezza fra le centrali in comune, nell'ordine di percorrenza */
+    var nodiA = H.length ? [H[0].da].concat(H.map(function (h) { return h.a; })) : seq.slice();
+    var nodiF = S.length ? [S[0].da].concat(S.map(function (s) { return s.a; })) : p.nodi.slice();
+    var anc = lcs(nodiA, nodiF, function (x, y) { return x === y; }).filter(function (q) { return q[0] && q[1]; }).map(function (q) { return q[0]; });
+    if (anc.length < 2) anc = [nodiA[0] || nodiF[0], nodiA[nodiA.length - 1] || nodiF[nodiF.length - 1]];
+    var seg = []; for (var q = 0; q < anc.length - 1; q++) seg.push({ da: anc[q], a: anc[q + 1], A: [], S: [] });
+    var ka = 0; H.forEach(function (h, i) { while (ka < seg.length - 1 && h.da === seg[ka + 1].da) ka++; seg[ka].A.push({ h: h, n: i + 1 }); });
+    var kf = 0; S.forEach(function (s) { while (kf < seg.length - 1 && s.da === seg[kf + 1].da) kf++; seg[kf].S.push(s); });
+    var cen = function (c) { return esc(nm(c) || c) + ' <small>' + esc(c) + '</small>'; };
+    var cvH = function (x, ug) { return '<span class="fq-cv' + (ug ? ' ug' : '') + '">' + esc(x) + '</span>'; };
+    var idF = function (s) { return '<span class="fu-p ' + s.net.toLowerCase() + '">' + s.net + '</span> <span class="fq-' + s.net.toLowerCase() + '">' + esc(s.id) + '</span>'; };
+    var righe = '';
+    seg.forEach(function (g, si) {
+      righe += '<tr class="fq-sg"><td colspan="8"><span class="fq-n">' + (si + 1) + '</span>' + cen(g.da) + ' → ' + cen(g.a) + '<span class="fq-sc">' + g.A.length + (g.A.length === 1 ? ' tratta attuale' : ' tratte attuali') + ' → ' + g.S.length + ' subpath Revolution</span></td></tr>';
+      var L = []; g.A.forEach(function (o) { var c = spl(o.h.id); if (!c.length) c = ['']; c.forEach(function (x) { L.push({ x: x, o: o }); }); });
+      var Rr = []; g.S.forEach(function (s) { var c = fisico(s); if (!c.length) c = ['']; c.forEach(function (x) { Rr.push({ x: x, s: s }); }); });
+      var ua = null, uf = null;
+      affianca(lcs(L, Rr, function (a, b) { return !!a.x && !!b.x && tratta(a.x) === tratta(b.x); })).forEach(function (r) {
+        var a = r[0], f = r[1], ra = a && a.o === ua, rf = f && f.s === uf, ug = a && f && a.x === f.x, st2 = a && f && !!a.x && !!f.x && tratta(a.x) === tratta(f.x);
+        var tp = a ? tipoH(a.o.h) : '', bordo = a && (a.o.n === 1 || a.o.n === H.length);
+        righe += '<tr class="' + (ug ? 'ug' : st2 ? 'ap' : a && f ? 'cg' : '') + (bordo ? ' fi-bordo' : '') + '">' +
+          (a ? '<td class="n' + (ra ? ' rip' : '') + '">' + a.o.n + '</td><td class="m fi-cu' + (ra ? ' rip' : '') + '">' + esc(a.o.h.sp || '—') + '</td><td class="m">' + (a.x ? cvH(a.x, ug) : '') + (/^C-FOS$/i.test(tp) ? '' : ' <span class="fi-tp">' + esc(tp) + '</span>') + '</td>'
+             : '<td></td><td></td><td class="fq-vu">nessun cavo nell’attuale</td>') +
+          '<td class="fq-m" data-tip="' + (ug ? 'Stesso cavo nell’attuale e nel futuro' : st2 ? 'Stessa tratta fra le due centrali, cavo diverso' : a && f ? 'Al posto di questo cavo dell’attuale, nel futuro c’è un altro cavo su un’altra tratta' : a ? 'Cavo solo nell’attuale' : 'Cavo solo nel futuro') + '">' + (ug ? '=' : st2 ? '≈' : a && f ? '≠' : a ? '←' : '→') + '</td>' +
+          (f ? '<td class="m">' + (f.x ? cvH(f.x, ug) : '<span class="fq-vu">nessun C-FOS nel DB</span>') + '</td><td class="m' + (rf ? ' rip' : '') + '">' + idF(f.s) + '</td><td class="m' + (rf ? ' rip' : '') + '">' + esc(f.s.da) + ' → ' + esc(f.s.a) + ' · ' + futKm(f.s.km) + ' km</td><td class="fu-st ' + futStCl(f.s.st) + (rf ? ' rip' : '') + '">' + esc(f.s.st || '') + '</td>'
+             : '<td class="fq-vu">non usato nel futuro</td><td></td><td></td><td></td>') + '</tr>';
+        if (a) ua = a.o; if (f) uf = f.s;
+      });
+    });
+    if (!H.length) righe += '<tr><td colspan="8" class="fq-vu">Nessuna tratta dell’attuale fra i due tagli nei file caricati.</td></tr>';
+    return '<div class="fu-xw"><div class="fu-xs"><b>ℹ️ Info instradamento · ' + tit + '</b> <span class="fu-p ' + p.cls.toLowerCase() + '">' + futRetiDi(p) + '</span>' +
+      '<span class="cz-k">Attuale <b>' + H.length + '</b> tratte, <b>' + nCvA + '</b> C-FOS</span><span class="cz-k">Futuro <b>' + S.length + '</b> subpath Revolution, <b>' + nCvF + '</b> C-FOS dai DB RA e RC</span>' +
+      '<span class="cz-k fq-ku">Stesso cavo <b>' + nUg + '</b></span><span class="cz-k">Tratti fra centrali in comune <b>' + seg.length + '</b></span><span class="cz-k">Km futuro <b>' + futKm(p.km) + '</b></span>' +
+      '<span class="fu-sp"></span><button type="button" class="btn chip" data-fuxl="0" data-tip="Torna alle card dei percorsi (anche con ✕ o Esc)">← Percorsi</button></div>' +
+      '<div class="fi-nota"><b>Si confrontano:</b> i cavi <span class="fi-tp cf">C-FOS</span> dell’attuale, fra le centrali e dentro le centrali di inizio e fine collegamento (<b>' + esc(seq[0] || '') + '</b> e <b>' + esc(seq[seq.length - 1] || '') + '</b>, righe evidenziate), con i C-FOS che i DB RA e RC danno per ogni subpath Revolution del futuro. <span class="fq-cv ug">Giallo</span> e = stesso cavo · ≈ stessa tratta fra le due centrali, cavo diverso · ≠ al posto del cavo attuale c’è un altro cavo su un’altra tratta · ← solo nell’attuale · → solo nel futuro.</div>' +
+      '<div class="fq-w"><table class="fq-t"><thead><tr><th class="a">N.</th><th class="a">Subpath Current</th><th class="a">C-FOS dell’attuale</th><th></th><th>C-FOS del futuro</th><th>Subpath Revolution</th><th>Da → A</th><th>Stato</th></tr></thead><tbody>' + righe + '</tbody></table></div>' +
+      '<div class="fu-leg"><span>Tratti: l’attuale e il futuro divisi fra le centrali che hanno in comune</span><span>✕ o Esc: torna ai percorsi</span><span>Stati da confermare su NNI</span></div></div>';
   }
   function futBarra() {
     var ok = FUT_ULT && FUT_ULT.p[FUT_ULT.uso], dis = ok ? '' : ' disabled';
     return '<div class="rt-bar"><div class="rt-grp"><span class="rt-gl">Copia:</span><button type="button" class="btn chip" data-fucpc="1"' + dis + tipC('Copia negli appunti le 34 celle da incollare a partire da AE nella riga della TD (AD resta vuota)', [['AE', 'subpath RA/RC della prima parte'], ['AF', 'C.LE A'], ['AT', 'C.LE Z della prima parte'], ['AW', 'subpath RA/RC della seconda parte'], ['AX', 'C.LE A della seconda parte'], ['BK', 'C.LE Z']], 'Le altre colonne restano vuote: si compilano da NNI.') + '>📋 Colonne AE–BL</button>' +
       '<button type="button" class="btn chip" data-fucpw="1"' + dis + tipC('Copia negli appunti la cella da incollare in W nella riga della TD', [['W', 'Instradamento FUTURO']]) + '>📋 Instradamento FUTURO</button></div>' +
       '<div class="rt-grp"><span class="rt-gl">Mostra:</span><button type="button" class="btn chip rt-b' + (FUT_XL ? ' on' : '') + '" data-fuxl="' + (FUT_XL ? '0' : '1') + '"' + dis + tipC('Mostra nella finestra le celle del percorso «✓ In Uso», con l’Esporta TXT', [['W', 'Instradamento FUTURO'], ['AE…BL', 'colonne del modello']]) + '>🧾 Instradamento FUTURO e colonne</button></div>' +
-      '<div class="rt-grp"><span class="rt-gl">Cerca:</span><button type="button" class="btn chip" data-fuadhoc="1"' + (FUT_ULT && FUT_ULT.cA ? '' : ' disabled') + ' data-tip="Apre la Ricerca Percorso Unificato con C.LE A e C.LE Z già inserite: imposta i vincoli, calcola e su un percorso premi «🧭 Usa Percorso»; torni qui con quel percorso come card ③, già in uso">🔎 Ricerca ad hoc</button></div></div>';
+      '<div class="rt-grp"><span class="rt-gl">Cerca:</span><button type="button" class="btn chip" data-fuadhoc="1"' + (FUT_ULT && FUT_ULT.cA ? '' : ' disabled') + ' data-tip="Cerca un nuovo percorso con la Ricerca Percorso Unificato: si apre con C.LE A e C.LE Z già inserite; imposta i vincoli, calcola e su un percorso premi «🧭 Usa Percorso»: torni qui con quel percorso come card ③, già in uso">🔎 Nuovo Percorso con UNIFICATO</button></div></div>';
   }
   /* l'altezza del corpo della finestra va al riquadro: le due tabelle scorrono dentro le card, con l'intestazione ferma */
   function futAltezza() {
@@ -131578,9 +131871,9 @@ mostra();
   addEventListener('resize', function () { try { futAltezza(); } catch (e) {} });
   function apriFut(v, R) {
     var testa = '<div class="rt-head"><span class="rt-td" title="TD">' + esc(String(v.td).split('\n')[0]) + '</span><span class="rt-st">Instradamento Futuro</span><span class="rt-sd">fra le centrali dei due tagli (Terminazione A e Terminazione Z) sulla Rete Revolution · priorità Solo RC, Solo RA, Unificato</span></div>';
-    FUT_XL = false; FUT_ULT = null;
+    FUT_XL = false; FUT_ULT = null; FUT_INFO = null;
     finestra(testa, CEN_CSS + FUT_CSS + '<div class="cz-w"><div class="fu-calc">Ricerca dei percorsi sulla Rete Revolution…</div></div>', true, futBarra());
-    $('pw').classList.add('rtw');
+    $('pw').classList.add('rtw'); $('pw').classList.add('futw');   /* V12.26|121: tutta l'altezza anche con poche card */
     var disegna = function () { var y = $('pb').scrollTop; $('pb').innerHTML = CEN_CSS + FUT_CSS + '<div class="cz-w fu-w">' + futCorpo(R, v) + '</div>'; $('pa').innerHTML = futBarra(); futAltezza(); $('pb').scrollTop = y; };
     setTimeout(function () { try { disegna(); } catch (e) { console.error('[V12.26|107 Instradamento Futuro]', e); $('pb').innerHTML = CEN_CSS + FUT_CSS + '<div class="fu-vuoto"><b>Errore nella ricerca</b>: ' + esc(e.message) + '</div>'; } }, 30);
     var fuCopia = function (b) {   /* V12.26|115 */
@@ -131590,10 +131883,11 @@ mostra();
       var txt = b.getAttribute('data-fucpt');
       if (txt === 'w') copia(X.W, 'Copiato il testo dell’Instradamento FUTURO, da incollare in Word o in un file .txt.');
       else if (txt === 'c') copia(['Instradamento FUTURO · ' + String(v.td).split(String.fromCharCode(10))[0] + (riga ? ' · riga' + riga : '')].concat(FUT_COL.filter(function (c) { return X.val[c[0]]; }).map(function (c) { return c[0] + ' · ' + c[1] + ' · ' + X.val[c[0]]; })).concat(['Le altre colonne da AE a BL si compilano da NNI.']).join(String.fromCharCode(10)), 'Copiate le colonne compilate, da incollare in Word o in un file .txt.');
-      else copia(col ? futTsv(X.celle) : futTsv([X.W]), col ? 'Copiate le colonne da AE a BL: incolla nella cella AE della riga' + riga + '.' : 'Copiato Instradamento FUTURO: incolla nella cella W della riga' + riga + '.');
+      else if (col) copia(futTsv(X.celle), 'Copiate le colonne da AE a BL: incolla nella cella AE della riga' + riga + '.');
+      else { var P0 = FUT_ULT.p[FUT_ULT.uso]; futCopiaW(futWtesto(P0, futDivDi(P0)), 'Copiato Instradamento FUTURO (Standard e Diversificato): incolla nella cella W della riga' + riga + '.'); }
       b.style.minWidth = Math.ceil(w) + 'px'; b.innerHTML = '✓ Copiato'; setTimeout(function () { b.innerHTML = t; b.style.minWidth = ''; }, 1400);
     };
-    FIN_INDIETRO = function () { if (!FUT_XL) return false; FUT_XL = false; disegna(); return true; };   /* V12.26|116 */
+    FIN_INDIETRO = function () { if (!FUT_XL && !FUT_INFO) return false; FUT_XL = false; FUT_INFO = null; disegna(); return true; };   /* V12.26|116, 119 */
     var fuEsporta = function (b) {
       if (!FUT_ULT || !FUT_ULT.p[FUT_ULT.uso]) return;
       var k = FUT_ULT.uso, p = FUT_ULT.p[k], X = futColonne(p), td = String(v.td).split(String.fromCharCode(10))[0], d = new Date();
@@ -131604,8 +131898,9 @@ mostra();
         'TD            : ' + td, 'Riga Excel    : ' + (v.riga || 'Excel non caricato'), 'Percorso      : ' + nomeP + ' · ' + futRetiDi(p) + ' · ' + futKm(p.km) + ' km · ' + p.tr.length + ' collegamenti' + (p.na ? ' · ' + p.na + ' non attivi' : ''),
         'C.LE taglio A : ' + p.nodi[0], 'C.LE taglio Z : ' + p.nodi[p.nodi.length - 1], 'Sequenza CLLI : ' + p.nodi.join(' > '), '');
       if (!cw) {
-        L.push('W · Instradamento FUTURO (una riga per subpath)', 'Formato: SUBPATH >>> CLLI > CLLI >>> IdCavo + IdCavo', '-'.repeat(78));
-        X.W.split(String.fromCharCode(10)).forEach(function (r) { L.push(r); });
+        var DV0 = futDivDi(p);
+        L.push('W · Instradamento FUTURO (Standard e Diversificato)', 'Diversificato : ' + (DV0 ? futRetiDi(DV0) + ' · ' + futKm(DV0.km) + ' km · ' + DV0.tr.length + ' collegamenti' + (DV0.att ? ' · solo attivi' : ' · ' + DV0.na + ' non attivi') : 'nessuno'), 'Formato       : centrali con nome · sequenza dei subpath RC e degli IdCollegamento RA · SUBPATH o IdCollegamento >>> IdCavo + IdCavo', '-'.repeat(78), '');
+        futWtesto(p, DV0).txt.split(String.fromCharCode(10)).forEach(function (r) { L.push(r); });
       } else {
         L.push('Col. | Intestazione del modello   | Valore', '-'.repeat(78));
         FUT_COL.forEach(function (c, i) {
@@ -131631,13 +131926,14 @@ mostra();
       }
       if (b.hasAttribute('data-futogli')) { delete FUT_ADHOC[v.key]; if (FUT_USO[v.key] === 'uni') delete FUT_USO[v.key]; disegna(); return true; }
       if (b.hasAttribute('data-fucpc') || b.hasAttribute('data-fucpw') || b.hasAttribute('data-fucpt')) { fuCopia(b); return true; }
-      if (b.hasAttribute('data-fuxl')) { FUT_XL = b.getAttribute('data-fuxl') === '1'; disegna(); return true; }
+      if (b.hasAttribute('data-fuxl')) { FUT_XL = b.getAttribute('data-fuxl') === '1'; FUT_INFO = null; disegna(); return true; }
+      if (b.hasAttribute('data-fuinfo')) { FUT_INFO = b.getAttribute('data-fuinfo'); FUT_XL = false; disegna(); return true; }
       if (b.hasAttribute('data-fuuso')) { FUT_USO[v.key] = b.getAttribute('data-fuuso'); disegna(); return true; }
       return false;
     };
     $('pa').onclick = function (e) { var b = e.target.closest('[data-fucpc],[data-fucpw],[data-fuxl],[data-fuadhoc]'); if (!b || b.disabled) return; fuCmd(b); };
     $('pb').onclick = function (e) {
-      var b = e.target.closest('[data-fu],[data-fuvia],[data-fucp],[data-fucpc],[data-fucpw],[data-fuex],[data-fuxl],[data-fuuso],[data-fuadhoc],[data-futogli]'); if (!b) return;
+      var b = e.target.closest('[data-fu],[data-fuvia],[data-fucp],[data-fucpc],[data-fucpw],[data-fuex],[data-fuxl],[data-fuuso],[data-fuadhoc],[data-futogli],[data-fuinfo]'); if (!b) return;
       if (fuCmd(b)) return;
       if (b.hasAttribute('data-fu')) { var s = b.getAttribute('data-fu').split(':'), o = FUT_SCELTA[v.key] = FUT_SCELTA[v.key] || {}; o[s[0]] = s[1]; disegna(); }
       else if (b.hasAttribute('data-fuvia')) { FUT_VIA = +b.getAttribute('data-fuvia'); disegna(); }
